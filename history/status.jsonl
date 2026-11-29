@@ -388,3 +388,13 @@
 {"ts":"2026-11-29T16:15:26Z","id":462,"name":"Steur","from":["a",null],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-11-29T14:30:05.969253Z"}
 {"ts":"2026-11-29T16:15:26Z","id":634,"name":"Fernandez-Pardo","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-11-29T14:30:06.094566Z"}
 {"ts":"2026-11-29T16:15:26Z","id":541,"name":"Meunier","from":["a",100],"to":["s",0],"news":"Suspended until 20 Dec","news_added":"2026-11-29T15:30:06.231871Z"}
+{"ts":"2026-11-29T18:15:30Z","id":13,"name":"Rice","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-11-29T16:30:05.064448Z"}
+{"ts":"2026-11-29T18:15:30Z","id":70,"name":"Kluivert","from":["a",100],"to":["s",0],"news":"Suspended until 5 Dec","news_added":"2026-11-29T16:30:05.093527Z"}
+{"ts":"2026-11-29T18:15:30Z","id":119,"name":"Costinha","from":["s",0],"to":["a",100],"news":"","news_added":"2026-11-22T16:00:06.170652Z"}
+{"ts":"2026-11-29T18:15:30Z","id":504,"name":"Vuskovic","from":["d",75],"to":["d",75],"news":"Ankle injury - 75% chance of playing","news_added":"2026-11-29T15:30:06.190202Z"}
+{"ts":"2026-11-29T18:15:30Z","id":153,"name":"Disasi","from":["a",100],"to":["n",0],"news":"Ineligible to face parent club - Expected back 5 Dec","news_added":"2026-11-29T16:30:05.229660Z"}
+{"ts":"2026-11-29T18:15:30Z","id":211,"name":"Yeremy","from":["s",0],"to":["a",100],"news":"","news_added":"2026-11-21T17:30:05.694046Z"}
+{"ts":"2026-11-29T18:15:30Z","id":223,"name":"Mateta","from":["s",0],"to":["a",100],"news":"","news_added":"2026-10-31T18:00:09.547671Z"}
+{"ts":"2026-11-29T18:15:30Z","id":264,"name":"Bobb","from":["d",25],"to":["i",0],"news":"Groin injury - Unknown return date","news_added":"2026-11-28T23:00:06.007355Z"}
+{"ts":"2026-11-29T18:15:30Z","id":501,"name":"Danso","from":["n",0],"to":["a",100],"news":"","news_added":"2026-11-21T17:00:05.766153Z"}
+{"ts":"2026-11-29T18:15:30Z","id":542,"name":"E.Le Fée","from":["a",null],"to":["d",75],"news":"Knee injury - 75% chance of playing","news_added":"2026-11-29T17:00:06.022267Z"}
