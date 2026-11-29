@@ -381,3 +381,10 @@
 {"ts":"2026-11-29T14:15:35Z","id":632,"name":"Ansah","from":["d",50],"to":["a",100],"news":"","news_added":"2026-09-09T10:00:08.919489Z"}
 {"ts":"2026-11-29T14:15:35Z","id":449,"name":"Hall","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-21T19:30:06.216627Z"}
 {"ts":"2026-11-29T14:15:35Z","id":612,"name":"Methalie","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-26T21:00:06.487816Z"}
+{"ts":"2026-11-29T16:15:26Z","id":1,"name":"Raya","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-21T19:00:05.753960Z"}
+{"ts":"2026-11-29T16:15:26Z","id":114,"name":"Boscagli","from":["a",100],"to":["s",0],"news":"Suspended until 5 Dec","news_added":"2026-11-29T15:30:05.876023Z"}
+{"ts":"2026-11-29T16:15:26Z","id":116,"name":"Dunk","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-11-29T14:30:05.705898Z"}
+{"ts":"2026-11-29T16:15:26Z","id":504,"name":"Vuskovic","from":["a",null],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-11-29T15:30:06.190202Z"}
+{"ts":"2026-11-29T16:15:26Z","id":462,"name":"Steur","from":["a",null],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-11-29T14:30:05.969253Z"}
+{"ts":"2026-11-29T16:15:26Z","id":634,"name":"Fernandez-Pardo","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-11-29T14:30:06.094566Z"}
+{"ts":"2026-11-29T16:15:26Z","id":541,"name":"Meunier","from":["a",100],"to":["s",0],"news":"Suspended until 20 Dec","news_added":"2026-11-29T15:30:06.231871Z"}
