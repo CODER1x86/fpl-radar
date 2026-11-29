@@ -1,27 +1,27 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-11-29T12:14:45Z",
+   "last_ok": "2026-11-29T14:15:35Z",
    "last_status": 200,
-   "ms": 185,
-   "bytes": 1804375,
+   "ms": 123,
+   "bytes": 1804519,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
   },
   "fixtures": {
-   "last_ok": "2026-11-29T11:05:24Z",
+   "last_ok": "2026-11-29T14:15:35Z",
    "last_status": 200,
-   "ms": 21,
-   "bytes": 378571,
+   "ms": 36,
+   "bytes": 385938,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
   },
   "picks": {
-   "last_ok": "2026-11-29T07:00:25Z",
+   "last_ok": "2026-11-29T14:15:35Z",
    "last_status": 200,
-   "ms": 420,
+   "ms": 161,
    "bytes": 1864,
    "not_modified": false,
    "attempts": 1,
@@ -37,7 +37,7 @@
    "last_error": null
   },
   "elite": {
-   "last_ok": "2026-11-29T07:00:25Z",
+   "last_ok": "2026-11-29T14:15:35Z",
    "last_status": 200,
    "ms": null,
    "bytes": null,
@@ -58,14 +58,14 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-11-29T12:14:45Z",
- "fixtures_last_ok": "2026-11-29T11:05:24Z",
- "picks_last_ok": "2026-11-29T07:00:25Z",
+ "last_ingest_attempt": "2026-11-29T14:15:35Z",
+ "fixtures_last_ok": "2026-11-29T14:15:35Z",
+ "picks_last_ok": "2026-11-29T14:15:35Z",
  "history_last_ok": "2026-11-29T11:05:24Z",
- "market_last": "2026-11-29T12:14:45Z",
+ "market_last": "2026-11-29T14:15:35Z",
  "raw_last": "2026-11-28T18:05:28Z",
- "last_ingest_ok": "2026-11-29T12:14:45Z",
- "data_observed_at": "2026-11-29T12:14:45Z",
+ "last_ingest_ok": "2026-11-29T14:15:35Z",
+ "data_observed_at": "2026-11-29T14:15:35Z",
  "last_archive": "2026-11-28T18:05:28Z",
  "last_model_ok": "2026-11-29T07:00:25Z",
  "model_inputs_hash": "c645363a1daa343d",
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-11-29T12:14:45Z",
+ "last_alert_check": "2026-11-29T14:15:35Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-11",
-  "runs": 383,
-  "est_billable_minutes": 384,
+  "runs": 384,
+  "est_billable_minutes": 385,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -246,18 +246,18 @@
   }
  ],
  "next_deadline_text": "Tue 01 Dec 20:30 EET (Africa/Cairo) · 18:30 GMT UK · 18:30 UTC",
- "elite_last": "2026-11-29T07:00:25Z",
+ "elite_last": "2026-11-29T14:15:35Z",
  "elite_gw": 12,
  "push_devices": 0,
  "cadence": {
   "phase": "live",
   "interval_minutes": 120,
-  "hours_to_deadline": 54.25,
+  "hours_to_deadline": 52.24,
   "deadline": "2026-12-01T18:30:00Z",
   "gw": 13,
   "focus_hours": 36,
   "focus_from": "2026-11-30T06:30:00Z",
-  "next_due": "2026-11-29T14:14:45Z",
-  "computed_at": "2026-11-29T12:14:45Z"
+  "next_due": "2026-11-29T16:15:35Z",
+  "computed_at": "2026-11-29T14:15:35Z"
  }
 }
