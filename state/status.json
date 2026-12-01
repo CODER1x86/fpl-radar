@@ -1,10 +1,10 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-01T04:30:25Z",
+   "last_ok": "2026-12-01T04:40:23Z",
    "last_status": 200,
-   "ms": 138,
-   "bytes": 1809567,
+   "ms": 232,
+   "bytes": 1809574,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -19,9 +19,9 @@
    "last_error": null
   },
   "picks": {
-   "last_ok": "2026-11-30T22:35:25Z",
+   "last_ok": "2026-12-01T04:40:23Z",
    "last_status": 200,
-   "ms": 15,
+   "ms": 68,
    "bytes": 1866,
    "not_modified": false,
    "attempts": 1,
@@ -37,7 +37,7 @@
    "last_error": null
   },
   "elite": {
-   "last_ok": "2026-11-30T22:35:25Z",
+   "last_ok": "2026-12-01T04:40:23Z",
    "last_status": 200,
    "ms": null,
    "bytes": null,
@@ -58,14 +58,14 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-01T04:30:25Z",
+ "last_ingest_attempt": "2026-12-01T04:40:23Z",
  "fixtures_last_ok": "2026-12-01T04:30:25Z",
- "picks_last_ok": "2026-11-30T22:35:25Z",
+ "picks_last_ok": "2026-12-01T04:40:23Z",
  "history_last_ok": "2026-12-01T02:30:30Z",
- "market_last": "2026-12-01T03:35:34Z",
+ "market_last": "2026-12-01T04:40:23Z",
  "raw_last": "2026-11-30T18:15:25Z",
- "last_ingest_ok": "2026-12-01T04:30:25Z",
- "data_observed_at": "2026-12-01T04:30:25Z",
+ "last_ingest_ok": "2026-12-01T04:40:23Z",
+ "data_observed_at": "2026-12-01T04:40:23Z",
  "last_archive": "2026-11-30T21:15:28Z",
  "last_model_ok": "2026-12-01T04:20:26Z",
  "model_inputs_hash": "b0bc8a2af871215d",
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-01T04:30:25Z",
+ "last_alert_check": "2026-12-01T04:40:23Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 16,
-  "est_billable_minutes": 16,
+  "runs": 17,
+  "est_billable_minutes": 17,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -246,18 +246,18 @@
   }
  ],
  "next_deadline_text": "Tue 01 Dec 20:30 EET (Africa/Cairo) · 18:30 GMT UK · 18:30 UTC",
- "elite_last": "2026-11-30T22:35:25Z",
+ "elite_last": "2026-12-01T04:40:23Z",
  "elite_gw": 12,
  "push_devices": 0,
  "cadence": {
   "phase": "focus",
   "interval_minutes": 10,
-  "hours_to_deadline": 13.99,
+  "hours_to_deadline": 13.83,
   "deadline": "2026-12-01T18:30:00Z",
   "gw": 13,
   "focus_hours": 36,
   "focus_from": "2026-11-30T06:30:00Z",
-  "next_due": "2026-12-01T04:40:25Z",
-  "computed_at": "2026-12-01T04:30:25Z"
+  "next_due": "2026-12-01T04:50:23Z",
+  "computed_at": "2026-12-01T04:40:23Z"
  }
 }
