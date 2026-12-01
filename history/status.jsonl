@@ -411,3 +411,8 @@
 {"ts":"2026-12-01T10:30:28Z","id":126,"name":"O'Riley","from":["d",75],"to":["d",50],"news":"Ankle injury - 50% chance of playing","news_added":"2026-11-27T16:00:05.751888Z"}
 {"ts":"2026-12-01T14:05:33Z","id":280,"name":"Coyle","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-29T22:30:05.487081Z"}
 {"ts":"2026-12-01T14:05:33Z","id":340,"name":"Gelhardt","from":["i",0],"to":["i",0],"news":"Thigh injury - Expected back 14 Dec","news_added":"2026-11-23T12:00:05.467109Z"}
+{"ts":"2026-12-01T14:35:28Z","id":108,"name":"Wilson","from":["d",75],"to":["i",0],"news":"Ankle injury - Expected back 5 Dec","news_added":"2026-11-28T16:30:05.448452Z"}
+{"ts":"2026-12-01T14:35:28Z","id":561,"name":"Anselmino","from":["a",100],"to":["i",0],"news":"Unspecified injury - Unknown return date","news_added":"2026-12-01T14:30:05.580941Z"}
+{"ts":"2026-12-01T14:35:28Z","id":21,"name":"Nørgaard","from":["a",100],"to":["i",0],"news":"Achilles injury - Unknown return date","news_added":"2026-12-01T14:30:05.394959Z"}
+{"ts":"2026-12-01T14:35:28Z","id":367,"name":"Gakpo","from":["i",0],"to":["i",0],"news":"Calf injury - Expected back 5 Dec","news_added":"2026-11-22T16:30:05.520808Z"}
+{"ts":"2026-12-01T14:35:28Z","id":371,"name":"Gravenberch","from":["d",25],"to":["i",0],"news":"Foot injury - Unknown return date","news_added":"2026-11-03T17:00:09.626695Z"}
