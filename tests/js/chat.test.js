@@ -30,3 +30,22 @@ test('history keeps the last text turns only', () => {
 test('fmt escapes HTML and keeps bold and line breaks', () => {
   assert.equal(CHAT.fmt('<img onerror=x> **Saka**\n- go'), '&lt;img onerror=x&gt; <b>Saka</b><br>• go');
 });
+
+test('matchNames finds players written in Arabic or Latin', () => {
+  const P = { 1: { n: 'Mbeumo', own: 14 }, 2: { n: 'Wirtz', own: 24 }, 3: { n: 'Haaland', own: 76 }, 4: { n: 'Dubravka', own: 13 },
+    5: { n: 'B.Fernandes', fn: 'Bruno Borges', sn: 'Fernandes', own: 19 }, 6: { n: 'Gabriel', own: 27 }, 7: { n: 'Groß', own: 49 } };
+  const ids = q => CHAT.matchNames(q, P).map(m => m.id);
+  assert.deepEqual(ids('هغير موبيمو بفيرتز'), [1, 2]);
+  assert.deepEqual(ids('ترافورد ولا دوبرافكا'), [4]);
+  assert.deepEqual(ids('برونو كابتن؟'), [5]);
+  assert.deepEqual(ids('جروس و جابرييل'), [7, 6]);
+  assert.deepEqual(ids('haaland or wirtz'), [3, 2]);
+  assert.deepEqual(ids('who should I captain'), []);
+});
+test('market ranks ownership, points, transfers and price pressure', () => {
+  const rows = [{ id: 1, n: 'A', own: 50, pts: 10, tin: 100, tout: 900000 }, { id: 2, n: 'B', own: 5, pts: 80, tin: 300000, tout: 10 }, { id: 3, n: 'C', own: 30, pts: 40, tin: 5000, tout: 4000 }];
+  const M = CHAT.market(rows, 2);
+  assert.deepEqual(M.own.map(r => r.id), [1, 3]); assert.deepEqual(M.pts.map(r => r.id), [2, 3]);
+  assert.equal(M.tin[0].id, 2); assert.equal(M.tout[0].id, 1);
+  assert.equal(M.rise[0].id, 2); assert.equal(M.fall[0].id, 1);
+});

@@ -121,3 +121,18 @@ chCmpNote:'الكابتن والدكة مش باينين في الصورة، ف�
 chQCap:'مين الكابتن؟',chQTr:'أحسن تحويلة الجولة دي؟',chQChip:'ألعب شيب؟',chQRisk:'إيه أكبر خطر عليّا؟',chQRate:'قيّم تشكيلتي',chQBeat:'أغلب المنافس ده إزاي؟',
 chAutoScout:'قارن تشكيلتي بتشكيلة السكاوت دي: هو بيكسب عليّا فين، وأنا بكسب فين، وأنهي تحويلة واحدة تقفل الفرق أحسن؟',
 chAutoMine:'دي تشكيلتي الحقيقية دلوقتي. قيّمها وقولي أحسن حركة للجولة دي.',chSure:'أمسح؟'});
+// ---- v2.2 Market watch + fresher chat
+Object.assign(I18N.en,{
+mkTitle:'Market watch',mkOwn:'Most owned (top 20)',mkPts:'Most points (top 20)',mkIn:'Most transferred in this GW',mkOut:'Most transferred out this GW',
+mkRise:'Price rise pressure (estimate)',mkFall:'Price fall pressure (estimate)',mkCap:'most captained',mkVc:'vice',mkSel:'most selected',mkTin:'most bought',mkAvg:'average',
+mkCapWait:'FPL publishes this gameweek’s most-captained player after the deadline.',mkLive:'Live FPL data · {t}',mkPipe:'Pipeline data (live FPL not reachable)',
+mkNote:'★ = your squad. Rise/fall pressure is net transfers relative to ownership — an estimate, not FPL’s exact price rule.',
+chFresh:'Refreshing data…',chSub:'Your squad + Radar projections + live FPL data',
+chHello:'Hi! Ask me about captains, transfers, chips, prices or any player (Arabic names work too). I refresh the FPL data before every answer. Tap 📷 to attach a screenshot of <b>your squad</b> or a <b>scout / rival squad</b>.'});
+Object.assign(I18N.ar,{
+mkTitle:'السوق',mkOwn:'أكتر 20 لاعب امتلاكًا',mkPts:'أكتر 20 لاعب نقط',mkIn:'أكتر لاعيبة اتشروا الجولة دي',mkOut:'أكتر لاعيبة اتباعوا الجولة دي',
+mkRise:'مرشحين يغلوا (تقدير)',mkFall:'مرشحين يرخصوا (تقدير)',mkCap:'الأكتر كابتن',mkVc:'النايب',mkSel:'الأكتر اختيارًا',mkTin:'الأكتر شراءً',mkAvg:'المتوسط',
+mkCapWait:'FPL بينشر أكتر لاعب اتعمله كابتن في الجولة دي بعد الديدلاين.',mkLive:'بيانات FPL مباشرة · {t}',mkPipe:'بيانات الـ pipeline (FPL المباشر مش متاح)',
+mkNote:'★ = في فريقك. ضغط الغلو/الرخص = صافي التحويلات بالنسبة للامتلاك — تقدير، مش قاعدة FPL بالظبط.',
+chFresh:'بحدّث البيانات…',chSub:'تشكيلتك + توقعات Radar + بيانات FPL المباشرة',
+chHello:'أهلًا! اسألني عن الكابتن أو التحويلات أو الشيبس أو الأسعار أو أي لاعب (الأسامي بالعربي تمشي). بحدّث بيانات FPL قبل كل رد. دوس 📷 وضيف صورة <b>تشكيلتك</b> أو <b>تشكيلة منافس / سكاوت</b>.'});

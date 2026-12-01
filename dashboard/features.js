@@ -272,19 +272,103 @@ else {
       <div class="small" style="font-weight:700;margin-top:12px">${t('prFall')}</div>${sorted.slice(-8).reverse().map(row).join('')}`;
   }
 
+  // ---- Live FPL data (bootstrap-static through the read-only proxy, cached 5 min by the worker) ----------
+  // Gives the chat and the Market Watch card prices, status/news, ownership, transfers in/out, form and the
+  // official "most captained" between pipeline runs. Falls back to the pipeline's players.json when offline.
+  const LIVE = { at: 0, data: null, busy: null, pjAt: Date.now() };
+  async function refreshPJ() { // re-read the pipeline's all-player table when it is older than 5 minutes
+    if (Date.now() - LIVE.pjAt < 5 * 6e4) return;
+    try { const j = await fetch('data/players.json?ts=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null); if (j && j.rows) { PJ = j; LIVE.pjAt = Date.now(); } } catch (e) { }
+  }
+  async function liveData(force) {
+    if (!force && LIVE.data && Date.now() - LIVE.at < 5 * 6e4) return LIVE.data;
+    if (!PROXY) return null;
+    if (LIVE.busy) return LIVE.busy;
+    LIVE.busy = (async () => {
+      try {
+        const b = await prox('/bootstrap-static/');
+        const T = {}; b.teams.forEach(x => T[x.id] = x.short_name);
+        const PS = { 1: 'GKP', 2: 'DEF', 3: 'MID', 4: 'FWD' }, el = {};
+        b.elements.forEach(e => el[e.id] = { id: e.id, n: e.web_name, fn: e.first_name, sn: e.second_name, t: T[e.team], pos: PS[e.element_type],
+          c: e.now_cost / 10, st: e.status, ch: e.chance_of_playing_next_round, news: e.news, own: +e.selected_by_percent, pts: e.total_points,
+          form: +e.form, tin: e.transfers_in_event, tout: e.transfers_out_event, cce: e.cost_change_event / 10, mins: e.minutes,
+          xgi: +e.expected_goal_involvements, yc: e.yellow_cards, ppg: +e.points_per_game });
+        const ev = b.events.map(e => ({ id: e.id, deadline: e.deadline_time, finished: e.finished, cur: e.is_current, next: e.is_next,
+          avg: e.average_entry_score, hi: e.highest_score, cap: e.most_captained, vc: e.most_vice_captained, sel: e.most_selected,
+          tin: e.most_transferred_in, top: e.top_element, chips: (e.chip_plays || []).map(c => `${c.chip_name} ${c.num_played}`).join(', ') }));
+        LIVE.data = { ts: new Date().toISOString(), el, ev }; LIVE.at = Date.now();
+      } catch (e) { /* keep the last good copy */ }
+      LIVE.busy = null; return LIVE.data;
+    })();
+    return LIVE.busy;
+  }
+  // rows for market lists: live when available, else the pipeline table
+  const marketRows = () => LIVE.data ? Object.values(LIVE.data.el) : Object.values(ALLP()).map(p => ({ ...p, pos: ({ 1: 'GKP', 2: 'DEF', 3: 'MID', 4: 'FWD' })[p.posn] || p.pos }));
+  const fmtK = v => (Math.abs(v) >= 1e3 ? Math.round(v / 1e3) + 'k' : String(v));
+
+  // ---- Market watch card (Explore → Prices) --------------------------------------------------
+  function renderMarket() {
+    const box = $('#market'); if (!box || !D || !D.projection) return;
+    const rows = marketRows(); if (!rows.length) { box.innerHTML = `<div class="empty">${t('none')}</div>`; return; }
+    const M = CHAT.market(rows), mine = new Set(D.projection.squad || []), L = LIVE.data;
+    const r = (p, v) => `<div class="lv ${mine.has(p.id) ? 'mine-r' : ''}"><span class="n">${mine.has(p.id) ? '★ ' : ''}${esc(p.n)} <span class="mute small">${esc(p.t || '')} · £${p.c}</span></span><span class="p num" style="width:auto">${v}</span></div>`;
+    const blk = (k, list, v) => `<details ${k === 'mkOwn' ? 'open' : ''}><summary class="small" style="font-weight:700">${t(k)}</summary>${list.map(p => r(p, v(p))).join('')}</details>`;
+    let cap = '';
+    if (L) { const nmL = i => (L.el[i] || {}).n || '—', last = L.ev.filter(e => e.finished).slice(-1)[0], cur = L.ev.find(e => e.cur && !e.finished) || null;
+      const line = e => `GW${e.id}: ${t('mkCap')} <b>${esc(nmL(e.cap))}</b> · ${t('mkVc')} ${esc(nmL(e.vc))} · ${t('mkSel')} ${esc(nmL(e.sel))} · ${t('mkTin')} ${esc(nmL(e.tin))}${e.avg ? ` · ${t('mkAvg')} ${e.avg}` : ''}`;
+      cap = `<div class="small">${cur && cur.cap ? line(cur) + '<br>' : ''}${last && last.cap ? line(last) : ''}</div>`;
+      if (!cur || !cur.cap) cap += `<div class="small mute">${t('mkCapWait')}</div>`; }
+    box.innerHTML = `${cap}<div class="small mute">${L ? t('mkLive', { t: when(L.ts) }) : t('mkPipe')}</div>
+      ${blk('mkOwn', M.own, p => p.own + '%')}${blk('mkPts', M.pts, p => p.pts)}
+      ${blk('mkIn', M.tin, p => '+' + fmtK(p.tin != null ? p.tin : p.net))}${blk('mkOut', M.tout, p => '−' + fmtK(Math.abs(p.tout != null ? p.tout : p.net)))}
+      ${blk('mkRise', M.rise, p => '+' + fmtK(p.net))}${blk('mkFall', M.fall, p => fmtK(p.net))}
+      <div class="small mute" style="margin-top:6px">${t('mkNote')}</div>`;
+  }
+
   // ---- Ask Radar (free Workers AI through the proxy) -----------------------------------------
-  function askContext() {
+  // Everything the model may use: squad, plan, players named in the question (Arabic or Latin), a table of the
+  // relevant players with live status, the market, fixtures and the data timestamps.
+  function askContext(q = '', squadOverride = null) {
     const P = D.projection, by = D.byId, g = P.gws || [], pl = P.plan || { moves: [] }, L = (pl.lineups || [])[0] || P.lineups[0] || {};
-    const line = p => `${p.n} (${p.t} ${p.pos} £${p.c}${p.st !== 'a' ? ` status ${p.st}${p.ch != null ? ' ' + p.ch + '%' : ''}` : ''}) xP GW${g[0]} ${f1(p.b[0])}, next${g.length} ${f1(p.b.reduce((s, x) => s + x, 0))}${p.news ? ' — ' + p.news : ''}`;
-    const sq = (P.squad || []).map(i => by[i]).filter(Boolean);
-    const alts = ['GKP', 'DEF', 'MID', 'FWD'].map(pos => pos + ': ' + Object.values(by).filter(p => p.pos === pos && !(P.squad || []).includes(p.id) && p.b).sort((a, b) => (b.b[0] + b.b[1] + b.b[2]) - (a.b[0] + a.b[1] + a.b[2])).slice(0, 6).map(line).join('; ')).join('\n');
+    const LV = LIVE.data, live = i => (LV && LV.el[i]) || {};
+    const squad = squadOverride || P.squad || [];
+    const FX = P.fixtures || {}, fx = tm => g.slice(0, 3).map(w => ((FX[tm] || {})[w] || []).map(o => `${o[0]}(${o[1]})`).join('+') || 'blank').join(', ');
+    const ST = { a: 'available', d: 'doubtful', i: 'injured', s: 'SUSPENDED', u: 'unavailable', n: 'not in squad' };
+    const line = (p, full) => { const l = live(p.id), st = l.st || p.st, ch = l.ch != null ? l.ch : p.ch, news = l.news != null ? l.news : p.news;
+      const b = p.b || [];
+      return `${p.n} [${p.t} ${p.pos} £${l.c || p.c}] ${st && st !== 'a' ? ST[st] + (ch != null ? ' ' + ch + '%' : '') + (news ? ' "' + news + '"' : '') + ' | ' : ''}xP GW${g[0]} ${f1(b[0])}, next3 ${f1(b.slice(0, 3).reduce((s, x) => s + (x || 0), 0))}, next${g.length} ${f1(b.reduce((s, x) => s + (x || 0), 0))} | own ${l.own != null ? l.own : p.own}% | pts ${l.pts != null ? l.pts : p.pts}${Number.isFinite(l.form) ? ' form ' + l.form : ''}${Number.isFinite(l.mins) ? ' mins ' + l.mins : ''}${Number.isFinite(l.xgi) ? ' xGI ' + l.xgi : ''}${l.yc ? ' YC ' + l.yc : ''}${full ? ' | next: ' + fx(p.t) : ''}`; };
+    const pick = i => by[i] || ALLP()[i];
+    const sq = squad.map(pick).filter(Boolean);
+    // names in the question, including Arabic spellings
+    const names = {}; Object.values(by).forEach(p => names[p.id] = { n: p.n, own: p.own, fn: live(p.id).fn, sn: live(p.id).sn });
+    const hits = CHAT.matchNames(q, names), hitIds = hits.map(h => h.id);
+    // table: squad + named + top by xP (next 3) per position + market movers
+    const all = Object.values(by).filter(p => p.b), x3 = p => p.b.slice(0, 3).reduce((s, v) => s + (v || 0), 0);
+    const M = CHAT.market(marketRows());
+    const tbl = new Set([...['GKP', 'DEF', 'MID', 'FWD'].flatMap(pos => all.filter(p => p.pos === pos).sort((a, b) => x3(b) - x3(a)).slice(0, pos === 'GKP' ? 6 : 14).map(p => p.id)),
+      ...M.own.slice(0, 15).map(p => p.id), ...M.tin.slice(0, 10).map(p => p.id), ...M.tout.slice(0, 10).map(p => p.id)]);
+    squad.concat(hitIds).forEach(i => tbl.delete(i));
+    const done = (typeof getDone === 'function' ? getDone() : []).map(([o, i]) => `${nm(o)} -> ${nm(i)}`);
     const C = ((P.chips || {}).chips || []).map(c => `${c.name}: ${c.available ? c.verdict + (c.best_gw ? ' best GW' + c.best_gw : '') : 'used'}`).join('; ');
-    return [`Gameweeks projected: ${g.join(', ')}. Deadline GW${(D.gw || {}).next}: ${(D.gw || {}).next_deadline}. Bank £${P.bank}m, free transfers ${P.free_transfers_est}.`,
-      `MY SQUAD:\n${sq.map(line).join('\n')}`, `PLAN: transfers ${pl.moves.map(m => m.out_n + ' -> ' + m.in_n).join(', ') || 'none (roll)'}; captain ${L.captain_n || '?'}, vice ${L.vice_n || '?'}; XI ${(L.xi_n || []).join(', ')}.`,
-      `CHIPS: ${C}`, `BEST ALTERNATIVES (by xP next 3 GWs):\n${alts}`].join('\n\n');
+    const G = D.gw || {}, ms = Date.parse(G.next_deadline) - Date.now();
+    const mk = (lab, list, v) => `${lab}: ` + list.map(p => `${p.n}${squad.includes(p.id) ? '*' : ''} ${v(p)}`).join(', ');
+    let ev = '';
+    if (LV) { const n = i => (LV.el[i] || {}).n || '?'; ev = LV.ev.filter(e => (e.finished || e.cur) && e.cap).slice(-2).map(e => `GW${e.id}${e.finished ? '' : ' (in progress)'}: most captained ${n(e.cap)}, vice ${n(e.vc)}, most selected ${n(e.sel)}, most transferred in ${n(e.tin)}, average ${e.avg}, highest ${e.hi}${e.chips ? ', chips ' + e.chips : ''}`).join('\n'); }
+    const recentPrices = (D.prices || []).slice(-15).map(r => `${r.name} ${r.old}->${r.new} (${String(r.ts).slice(0, 10)})`).join(', ');
+    return [
+      `DATA AS OF: Radar model ${(D.status || {}).last_model_ok || '?'}; pipeline player table ${PJ && PJ.ts || '?'}; live FPL API ${LV ? LV.ts : 'not loaded'}; now ${new Date().toISOString()}.`,
+      `GAMEWEEK: next GW${G.next}, deadline ${G.next_deadline} (${ms > 0 ? Math.round(ms / 6e4) + ' minutes from now' : 'PASSED — GW' + G.next + ' is being played; transfers now count for the following GW'}). Projected GWs: ${g.join(', ')}. Bank £${P.bank}m, free transfers ${P.free_transfers_est}.`,
+      `MY SQUAD (public FPL picks from the last deadline${squadOverride ? '; replaced by a screenshot' : ''}; status codes: SUSPENDED is a ban, not an injury):\n${sq.map(p => line(p, true)).join('\n')}`,
+      done.length ? `TRANSFERS I ALREADY MADE THIS GW (marked in the app): ${done.join(', ')}` : '',
+      `RADAR PLAN: transfers ${pl.moves.map(m => m.out_n + ' -> ' + m.in_n + (m.gain != null ? ` (+${f1(m.gain)} xP)` : '')).join(', ') || 'none (roll)'}; captain ${L.captain_n || '?'}, vice ${L.vice_n || '?'}; XI ${(L.xi_n || []).join(', ')}.`,
+      hits.length ? `PLAYERS NAMED IN THE QUESTION (matched from the user's spelling): ${hits.map(h => `"${h.word}" = ${nm(h.id)}`).join(', ')}\n${hitIds.map(pick).filter(Boolean).map(p => line(p, true)).join('\n')}` : '',
+      `CHIPS: ${C}`,
+      `OTHER RELEVANT PLAYERS (top xP per position, most owned, most traded):\n${[...tbl].map(pick).filter(Boolean).map(p => line(p)).join('\n')}`,
+      `MARKET (${LV ? 'live FPL' : 'pipeline'}; * = in my squad):\n${mk('Most owned', M.own, p => p.own + '%')}\n${mk('Most points', M.pts, p => p.pts)}\n${mk('Most transferred in this GW', M.tin, p => '+' + fmtK(p.tin != null ? p.tin : p.net))}\n${mk('Most transferred out this GW', M.tout, p => '-' + fmtK(Math.abs(p.tout != null ? p.tout : p.net)))}\n${mk('Price rise pressure (estimate)', M.rise, p => '+' + fmtK(p.net))}\n${mk('Price fall pressure (estimate)', M.fall, p => fmtK(p.net))}${ev ? '\n' + ev : ''}${recentPrices ? '\nRecent price changes: ' + recentPrices : ''}`,
+    ].filter(Boolean).join('\n\n');
   }
   // shared with chat.js
-  window.RADAR = { ocrText, syncResult, allP: ALLP, askContext, nm,
+  window.RADAR = { ocrText, syncResult, allP: ALLP, askContext, nm, liveData, refreshPJ, renderMarket,
     useSync: r => { SS.res = r; SS.msg = ''; go('squad', 'sync'); renderSync(); } };
 
   // ---- hooks called by app.js --------------------------------------------------------------
@@ -293,11 +377,11 @@ else {
     if (view === 'squad' && p === 'sync') renderSync();
     if (view === 'squad' && p === 'review') renderReview();
     if (view === 'live' && p === 'live') renderLive();
-    if (view === 'explore' && p === 'prices') renderPressure();
+    if (view === 'explore' && p === 'prices') { renderPressure(); renderMarket(); liveData().then(renderMarket); }
   };
   window.onData = () => {
     if (window.onChatData) window.onChatData();
-    renderPressure();
+    renderPressure(); renderMarket();
     const on = document.querySelector('.view.on'); if (!on) return;
     const v = on.id.slice(2), b = document.querySelector(`[data-seg="${v}"] button.on`); if (b) window.onPane(v, b.dataset.p);
     if (v === 'live') renderLive(true);

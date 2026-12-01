@@ -176,3 +176,4 @@ html[dir=rtl] #chat-close{transform:scaleX(-1)}
 .ch-clip{background:var(--chip);color:var(--ink)}.ch-clip input{position:absolute;inset:0;opacity:0}
 .ch-send{background:var(--neon);color:var(--brand)}html[dir=rtl] .ch-send svg{transform:scaleX(-1)}
 .ch-clip svg,.ch-send svg{width:22px;height:22px}
+.lv.mine-r .n{font-weight:700}#market details{margin-top:10px}#market summary{cursor:pointer;padding:4px 0}

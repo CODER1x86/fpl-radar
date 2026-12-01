@@ -50,13 +50,24 @@ async function due(env) {
 
 // Ask Radar: free Workers AI (10,000 Neurons/day on the Free plan; over the limit calls fail, nothing is billed).
 // The app sends the question plus a compact summary of the user's own projections; the model answers ONLY from it.
-const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"];
-const SYSTEM = `You are FPL Radar, a Fantasy Premier League assistant. Answer using ONLY the data in the CONTEXT block
-(projected points "xP" from the Radar model, prices, availability, fixtures). If the data does not cover the question,
-say so. Give a clear recommendation first, then 2-4 short reasons with numbers from the context, then a confidence level
-(high/medium/low). Never invent injuries, news or statistics. Reply in the language of the question
-(Egyptian Arabic if the question is in Arabic). Keep it under 150 words.
-The CONTEXT may include SCREENSHOT SQUADS the user attached (read on their phone): "MY SQUAD (screenshot)" replaces the
+const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/meta/llama-3.1-8b-instruct"];
+const SYSTEM = `You are FPL Radar, an expert Fantasy Premier League assistant for one manager. Use ONLY the CONTEXT block
+(Radar model projections "xP", live FPL data: prices, status/news, ownership, transfers, points, form, fixtures, market)
+plus the earlier messages of this chat. Rules:
+- Read the whole chat: if the user already told you a decision (e.g. transfers they made), build on it; never repeat an
+  earlier answer word for word. A short follow-up ("so?", "search", "ما تدور", "طب و...") refers to the previous topic.
+- Player names may be written in Arabic or misspelled; the context lists how they were matched ("PLAYERS NAMED IN THE
+  QUESTION"). Use those players' lines. If a named player really is not in the context, say which name you could not find.
+- Status: SUSPENDED is a ban (not an injury); doubtful/injured come with a % and the official news text. Never invent
+  injuries, news, quotes or statistics. You cannot browse news sites: if asked to search, say you used the live FPL data
+  (give its time from DATA AS OF) and answer from it.
+- If the deadline has passed, say so and talk about the next gameweek.
+- Compare options with numbers: xP this GW, next 3 GWs, minutes, form, ownership, price trend, fixtures.
+- Format: a clear recommendation first, then 2-5 short reasons with numbers, then confidence (high/medium/low) and
+  what would change it. Under 220 words.
+- Reply in the user's language and dialect: Egyptian Arabic (عامية مصرية) when the question is in Arabic; keep player
+  and club names in Latin letters.
+The CONTEXT may include SCREENSHOT SQUADS the user attached (read on their phone): a squad from a screenshot replaces the
 public squad; "SCOUT SQUAD" is a rival's or a scouted team. When a scout squad is present, compare it with the user's
 squad: shared players, the rival's differentials (threats) and the user's differentials (edges), with xP numbers.`;
 async function ask(req, env, h, origin) {
@@ -65,18 +76,18 @@ async function ask(req, env, h, origin) {
   if (!env.AI) return Response.json({ error: "AI binding missing" }, { status: 503, headers: h });
   let body;
   try { body = await req.json(); } catch (e) { return Response.json({ error: "bad json" }, { status: 400, headers: h }); }
-  const q = String(body.q || "").slice(0, 500), context = String(body.context || "").slice(0, 16000);
+  const q = String(body.q || "").slice(0, 500), context = String(body.context || "").slice(0, 30000);
   if (!q.trim()) return Response.json({ error: "empty question" }, { status: 400, headers: h });
   // chat memory: the last few turns, text only (images never leave the phone)
-  const past = (Array.isArray(body.history) ? body.history : []).slice(-6)
+  const past = (Array.isArray(body.history) ? body.history : []).slice(-10)
     .filter(m => m && (m.role === "user" || m.role === "assistant") && m.content)
     .map(m => ({ role: m.role, content: String(m.content).slice(0, 1500) }));
   const messages = [{ role: "system", content: SYSTEM }, { role: "user", content: `CONTEXT:\n${context}` },
-    { role: "assistant", content: "Got it. I will answer only from this data." }, ...past, { role: "user", content: `QUESTION: ${q}` }];
+    { role: "assistant", content: "Got it. I will answer only from this data and the chat so far." }, ...past, { role: "user", content: `QUESTION: ${q}` }];
   let last = "";
   for (const m of MODELS) {
     try {
-      const r = await env.AI.run(m, { messages, max_tokens: 400, temperature: 0.2 });
+      const r = await env.AI.run(m, { messages, max_tokens: 700, temperature: 0.3 });
       const text = (r && (r.response || (r.result && r.result.response))) || "";
       if (text) return Response.json({ answer: text, model: m }, { headers: h });
     } catch (e) { last = String(e && e.message || e); }

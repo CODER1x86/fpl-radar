@@ -24,7 +24,59 @@ const CHAT = (() => {
   // minimal, safe formatting for model replies: escape, then **bold** and line breaks
   const fmt = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[-*•]\s+/gm, '• ').replace(/\n/g, '<br>');
-  return { compare, guessKind, history, fmt, xpN };
+  // ---- player names written in Arabic or Latin -> FPL ids (consonant skeletons, so "موبيمو" finds Mbeumo)
+  const AR = { 'ب': 'b', 'ت': 't', 'ط': 't', 'ث': 's', 'ج': 'j', 'ح': 'h', 'ه': 'h', 'خ': 'k', 'د': 'd', 'ض': 'd', 'ذ': 's', 'ز': 's', 'ظ': 's',
+    'ر': 'r', 'س': 's', 'ص': 's', 'ش': 's', 'غ': 'j', 'ف': 'f', 'ڤ': 'f', 'ق': 'k', 'ك': 'k', 'گ': 'j', 'ل': 'l', 'م': 'm', 'ن': 'n', 'پ': 'b' };
+  const isAr = s => /[؀-ۿ]/.test(s);
+  function skel(word) {
+    let s = String(word || '').toLowerCase();
+    if (isAr(s)) {
+      s = s.replace(/[ً-ٟـ]/g, '').replace(/[هة]$/, '');
+      return [...s].map(ch => AR[ch] || '').join('').replace(/(.)\1+/g, '$1');
+    }
+    s = s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/ø/g, 'o').replace(/ł/g, 'l').replace(/[^a-z]/g, '');
+    s = s.replace(/ph/g, 'f').replace(/th/g, 't').replace(/sch|sh|ch/g, 's').replace(/ck/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/[cq]/g, 'k')
+      .replace(/x/g, 'ks').replace(/[wv]/g, 'f').replace(/p/g, 'b').replace(/g/g, 'j').replace(/z/g, 's').replace(/[aeiouy]/g, '');
+    return s.replace(/(.)\1+/g, '$1');
+  }
+  // P: {id:{n, fn?, sn?, own?}}. Returns [{id, word}] for words in q that name only a few players.
+  function matchNames(q, P) {
+    const idx = [];
+    for (const id in P) {
+      const p = P[id], words = [p.n, p.fn, p.sn].filter(Boolean).join(' ').split(/[\s.\-']+/).filter(w => w.length > 1);
+      idx.push([+id, [...new Set(words.map(skel).filter(Boolean))], (p.n || '').toLowerCase(), +p.own || 0]);
+    }
+    const out = [], seen = new Set();
+    const words = String(q || '').split(/[\s،,.?!؟:;()"'\/]+/).filter(w => w.length > 2);
+    const find = w => {
+      const k = skel(w), lw = w.toLowerCase();
+      if (k.length < 2) return [];
+      let c = idx.filter(([, ks, n]) => ks.includes(k) || (k.length >= 4 && ks.some(x => x.length >= 4 && x.startsWith(k))) || (!isAr(w) && lw.length >= 4 && n.includes(lw)));
+      if (!c.length && k.length >= 4) c = idx.filter(([, ks]) => ks.some(x => x.length >= 3 && k.startsWith(x)));
+      return c;
+    };
+    for (const w of words) {
+      let c = find(w);
+      // Arabic words often carry a one-letter prefix: ب (with), و (and), ل / ك / ف, or the article ال
+      if (!c.length && isAr(w)) { const m = w.match(/^(?:ال|بال|وال|[بولكف])(.{3,})$/); if (m) c = find(m[1]); }
+      if (!c.length || c.length > 4) continue;
+      c.sort((a, b) => b[3] - a[3]).forEach(([id]) => { if (!seen.has(id)) { seen.add(id); out.push({ id, word: w }); } });
+    }
+    return out.slice(0, 12);
+  }
+  // Market lists from rows {id, n, t, c, own, pts, tin?, tout?, ni?}. Price outlook = net transfers relative to
+  // ownership: an estimate of pressure, not FPL's (unpublished) price rule.
+  function market(rows, n = 20) {
+    const net = r => r.ni != null ? +r.ni : (+r.tin || 0) - (+r.tout || 0);
+    const R = rows.map(r => ({ ...r, net: net(r), press: net(r) / ((+r.own || 0) * 1e4 + 2e4) }));
+    const by = (k, d = -1) => R.slice().sort((a, b) => d * ((+a[k] || 0) - (+b[k] || 0)));
+    const hasT = R.length && R[0].tin != null;
+    return { own: by('own').slice(0, n), pts: by('pts').slice(0, n),
+      tin: (hasT ? by('tin') : by('net')).slice(0, 15), tout: (hasT ? by('tout') : by('net', 1)).slice(0, 15),
+      rise: R.filter(r => r.net > 0).sort((a, b) => b.press - a.press).slice(0, 10),
+      fall: R.filter(r => r.net < 0).sort((a, b) => a.press - b.press).slice(0, 10) };
+  }
+  return { compare, guessKind, history, fmt, xpN, skel, matchNames, market };
 })();
 
 if (typeof module !== 'undefined') { module.exports = { CHAT }; }
@@ -116,10 +168,9 @@ else (() => {
     for (const f of [...files].slice(0, 4 - CH.pending.length)) if (/^image\//.test(f.type)) CH.pending.push({ file: f, url: URL.createObjectURL(f), kind: 'auto' });
     if (!CH.open) openChat(); else draw();
   }
-  function contextBlock() {
-    let c = R().askContext ? R().askContext() : '';
+  function contextBlock(ask) {
+    let c = R().askContext ? R().askContext(ask, CH.mineShot) : '';
     const P = allP(), g = (D.projection.gws || []), line = i => { const p = P[i]; return p ? `${p.n} (${p.t} ${PN[p.posn]} £${p.c}) xP GW${g[0]} ${f1((p.b || [])[0])}, next3 ${f1(CHAT.xpN(p, 3))}` : ''; };
-    if (CH.mineShot) c += `\n\nMY SQUAD (screenshot, replaces the public squad):\n${CH.mineShot.map(line).join('\n')}`;
     const s = CH.scouts[CH.scouts.length - 1];
     if (s) { const cmp = CHAT.compare(mySquad(), s.squad, P, FREngine.bestXI);
       c += `\n\nSCOUT SQUAD "${s.label}":\n${s.squad.map(line).join('\n')}\nCOMPARISON (best XI xP next ${cmp.k} GWs): me ${cmp.mine.horizon}, scout ${cmp.theirs.horizon}. Scout differentials: ${cmp.threats.map(nm).join(', ') || 'none'}. My differentials: ${cmp.edges.map(nm).join(', ') || 'none'}.`; }
@@ -168,10 +219,14 @@ else (() => {
     if (ask) {
       if (!PROXY) CH.msgs.push({ role: 'assistant', content: t('askErr', { e: 'no proxy' }), err: true });
       else {
-        CH.busyMsg = t('askWait'); draw();
+        CH.busyMsg = t('chFresh'); draw();
         try {
-          const hist = CHAT.history(CH.msgs.slice(0, start));
-          const r = await fetch(PROXY + '/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: ask, context: contextBlock(), history: hist }) });
+          // fresh data for every question: pipeline table (if older than 5 min) + live FPL (cached 5 min)
+          if (R().refreshPJ) await R().refreshPJ();
+          if (R().liveData) await R().liveData();
+          CH.busyMsg = t('askWait'); draw();
+          const hist = CHAT.history(CH.msgs.slice(0, start), 10);
+          const r = await fetch(PROXY + '/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: ask, context: contextBlock(ask), history: hist }) });
           const j = await r.json();
           CH.msgs.push(j.answer ? { role: 'assistant', content: j.answer, model: j.model } : { role: 'assistant', content: t('askErr', { e: j.error || r.status }), err: true });
         } catch (err) { CH.msgs.push({ role: 'assistant', content: t('askErr', { e: err.message || err }), err: true }); }
