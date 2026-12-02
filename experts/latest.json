@@ -1,25 +1,22 @@
 {
- "ts": "2026-12-01T06:39:38Z",
- "gw": 13,
+ "ts": "2026-12-02T06:34:11Z",
+ "gw": 14,
  "xi": [
-  {"id": 467, "name": "Sels", "mentions": 2},
-  {"id": 4, "name": "Gabriel", "mentions": 2},
-  {"id": 356, "name": "Virgil", "mentions": 2},
-  {"id": 112, "name": "Van Hecke", "mentions": 2},
-  {"id": 366, "name": "Wirtz", "mentions": 3},
-  {"id": 480, "name": "Gibbs-White", "mentions": 3},
-  {"id": 453, "name": "Barnes", "mentions": 2},
+  {"id": 112, "name": "Van Hecke", "mentions": 1},
+  {"id": 472, "name": "Murillo", "mentions": 1},
+  {"id": 362, "name": "Jacquet", "mentions": 1},
+  {"id": 426, "name": "B.Fernandes", "mentions": 2},
+  {"id": 480, "name": "Gibbs-White", "mentions": 2},
   {"id": 68, "name": "Tavernier", "mentions": 1},
-  {"id": 379, "name": "Isak", "mentions": 3},
-  {"id": 411, "name": "Haaland", "mentions": 4},
-  {"id": 170, "name": "Emegha", "mentions": 2}
+  {"id": 366, "name": "Wirtz", "mentions": 1},
+  {"id": 368, "name": "Szoboszlai", "mentions": 1},
+  {"id": 411, "name": "Haaland", "mentions": 1},
+  {"id": 379, "name": "Isak", "mentions": 1}
  ],
- "captain_id": 379,
- "notes": "GW13 3-4-3 built on Liverpool (v SUN) and Forest (at HUL) assets plus Haaland v LEE; main disagreement is the armband: Isak (PL Scout, The False 9) vs Haaland as the safe pick (Fantasy Football Hub).",
+ "captain_id": 426,
+ "notes": "Early GW13-14 previews only (Scout's GW14 selection not yet published, GW13 still in progress): both sources name Bruno Fernandes (COV home) as GW14 captain vs model's Tavernier; no GK named, so 10 players. Gibbs-White and Fernandes are the only double mentions.",
  "sources": [
-  {"name": "The Scout - Scout Selection GW13 (premierleague.com)", "url": "https://www.premierleague.com/en/news/4777710/scout-selection-best-fantasy-team-for-gameweek-13", "published": "2026-11-30"},
-  {"name": "Fantasy Football Scout - mini Scout Squad GW13", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/the-mini-scout-squad-our-top-picks-for-fpl-gameweek-13", "published": "2026-11-30"},
-  {"name": "Fantasy Football Hub - GW13 captain", "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-13-article-26-27", "published": "2026-11-30"},
-  {"name": "The False 9 - GW13 captain picks", "url": "https://thefalse9.com/2026/11/fpl-gw13-captain-picks-isak-haaland-28-november.html", "published": "2026-11-28"}
+  {"name": "Fantasy Football Hub - Best FPL players for GW13 and 14", "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-13-14-article-26-27", "published": "2026-12-01"},
+  {"name": "AllAboutFPL - GW13 fixtures & players to target for GW13 and 14", "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/", "published": "2026-11-30"}
  ]
 }
