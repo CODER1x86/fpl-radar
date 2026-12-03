@@ -1,22 +1,25 @@
 {
- "ts": "2026-12-02T06:34:11Z",
+ "ts": "2026-12-03T06:50:00Z",
  "gw": 14,
  "xi": [
-  {"id": 112, "name": "Van Hecke", "mentions": 1},
-  {"id": 472, "name": "Murillo", "mentions": 1},
-  {"id": 362, "name": "Jacquet", "mentions": 1},
-  {"id": 426, "name": "B.Fernandes", "mentions": 2},
+  {"id": 109, "name": "Verbruggen", "mentions": 1},
+  {"id": 60, "name": "Hill", "mentions": 2},
+  {"id": 334, "name": "Muharemović", "mentions": 2},
+  {"id": 332, "name": "Justin", "mentions": 1},
+  {"id": 426, "name": "B.Fernandes", "mentions": 3},
+  {"id": 68, "name": "Tavernier", "mentions": 2},
   {"id": 480, "name": "Gibbs-White", "mentions": 2},
-  {"id": 68, "name": "Tavernier", "mentions": 1},
-  {"id": 366, "name": "Wirtz", "mentions": 1},
-  {"id": 368, "name": "Szoboszlai", "mentions": 1},
-  {"id": 411, "name": "Haaland", "mentions": 1},
+  {"id": 366, "name": "Wirtz", "mentions": 2},
+  {"id": 453, "name": "Barnes", "mentions": 2},
+  {"id": 411, "name": "Haaland", "mentions": 4},
   {"id": 379, "name": "Isak", "mentions": 1}
  ],
- "captain_id": 426,
- "notes": "Early GW13-14 previews only (Scout's GW14 selection not yet published, GW13 still in progress): both sources name Bruno Fernandes (COV home) as GW14 captain vs model's Tavernier; no GK named, so 10 players. Gibbs-White and Fernandes are the only double mentions.",
+ "captain_id": 411,
+ "notes": "GW14 consensus: Haaland in every source, B.Fernandes (COV at home) the top mid and main captain rival; Bournemouth (Hull at home) and Leeds defence doubled up. Captain split: Haaland (aifpl 8.1 xP, FPL Copilot) vs B.Fernandes vs Tavernier (The False 9). The official Scout Selection for 2026/27 GW14 is not published yet.",
  "sources": [
-  {"name": "Fantasy Football Hub - Best FPL players for GW13 and 14", "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-13-14-article-26-27", "published": "2026-12-01"},
-  {"name": "AllAboutFPL - GW13 fixtures & players to target for GW13 and 14", "url": "https://allaboutfpl.com/2026/11/fpl-gw13-fixtures-players-to-target-for-gameweeks-13-and-14/", "published": "2026-11-30"}
+  {"name": "Fantasy Football Hub - Best FPL players GW13-14", "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-13-14-article-26-27", "published": "2026-12-01"},
+  {"name": "The False 9 - GW14 wildcard draft", "url": "https://thefalse9.com/2026/12/fpl-gw14-wildcard-draft.html", "published": "2026-12-02"},
+  {"name": "FPL Copilot - Best FPL team GW14", "url": "https://fplcopilot.com/blog/best-fpl-team-2026-27", "published": "2026-12-02"},
+  {"name": "AIFPL - GW14 captain rankings", "url": "https://aifpl.co.uk/captains", "published": "2026-12-03"}
  ]
 }
