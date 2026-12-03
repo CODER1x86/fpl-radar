@@ -1,19 +1,19 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-03T18:45:32Z",
+   "last_ok": "2026-12-03T20:45:41Z",
    "last_status": 200,
-   "ms": 228,
-   "bytes": 1816764,
+   "ms": 110,
+   "bytes": 1816788,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
   },
   "fixtures": {
-   "last_ok": "2026-12-03T16:45:45Z",
+   "last_ok": "2026-12-03T20:45:41Z",
    "last_status": 200,
-   "ms": 42,
-   "bytes": 413125,
+   "ms": 40,
+   "bytes": 414832,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -58,17 +58,17 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-03T18:45:32Z",
- "fixtures_last_ok": "2026-12-03T16:45:45Z",
+ "last_ingest_attempt": "2026-12-03T20:45:41Z",
+ "fixtures_last_ok": "2026-12-03T20:45:41Z",
  "picks_last_ok": "2026-12-03T16:45:45Z",
  "history_last_ok": "2026-12-03T16:45:45Z",
- "market_last": "2026-12-03T18:45:32Z",
- "raw_last": "2026-12-02T19:40:35Z",
- "last_ingest_ok": "2026-12-03T18:45:32Z",
- "data_observed_at": "2026-12-03T18:45:32Z",
- "last_archive": "2026-12-02T19:40:35Z",
- "last_model_ok": "2026-12-03T08:45:26Z",
- "model_inputs_hash": "a2c6730e29218ac1",
+ "market_last": "2026-12-03T20:45:41Z",
+ "raw_last": "2026-12-03T20:45:41Z",
+ "last_ingest_ok": "2026-12-03T20:45:41Z",
+ "data_observed_at": "2026-12-03T20:45:41Z",
+ "last_archive": "2026-12-03T20:45:41Z",
+ "last_model_ok": "2026-12-03T20:45:41Z",
+ "model_inputs_hash": "e8da6e46639428c2",
  "blanks_doubles": {
   "14": {
    "doubles": [],
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-03T18:45:32Z",
+ "last_alert_check": "2026-12-03T20:45:41Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 92,
-  "est_billable_minutes": 92,
+  "runs": 93,
+  "est_billable_minutes": 93,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -252,12 +252,12 @@
  "cadence": {
   "phase": "live",
   "interval_minutes": 120,
-  "hours_to_deadline": 40.24,
+  "hours_to_deadline": 38.24,
   "deadline": "2026-12-05T11:00:00Z",
   "gw": 14,
   "focus_hours": 36,
   "focus_from": "2026-12-03T23:00:00Z",
-  "next_due": "2026-12-03T20:45:32Z",
-  "computed_at": "2026-12-03T18:45:32Z"
+  "next_due": "2026-12-03T22:45:41Z",
+  "computed_at": "2026-12-03T20:45:41Z"
  }
 }

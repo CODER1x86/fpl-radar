@@ -452,3 +452,8 @@
 {"ts":"2026-12-03T18:45:32Z","id":576,"name":"Stroud","from":["d",75],"to":["d",50],"news":"Calf injury - 50% chance of playing","news_added":"2026-12-03T16:30:05.584185Z"}
 {"ts":"2026-12-03T18:45:32Z","id":331,"name":"Gudmundsson","from":["d",75],"to":["d",50],"news":"Back injury - 50% chance of playing","news_added":"2026-12-02T19:30:06.084503Z"}
 {"ts":"2026-12-03T18:45:32Z","id":343,"name":"James","from":["a",100],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-12-03T17:00:06.309217Z"}
+{"ts":"2026-12-03T20:45:41Z","id":282,"name":"Giles","from":["a",null],"to":["d",75],"news":"Thigh injury - 75% chance of playing","news_added":"2026-12-03T20:00:06.178533Z"}
+{"ts":"2026-12-03T20:45:41Z","id":576,"name":"Stroud","from":["d",50],"to":["d",25],"news":"Calf injury - 25% chance of playing","news_added":"2026-12-03T16:30:05.584185Z"}
+{"ts":"2026-12-03T20:45:41Z","id":638,"name":"Norton-Cuffy","from":["a",100],"to":["d",75],"news":"Knee injury - 75% chance of playing","news_added":"2026-12-03T20:00:06.462766Z"}
+{"ts":"2026-12-03T20:45:41Z","id":147,"name":"Tosin","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-20T15:30:06.265590Z"}
+{"ts":"2026-12-03T20:45:41Z","id":520,"name":"Bergvall","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-27T15:30:06.712878Z"}
