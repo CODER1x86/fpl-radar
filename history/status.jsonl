@@ -446,3 +446,9 @@
 {"ts":"2026-12-03T14:45:30Z","id":543,"name":"Diarra","from":["i",0],"to":["d",50],"news":"Muscular injury - 50% chance of playing","news_added":"2026-11-01T08:30:09.264068Z"}
 {"ts":"2026-12-03T14:45:30Z","id":552,"name":"Brobbey","from":["i",0],"to":["d",50],"news":"Muscular injury - 50% chance of playing","news_added":"2026-11-10T11:30:10.818854Z"}
 {"ts":"2026-12-03T16:45:45Z","id":576,"name":"Stroud","from":["a",null],"to":["d",75],"news":"Calf injury - 75% chance of playing","news_added":"2026-12-03T16:30:05.584185Z"}
+{"ts":"2026-12-03T18:45:32Z","id":153,"name":"Disasi","from":["n",0],"to":["a",100],"news":"","news_added":"2026-11-29T16:30:05.229660Z"}
+{"ts":"2026-12-03T18:45:32Z","id":204,"name":"Mitchell","from":["a",null],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-03T17:00:06.221627Z"}
+{"ts":"2026-12-03T18:45:32Z","id":577,"name":"Tomiyasu","from":["d",25],"to":["d",50],"news":"Calf injury - 50% chance of playing","news_added":"2026-09-21T13:30:09.030724Z"}
+{"ts":"2026-12-03T18:45:32Z","id":576,"name":"Stroud","from":["d",75],"to":["d",50],"news":"Calf injury - 50% chance of playing","news_added":"2026-12-03T16:30:05.584185Z"}
+{"ts":"2026-12-03T18:45:32Z","id":331,"name":"Gudmundsson","from":["d",75],"to":["d",50],"news":"Back injury - 50% chance of playing","news_added":"2026-12-02T19:30:06.084503Z"}
+{"ts":"2026-12-03T18:45:32Z","id":343,"name":"James","from":["a",100],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-12-03T17:00:06.309217Z"}
