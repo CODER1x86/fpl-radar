@@ -470,3 +470,6 @@
 {"ts":"2026-12-04T15:35:24Z","id":121,"name":"Mitoma","from":["i",0],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-07-24T18:30:10.661894Z"}
 {"ts":"2026-12-04T15:35:24Z","id":634,"name":"Fernandez-Pardo","from":["i",0],"to":["d",50],"news":"Foot injury - 50% chance of playing","news_added":"2026-11-29T14:30:06.094566Z"}
 {"ts":"2026-12-04T16:00:25Z","id":634,"name":"Fernandez-Pardo","from":["d",50],"to":["d",75],"news":"Foot injury - 75% chance of playing","news_added":"2026-11-29T14:30:06.094566Z"}
+{"ts":"2026-12-04T18:30:27Z","id":289,"name":"Crooks","from":["a",100],"to":["d",75],"news":"Head injury - 75% chance of playing","news_added":"2026-12-04T18:30:05.945586Z"}
+{"ts":"2026-12-04T18:30:27Z","id":586,"name":"Mendy","from":["a",100],"to":["d",75],"news":"Head injury - 75% chance of playing","news_added":"2026-12-04T18:30:06.286524Z"}
+{"ts":"2026-12-04T18:30:27Z","id":458,"name":"Joelinton","from":["i",0],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-11-05T16:57:40.468946Z"}
