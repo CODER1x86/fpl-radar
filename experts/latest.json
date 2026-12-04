@@ -1,25 +1,26 @@
 {
- "ts": "2026-12-03T06:50:00Z",
+ "ts": "2026-12-04T06:33:51Z",
  "gw": 14,
  "xi": [
-  {"id": 109, "name": "Verbruggen", "mentions": 1},
+  {"id": 385, "name": "Trafford", "mentions": 3},
+  {"id": 566, "name": "Silva", "mentions": 4},
   {"id": 60, "name": "Hill", "mentions": 2},
-  {"id": 334, "name": "Muharemović", "mentions": 2},
-  {"id": 332, "name": "Justin", "mentions": 1},
-  {"id": 426, "name": "B.Fernandes", "mentions": 3},
-  {"id": 68, "name": "Tavernier", "mentions": 2},
-  {"id": 480, "name": "Gibbs-White", "mentions": 2},
+  {"id": 4, "name": "Gabriel", "mentions": 1},
+  {"id": 115, "name": "De Cuyper", "mentions": 1},
+  {"id": 68, "name": "Tavernier", "mentions": 3},
+  {"id": 453, "name": "Barnes", "mentions": 3},
   {"id": 366, "name": "Wirtz", "mentions": 2},
-  {"id": 453, "name": "Barnes", "mentions": 2},
-  {"id": 411, "name": "Haaland", "mentions": 4},
-  {"id": 379, "name": "Isak", "mentions": 1}
+  {"id": 426, "name": "B.Fernandes", "mentions": 2},
+  {"id": 346, "name": "Calvert-Lewin", "mentions": 4},
+  {"id": 411, "name": "Haaland", "mentions": 3}
  ],
- "captain_id": 411,
- "notes": "GW14 consensus: Haaland in every source, B.Fernandes (COV at home) the top mid and main captain rival; Bournemouth (Hull at home) and Leeds defence doubled up. Captain split: Haaland (aifpl 8.1 xP, FPL Copilot) vs B.Fernandes vs Tavernier (The False 9). The official Scout Selection for 2026/27 GW14 is not published yet.",
+ "captain_id": 346,
+ "notes": "4-4-2 consensus (max 3 BOU). Captain split: Calvert-Lewin vs IPS (The Scout, FFS Q&A) vs B.Fernandes vs COV (RotoWire xP 7.48); Haaland at BRE is the safe template. Model captains Tavernier, who was benched midweek with illness.",
  "sources": [
-  {"name": "Fantasy Football Hub - Best FPL players GW13-14", "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-13-14-article-26-27", "published": "2026-12-01"},
-  {"name": "The False 9 - GW14 wildcard draft", "url": "https://thefalse9.com/2026/12/fpl-gw14-wildcard-draft.html", "published": "2026-12-02"},
-  {"name": "FPL Copilot - Best FPL team GW14", "url": "https://fplcopilot.com/blog/best-fpl-team-2026-27", "published": "2026-12-02"},
-  {"name": "AIFPL - GW14 captain rankings", "url": "https://aifpl.co.uk/captains", "published": "2026-12-03"}
+  {"name": "The Scout - Scout Selection GW14", "url": "https://www.premierleague.com/en/news/4782656/scout-selection-best-fantasy-team-for-gameweek-14", "published": "2026-12-03"},
+  {"name": "The Scout - GW14 transfer radar", "url": "https://www.premierleague.com/en/news/4782256", "published": "2026-12-03"},
+  {"name": "AllAboutFPL - GW14 Scout Picks", "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/", "published": "2026-12-03"},
+  {"name": "Fantasy Football Scout - GW14 Q&A (Tom Freeman)", "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa", "published": "2026-12-03"},
+  {"name": "RotoWire - FPL GW14 rankings", "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-14-rankings-best-players-captain-picks-gw14-149727", "published": "2026-12-03"}
  ]
 }
