@@ -469,3 +469,4 @@
 {"ts":"2026-12-04T15:05:28Z","id":486,"name":"McAtee","from":["d",75],"to":["i",0],"news":"Hamstring injury - Expected back 2 Jan","news_added":"2026-12-02T20:00:06.129898Z"}
 {"ts":"2026-12-04T15:35:24Z","id":121,"name":"Mitoma","from":["i",0],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-07-24T18:30:10.661894Z"}
 {"ts":"2026-12-04T15:35:24Z","id":634,"name":"Fernandez-Pardo","from":["i",0],"to":["d",50],"news":"Foot injury - 50% chance of playing","news_added":"2026-11-29T14:30:06.094566Z"}
+{"ts":"2026-12-04T16:00:25Z","id":634,"name":"Fernandez-Pardo","from":["d",50],"to":["d",75],"news":"Foot injury - 75% chance of playing","news_added":"2026-11-29T14:30:06.094566Z"}
