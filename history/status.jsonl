@@ -463,3 +463,7 @@
 {"ts":"2026-12-04T14:35:24Z","id":158,"name":"Gittens","from":["i",0],"to":["a",100],"news":"","news_added":"2026-09-26T05:30:09.245832Z"}
 {"ts":"2026-12-04T14:35:24Z","id":308,"name":"Furlong","from":["a",null],"to":["d",50],"news":"Knee injury - 50% chance of playing","news_added":"2026-12-04T14:30:06.267186Z"}
 {"ts":"2026-12-04T14:35:24Z","id":619,"name":"Palacios","from":["a",null],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-12-04T14:30:06.538624Z"}
+{"ts":"2026-12-04T15:05:28Z","id":596,"name":"Ruggeri","from":["i",0],"to":["i",0],"news":"Hamstring injury - Expected back 13 Dec","news_added":"2026-10-10T18:00:10.750593Z"}
+{"ts":"2026-12-04T15:05:28Z","id":422,"name":"Mazraoui","from":["d",50],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-11-30T16:30:06.615649Z"}
+{"ts":"2026-12-04T15:05:28Z","id":471,"name":"Milenković","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-02T19:30:06.130822Z"}
+{"ts":"2026-12-04T15:05:28Z","id":486,"name":"McAtee","from":["d",75],"to":["i",0],"news":"Hamstring injury - Expected back 2 Jan","news_added":"2026-12-02T20:00:06.129898Z"}
