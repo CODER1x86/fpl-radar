@@ -1,26 +1,85 @@
 {
- "ts": "2026-12-04T06:33:51Z",
+ "ts": "2026-12-05T06:33:30Z",
  "gw": 14,
  "xi": [
-  {"id": 385, "name": "Trafford", "mentions": 3},
-  {"id": 566, "name": "Silva", "mentions": 4},
-  {"id": 60, "name": "Hill", "mentions": 2},
-  {"id": 4, "name": "Gabriel", "mentions": 1},
-  {"id": 115, "name": "De Cuyper", "mentions": 1},
-  {"id": 68, "name": "Tavernier", "mentions": 3},
-  {"id": 453, "name": "Barnes", "mentions": 3},
-  {"id": 366, "name": "Wirtz", "mentions": 2},
-  {"id": 426, "name": "B.Fernandes", "mentions": 2},
-  {"id": 346, "name": "Calvert-Lewin", "mentions": 4},
-  {"id": 411, "name": "Haaland", "mentions": 3}
+  {
+   "id": 385,
+   "name": "Trafford",
+   "mentions": 3
+  },
+  {
+   "id": 4,
+   "name": "Gabriel",
+   "mentions": 1
+  },
+  {
+   "id": 115,
+   "name": "De Cuyper",
+   "mentions": 1
+  },
+  {
+   "id": 566,
+   "name": "Silva",
+   "mentions": 3
+  },
+  {
+   "id": 60,
+   "name": "Hill",
+   "mentions": 2
+  },
+  {
+   "id": 68,
+   "name": "Tavernier",
+   "mentions": 3
+  },
+  {
+   "id": 366,
+   "name": "Wirtz",
+   "mentions": 3
+  },
+  {
+   "id": 453,
+   "name": "Barnes",
+   "mentions": 3
+  },
+  {
+   "id": 426,
+   "name": "B.Fernandes",
+   "mentions": 2
+  },
+  {
+   "id": 411,
+   "name": "Haaland",
+   "mentions": 3
+  },
+  {
+   "id": 346,
+   "name": "Calvert-Lewin",
+   "mentions": 3
+  }
  ],
- "captain_id": 346,
- "notes": "4-4-2 consensus (max 3 BOU). Captain split: Calvert-Lewin vs IPS (The Scout, FFS Q&A) vs B.Fernandes vs COV (RotoWire xP 7.48); Haaland at BRE is the safe template. Model captains Tavernier, who was benched midweek with illness.",
+ "captain_id": 411,
+ "notes": "Unanimous: Trafford, Silva, Tavernier, Wirtz, Barnes, Haaland, Calvert-Lewin (Bournemouth v Hull & Leeds v Ipswich focus). Captain split: Scout=Calvert-Lewin, PLNewsNow=Wirtz, AllAboutFPL poll=Haaland; Haaland is captain/vice in all three, model prefers Tavernier.",
  "sources": [
-  {"name": "The Scout - Scout Selection GW14", "url": "https://www.premierleague.com/en/news/4782656/scout-selection-best-fantasy-team-for-gameweek-14", "published": "2026-12-03"},
-  {"name": "The Scout - GW14 transfer radar", "url": "https://www.premierleague.com/en/news/4782256", "published": "2026-12-03"},
-  {"name": "AllAboutFPL - GW14 Scout Picks", "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/", "published": "2026-12-03"},
-  {"name": "Fantasy Football Scout - GW14 Q&A (Tom Freeman)", "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/what-to-do-with-calafiori-konsa-jacksons-mins-captaincy-fpl-qa", "published": "2026-12-03"},
-  {"name": "RotoWire - FPL GW14 rankings", "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-14-rankings-best-players-captain-picks-gw14-149727", "published": "2026-12-03"}
+  {
+   "name": "The Scout (premierleague.com) - Scout Selection GW14",
+   "url": "https://www.premierleague.com/en/news/4782656/scout-selection-best-fantasy-team-for-gameweek-14",
+   "published": "2026-12-04"
+  },
+  {
+   "name": "Fantasy Football Scout - mini Scout Squad GW14",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/the-mini-scout-squad-our-top-picks-for-fpl-gameweek-14",
+   "published": "2026-12-04"
+  },
+  {
+   "name": "AllAboutFPL - GW14 Scout Picks",
+   "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
+   "published": "2026-12-04"
+  },
+  {
+   "name": "Premier League News Now - GW14 captain picks",
+   "url": "https://premierleaguenewsnow.com/2026/12/04/fpl-gameweek-14-captain-picks-wirtz-haaland-brentford/",
+   "published": "2026-12-04"
+  }
  ]
 }
