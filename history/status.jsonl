@@ -474,3 +474,6 @@
 {"ts":"2026-12-04T18:30:27Z","id":586,"name":"Mendy","from":["a",100],"to":["d",75],"news":"Head injury - 75% chance of playing","news_added":"2026-12-04T18:30:06.286524Z"}
 {"ts":"2026-12-04T18:30:27Z","id":458,"name":"Joelinton","from":["i",0],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-11-05T16:57:40.468946Z"}
 {"ts":"2026-12-05T09:30:27Z","id":561,"name":"Anselmino","from":["i",0],"to":["i",0],"news":"Thigh injury - Unknown return date","news_added":"2026-12-01T14:30:05.580941Z"}
+{"ts":"2026-12-05T14:20:30Z","id":357,"name":"Frimpong","from":["a",100],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-05T12:30:05.588486Z"}
+{"ts":"2026-12-05T14:20:30Z","id":372,"name":"Mac Allister","from":["a",null],"to":["s",0],"news":"Suspended until 19 Dec","news_added":"2026-12-05T14:00:06.577452Z"}
+{"ts":"2026-12-05T14:20:30Z","id":627,"name":"Barcola","from":["a",null],"to":["s",0],"news":"Suspended until 19 Dec","news_added":"2026-12-05T14:00:06.817305Z"}
