@@ -484,3 +484,5 @@
 {"ts":"2026-12-05T16:20:23Z","id":638,"name":"Norton-Cuffy","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-03T20:00:06.462766Z"}
 {"ts":"2026-12-05T16:20:23Z","id":331,"name":"Gudmundsson","from":["d",50],"to":["a",100],"news":"","news_added":"2026-12-02T19:30:06.084503Z"}
 {"ts":"2026-12-05T16:20:23Z","id":422,"name":"Mazraoui","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-30T16:30:06.615649Z"}
+{"ts":"2026-12-05T18:20:24Z","id":295,"name":"McBurnie","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-02T21:30:06.230465Z"}
+{"ts":"2026-12-05T18:20:24Z","id":420,"name":"Yoro","from":["a",100],"to":["d",75],"news":"Hamstring injury - 75% chance of playing","news_added":"2026-12-05T17:00:06.700257Z"}
