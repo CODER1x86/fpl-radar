@@ -1,0 +1,85 @@
+{
+ "gw": 13,
+ "projection_ts": "2026-12-01T18:05:31Z",
+ "model": "m3-cloud-1.0",
+ "n": 183,
+ "mae": 2.05,
+ "bias_actual_minus_proj": -0.268,
+ "squad": [
+  {
+   "id": 4,
+   "proj": 4.12,
+   "actual": 2
+  },
+  {
+   "id": 68,
+   "proj": 4.84,
+   "actual": 1
+  },
+  {
+   "id": 566,
+   "proj": 3.95,
+   "actual": 9
+  },
+  {
+   "id": 124,
+   "proj": 4.41,
+   "actual": 3
+  },
+  {
+   "id": 173,
+   "proj": 4.07,
+   "actual": 8
+  },
+  {
+   "id": 249,
+   "proj": 4.77,
+   "actual": 5
+  },
+  {
+   "id": 571,
+   "proj": 1.97,
+   "actual": 1
+  },
+  {
+   "id": 330,
+   "proj": 0.05,
+   "actual": 0
+  },
+  {
+   "id": 346,
+   "proj": 3.84,
+   "actual": 2
+  },
+  {
+   "id": 385,
+   "proj": 3.62,
+   "actual": 1
+  },
+  {
+   "id": 411,
+   "proj": 5.31,
+   "actual": 8
+  },
+  {
+   "id": 426,
+   "proj": 4.56,
+   "actual": 1
+  },
+  {
+   "id": 427,
+   "proj": 4.54,
+   "actual": 4
+  },
+  {
+   "id": 112,
+   "proj": 5.35,
+   "actual": 0
+  },
+  {
+   "id": 497,
+   "proj": 0.0,
+   "actual": 0
+  }
+ ]
+}
