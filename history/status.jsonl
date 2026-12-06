@@ -495,3 +495,4 @@
 {"ts":"2026-12-06T00:25:23Z","id":418,"name":"Maguire","from":["d",75],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-12-05T19:00:06.023910Z"}
 {"ts":"2026-12-06T00:25:23Z","id":420,"name":"Yoro","from":["d",75],"to":["d",50],"news":"Hamstring injury - 50% chance of playing","news_added":"2026-12-05T17:00:06.700257Z"}
 {"ts":"2026-12-06T00:25:23Z","id":423,"name":"Shaw","from":["a",100],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-12-05T22:30:06.051830Z"}
+{"ts":"2026-12-06T10:40:22Z","id":33,"name":"Mings","from":["a",null],"to":["d",75],"news":"Hamstring injury - 75% chance of playing","news_added":"2026-12-06T10:00:05.141137Z"}
