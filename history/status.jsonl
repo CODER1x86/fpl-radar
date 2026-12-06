@@ -491,3 +491,7 @@
 {"ts":"2026-12-05T20:25:25Z","id":418,"name":"Maguire","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-05T19:00:06.023910Z"}
 {"ts":"2026-12-05T20:25:25Z","id":167,"name":"Delap","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-02T21:00:06.141878Z"}
 {"ts":"2026-12-05T22:25:22Z","id":406,"name":"Kovačić","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-05T21:30:05.970410Z"}
+{"ts":"2026-12-06T00:25:23Z","id":42,"name":"Guessand","from":["n",0],"to":["a",100],"news":"","news_added":"2026-12-03T00:00:06.046204Z"}
+{"ts":"2026-12-06T00:25:23Z","id":418,"name":"Maguire","from":["d",75],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-12-05T19:00:06.023910Z"}
+{"ts":"2026-12-06T00:25:23Z","id":420,"name":"Yoro","from":["d",75],"to":["d",50],"news":"Hamstring injury - 50% chance of playing","news_added":"2026-12-05T17:00:06.700257Z"}
+{"ts":"2026-12-06T00:25:23Z","id":423,"name":"Shaw","from":["a",100],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-12-05T22:30:06.051830Z"}
