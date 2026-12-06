@@ -511,3 +511,5 @@
 {"ts":"2026-12-06T16:30:26Z","id":229,"name":"Tarkowski","from":["s",0],"to":["a",100],"news":"","news_added":"2026-11-23T21:00:06.268052Z"}
 {"ts":"2026-12-06T16:30:26Z","id":635,"name":"Larsson","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-06T15:00:05.894880Z"}
 {"ts":"2026-12-06T16:30:26Z","id":593,"name":"Dedić","from":["a",100],"to":["s",0],"news":"Suspended until 19 Dec","news_added":"2026-12-06T15:00:05.854343Z"}
+{"ts":"2026-12-06T18:30:24Z","id":268,"name":"King","from":["a",100],"to":["d",75],"news":"Ankle injury - 75% chance of playing","news_added":"2026-12-06T17:00:06.555944Z"}
+{"ts":"2026-12-06T18:30:24Z","id":450,"name":"Livramento","from":["d",75],"to":["d",75],"news":"Hamstring injury - 75% chance of playing","news_added":"2026-12-06T14:30:06.617747Z"}
