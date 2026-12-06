@@ -505,3 +505,6 @@
 {"ts":"2026-12-06T14:15:30Z","id":458,"name":"Joelinton","from":["d",50],"to":["a",100],"news":"","news_added":"2026-11-05T16:57:40.468946Z"}
 {"ts":"2026-12-06T14:15:30Z","id":634,"name":"Fernandez-Pardo","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-29T14:30:06.094566Z"}
 {"ts":"2026-12-06T14:15:30Z","id":533,"name":"Mukiele","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-02T21:30:06.432169Z"}
+{"ts":"2026-12-06T14:30:28Z","id":257,"name":"Bassey","from":["a",null],"to":["s",0],"news":"Suspended until 19 Dec","news_added":"2026-12-06T14:30:06.430550Z"}
+{"ts":"2026-12-06T14:30:28Z","id":269,"name":"Sessegnon","from":["a",100],"to":["d",75],"news":"Thigh injury - 75% chance of playing","news_added":"2026-12-06T14:30:06.458086Z"}
+{"ts":"2026-12-06T14:30:28Z","id":450,"name":"Livramento","from":["a",100],"to":["d",75],"news":"Thigh injury - 75% chance of playing","news_added":"2026-12-06T14:30:06.617747Z"}
