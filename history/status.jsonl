@@ -496,3 +496,12 @@
 {"ts":"2026-12-06T00:25:23Z","id":420,"name":"Yoro","from":["d",75],"to":["d",50],"news":"Hamstring injury - 50% chance of playing","news_added":"2026-12-05T17:00:06.700257Z"}
 {"ts":"2026-12-06T00:25:23Z","id":423,"name":"Shaw","from":["a",100],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-12-05T22:30:06.051830Z"}
 {"ts":"2026-12-06T10:40:22Z","id":33,"name":"Mings","from":["a",null],"to":["d",75],"news":"Hamstring injury - 75% chance of playing","news_added":"2026-12-06T10:00:05.141137Z"}
+{"ts":"2026-12-06T14:15:30Z","id":84,"name":"Collins","from":["i",0],"to":["i",0],"news":"Knee injury - Expected back 12 Dec","news_added":"2026-11-16T19:00:05.204970Z"}
+{"ts":"2026-12-06T14:15:30Z","id":90,"name":"Hickey","from":["i",0],"to":["i",0],"news":"Hamstring injury - Expected back 12 Dec","news_added":"2026-11-17T11:00:05.107723Z"}
+{"ts":"2026-12-06T14:15:30Z","id":99,"name":"Milambo","from":["i",0],"to":["i",0],"news":"Lack of match fitness - Expected back 12 Dec","news_added":"2026-07-23T12:01:23.384798Z"}
+{"ts":"2026-12-06T14:15:30Z","id":108,"name":"Wilson","from":["i",0],"to":["i",0],"news":"Ankle injury - Expected back 12 Dec","news_added":"2026-11-28T16:30:05.448452Z"}
+{"ts":"2026-12-06T14:15:30Z","id":208,"name":"Sarr","from":["i",0],"to":["i",0],"news":"Groin injury - Expected back 13 Dec","news_added":"2026-10-27T10:30:09.385934Z"}
+{"ts":"2026-12-06T14:15:30Z","id":367,"name":"Gakpo","from":["i",0],"to":["i",0],"news":"Calf injury - Expected back 12 Dec","news_added":"2026-11-22T16:30:05.520808Z"}
+{"ts":"2026-12-06T14:15:30Z","id":458,"name":"Joelinton","from":["d",50],"to":["a",100],"news":"","news_added":"2026-11-05T16:57:40.468946Z"}
+{"ts":"2026-12-06T14:15:30Z","id":634,"name":"Fernandez-Pardo","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-29T14:30:06.094566Z"}
+{"ts":"2026-12-06T14:15:30Z","id":533,"name":"Mukiele","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-02T21:30:06.432169Z"}
