@@ -515,3 +515,6 @@
 {"ts":"2026-12-06T18:30:24Z","id":450,"name":"Livramento","from":["d",75],"to":["d",75],"news":"Hamstring injury - 75% chance of playing","news_added":"2026-12-06T14:30:06.617747Z"}
 {"ts":"2026-12-06T22:35:25Z","id":432,"name":"Mainoo","from":["a",100],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-06T21:00:06.667965Z"}
 {"ts":"2026-12-06T22:35:25Z","id":514,"name":"Tel","from":["i",0],"to":["i",0],"news":"Ankle injury - Unknown return date","news_added":"2026-11-07T18:30:09.104275Z"}
+{"ts":"2026-12-07T15:55:30Z","id":419,"name":"Martinez","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-07T15:00:06.115927Z"}
+{"ts":"2026-12-07T15:55:30Z","id":420,"name":"Yoro","from":["d",50],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-12-05T17:00:06.700257Z"}
+{"ts":"2026-12-07T15:55:30Z","id":423,"name":"Shaw","from":["d",50],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-05T22:30:06.051830Z"}
