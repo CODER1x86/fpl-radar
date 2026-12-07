@@ -518,3 +518,4 @@
 {"ts":"2026-12-07T15:55:30Z","id":419,"name":"Martinez","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-07T15:00:06.115927Z"}
 {"ts":"2026-12-07T15:55:30Z","id":420,"name":"Yoro","from":["d",50],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-12-05T17:00:06.700257Z"}
 {"ts":"2026-12-07T15:55:30Z","id":423,"name":"Shaw","from":["d",50],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-05T22:30:06.051830Z"}
+{"ts":"2026-12-07T18:55:45Z","id":429,"name":"Rashford","from":["i",0],"to":["d",75],"news":"Hip injury - 75% chance of playing","news_added":"2026-10-20T20:00:09.925594Z"}
