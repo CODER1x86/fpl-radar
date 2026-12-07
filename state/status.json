@@ -1,18 +1,18 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-07T12:40:29Z",
+   "last_ok": "2026-12-07T13:40:40Z",
    "last_status": 200,
-   "ms": 36,
-   "bytes": 1822635,
+   "ms": 117,
+   "bytes": 1822559,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
   },
   "fixtures": {
-   "last_ok": "2026-12-07T10:40:28Z",
+   "last_ok": "2026-12-07T13:40:40Z",
    "last_status": 200,
-   "ms": 19,
+   "ms": 36,
    "bytes": 438275,
    "not_modified": false,
    "attempts": 1,
@@ -58,14 +58,14 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-07T12:40:29Z",
- "fixtures_last_ok": "2026-12-07T10:40:28Z",
+ "last_ingest_attempt": "2026-12-07T13:40:40Z",
+ "fixtures_last_ok": "2026-12-07T13:40:40Z",
  "picks_last_ok": "2026-12-07T08:40:21Z",
  "history_last_ok": "2026-12-07T08:40:21Z",
- "market_last": "2026-12-07T12:40:29Z",
+ "market_last": "2026-12-07T13:40:40Z",
  "raw_last": "2026-12-06T22:35:25Z",
- "last_ingest_ok": "2026-12-07T12:40:29Z",
- "data_observed_at": "2026-12-07T12:40:29Z",
+ "last_ingest_ok": "2026-12-07T13:40:40Z",
+ "data_observed_at": "2026-12-07T13:40:40Z",
  "last_archive": "2026-12-06T14:15:30Z",
  "last_model_ok": "2026-12-07T02:35:26Z",
  "model_inputs_hash": "17fa2119be021a84",
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-07T12:40:29Z",
+ "last_alert_check": "2026-12-07T13:40:40Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 265,
-  "est_billable_minutes": 265,
+  "runs": 266,
+  "est_billable_minutes": 266,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -252,12 +252,12 @@
  "cadence": {
   "phase": "quiet",
   "interval_minutes": 60,
-  "hours_to_deadline": 120.83,
+  "hours_to_deadline": 119.82,
   "deadline": "2026-12-12T13:30:00Z",
   "gw": 15,
   "focus_hours": 36,
   "focus_from": "2026-12-11T01:30:00Z",
-  "next_due": "2026-12-07T13:40:29Z",
-  "computed_at": "2026-12-07T12:40:29Z"
+  "next_due": "2026-12-07T14:40:40Z",
+  "computed_at": "2026-12-07T13:40:40Z"
  }
 }
