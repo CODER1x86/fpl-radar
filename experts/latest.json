@@ -1,46 +1,31 @@
 {
- "ts": "2026-12-05T06:33:30Z",
- "gw": 14,
+ "ts": "2026-12-07T06:33:03Z",
+ "gw": 15,
  "xi": [
   {
-   "id": 385,
-   "name": "Trafford",
-   "mentions": 3
-  },
-  {
-   "id": 4,
-   "name": "Gabriel",
-   "mentions": 1
+   "id": 1,
+   "name": "Raya",
+   "mentions": 2
   },
   {
    "id": 115,
    "name": "De Cuyper",
-   "mentions": 1
-  },
-  {
-   "id": 566,
-   "name": "Silva",
-   "mentions": 3
-  },
-  {
-   "id": 60,
-   "name": "Hill",
    "mentions": 2
   },
   {
-   "id": 68,
-   "name": "Tavernier",
-   "mentions": 3
+   "id": 356,
+   "name": "Virgil",
+   "mentions": 2
   },
   {
-   "id": 366,
-   "name": "Wirtz",
-   "mentions": 3
+   "id": 504,
+   "name": "Vuskovic",
+   "mentions": 2
   },
   {
-   "id": 453,
-   "name": "Barnes",
-   "mentions": 3
+   "id": 533,
+   "name": "Mukiele",
+   "mentions": 1
   },
   {
    "id": 426,
@@ -48,38 +33,43 @@
    "mentions": 2
   },
   {
-   "id": 411,
-   "name": "Haaland",
-   "mentions": 3
+   "id": 124,
+   "name": "Groß",
+   "mentions": 2
   },
   {
-   "id": 346,
-   "name": "Calvert-Lewin",
-   "mentions": 3
+   "id": 480,
+   "name": "Gibbs-White",
+   "mentions": 2
+  },
+  {
+   "id": 453,
+   "name": "Barnes",
+   "mentions": 2
+  },
+  {
+   "id": 481,
+   "name": "Anderson",
+   "mentions": 1
+  },
+  {
+   "id": 411,
+   "name": "Haaland",
+   "mentions": 2
   }
  ],
  "captain_id": 411,
- "notes": "Unanimous: Trafford, Silva, Tavernier, Wirtz, Barnes, Haaland, Calvert-Lewin (Bournemouth v Hull & Leeds v Ipswich focus). Captain split: Scout=Calvert-Lewin, PLNewsNow=Wirtz, AllAboutFPL poll=Haaland; Haaland is captain/vice in all three, model prefers Tavernier.",
+ "notes": "Early GW15 view (Mon): Scout/FFS final picks not out yet. XI = statz.ai GW15 picks; mentions=2 where FFS GW15 watchlist also names the player. Captain Haaland (vs CHE) narrowly over B.Fernandes (at CRY); model prefers Fernandes. Refresh Thu/Fri when The Scout publishes.",
  "sources": [
   {
-   "name": "The Scout (premierleague.com) - Scout Selection GW14",
-   "url": "https://www.premierleague.com/en/news/4782656/scout-selection-best-fantasy-team-for-gameweek-14",
-   "published": "2026-12-04"
+   "name": "statz.ai FPL GW15 tips (suggested XI + captain ranking)",
+   "url": "https://statz.ai/fpl/gameweek/15",
+   "published": "2026-12-06"
   },
   {
-   "name": "Fantasy Football Scout - mini Scout Squad GW14",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/the-mini-scout-squad-our-top-picks-for-fpl-gameweek-14",
-   "published": "2026-12-04"
-  },
-  {
-   "name": "AllAboutFPL - GW14 Scout Picks",
-   "url": "https://allaboutfpl.com/2026/12/fpl-gw14-scout-picks-based-on-stats-analysis-and-matchups/",
-   "published": "2026-12-04"
-  },
-  {
-   "name": "Premier League News Now - GW14 captain picks",
-   "url": "https://premierleaguenewsnow.com/2026/12/04/fpl-gameweek-14-captain-picks-wirtz-haaland-brentford/",
-   "published": "2026-12-04"
+   "name": "Fantasy Football Scout GW15 tips hub (watchlist; Scout Picks 'coming soon')",
+   "url": "https://www.fantasyfootballscout.co.uk/fpl-gameweek-15-tips-best-players-predicted-line-ups-team-news-more-4",
+   "published": "2026-12-06"
   }
  ]
 }
