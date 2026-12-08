@@ -520,3 +520,6 @@
 {"ts":"2026-12-07T15:55:30Z","id":423,"name":"Shaw","from":["d",50],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-05T22:30:06.051830Z"}
 {"ts":"2026-12-07T18:55:45Z","id":429,"name":"Rashford","from":["i",0],"to":["d",75],"news":"Hip injury - 75% chance of playing","news_added":"2026-10-20T20:00:09.925594Z"}
 {"ts":"2026-12-08T15:45:24Z","id":367,"name":"Gakpo","from":["i",0],"to":["d",50],"news":"Calf injury - 50% chance of playing","news_added":"2026-11-22T16:30:05.520808Z"}
+{"ts":"2026-12-08T19:45:30Z","id":33,"name":"Mings","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-06T10:00:05.141137Z"}
+{"ts":"2026-12-08T19:45:30Z","id":418,"name":"Maguire","from":["d",50],"to":["a",100],"news":"","news_added":"2026-12-05T19:00:06.023910Z"}
+{"ts":"2026-12-08T19:45:30Z","id":423,"name":"Shaw","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-05T22:30:06.051830Z"}
