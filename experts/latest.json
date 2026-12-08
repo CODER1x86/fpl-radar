@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-07T06:33:03Z",
+ "ts": "2026-12-08T06:33:13Z",
  "gw": 15,
  "xi": [
   {
-   "id": 1,
-   "name": "Raya",
-   "mentions": 2
+   "id": 496,
+   "name": "Kinsky",
+   "mentions": 1
   },
   {
    "id": 115,
@@ -13,14 +13,14 @@
    "mentions": 2
   },
   {
-   "id": 356,
-   "name": "Virgil",
-   "mentions": 2
-  },
-  {
    "id": 504,
    "name": "Vuskovic",
    "mentions": 2
+  },
+  {
+   "id": 112,
+   "name": "Van Hecke",
+   "mentions": 1
   },
   {
    "id": 533,
@@ -30,7 +30,12 @@
   {
    "id": 426,
    "name": "B.Fernandes",
-   "mentions": 2
+   "mentions": 3
+  },
+  {
+   "id": 453,
+   "name": "Barnes",
+   "mentions": 3
   },
   {
    "id": 124,
@@ -43,33 +48,33 @@
    "mentions": 2
   },
   {
-   "id": 453,
-   "name": "Barnes",
-   "mentions": 2
-  },
-  {
-   "id": 481,
-   "name": "Anderson",
-   "mentions": 1
-  },
-  {
    "id": 411,
    "name": "Haaland",
    "mentions": 2
+  },
+  {
+   "id": 379,
+   "name": "Isak",
+   "mentions": 1
   }
  ],
  "captain_id": 411,
- "notes": "Early GW15 view (Mon): Scout/FFS final picks not out yet. XI = statz.ai GW15 picks; mentions=2 where FFS GW15 watchlist also names the player. Captain Haaland (vs CHE) narrowly over B.Fernandes (at CRY); model prefers Fernandes. Refresh Thu/Fri when The Scout publishes.",
+ "notes": "Tue update (Scout/FFS final picks not out until Thu/Fri): statz.ai 7 Dec XI (Kinsky, Van Hecke, Isak replace Raya, Virgil, Anderson); B.Fernandes and Barnes named by all 3 sources. Captain Haaland (statz 6.8 vs Fernandes 6.2); model prefers Fernandes. FFFix also backs Gabriel and Calvert-Lewin.",
  "sources": [
   {
    "name": "statz.ai FPL GW15 tips (suggested XI + captain ranking)",
    "url": "https://statz.ai/fpl/gameweek/15",
-   "published": "2026-12-06"
+   "published": "2026-12-07"
   },
   {
    "name": "Fantasy Football Scout GW15 tips hub (watchlist; Scout Picks 'coming soon')",
    "url": "https://www.fantasyfootballscout.co.uk/fpl-gameweek-15-tips-best-players-predicted-line-ups-team-news-more-4",
-   "published": "2026-12-06"
+   "published": "2026-12-07"
+  },
+  {
+   "name": "Fantasy Football Fix GW15 transfer tips 2026/27",
+   "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
+   "published": "2026-12-07"
   }
  ]
 }
