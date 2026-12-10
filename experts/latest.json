@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-09T06:33:22Z",
+ "ts": "2026-12-10T06:33:45Z",
  "gw": 15,
  "xi": [
   {
-   "id": 82,
-   "name": "Kelleher",
-   "mentions": 2
+   "id": 109,
+   "name": "Verbruggen",
+   "mentions": 1
   },
   {
    "id": 115,
@@ -15,86 +15,76 @@
   {
    "id": 4,
    "name": "Gabriel",
-   "mentions": 2
+   "mentions": 1
   },
   {
-   "id": 504,
-   "name": "Vuskovic",
-   "mentions": 2
+   "id": 472,
+   "name": "Murillo",
+   "mentions": 1
   },
   {
    "id": 453,
    "name": "Barnes",
-   "mentions": 6
-  },
-  {
-   "id": 426,
-   "name": "B.Fernandes",
-   "mentions": 5
+   "mentions": 4
   },
   {
    "id": 366,
    "name": "Wirtz",
-   "mentions": 4
+   "mentions": 3
+  },
+  {
+   "id": 426,
+   "name": "B.Fernandes",
+   "mentions": 2
   },
   {
    "id": 480,
    "name": "Gibbs-White",
-   "mentions": 4
+   "mentions": 2
   },
   {
    "id": 411,
    "name": "Haaland",
-   "mentions": 5
+   "mentions": 3
+  },
+  {
+   "id": 106,
+   "name": "Thiago",
+   "mentions": 2
   },
   {
    "id": 346,
    "name": "Calvert-Lewin",
-   "mentions": 4
-  },
-  {
-   "id": 379,
-   "name": "Isak",
    "mentions": 2
   }
  ],
  "captain_id": 411,
- "notes": "3-4-3 consensus from 7 GW15 pieces (Scout Selection not yet published): Barnes, Bruno, Haaland, Wirtz, Gibbs-White, DCL most backed; Haaland (vs CHE) is the near-unanimous captain, alternatives Bruno (at CRY), Gibbs-White (at SUN), Barnes (at IPS). Disagreement: FFS says wait on DCL until GW16; model prefers Bruno captain.",
+ "notes": "Consensus 3-4-3 built around Barnes (4 sources), Wirtz and Haaland; captaincy split Haaland (FFS, fpldave) vs Wirtz (onefpl, scorezones) - model's Bruno Fernandes captaincy is not the expert default.",
  "sources": [
   {
-   "name": "Fantasy Football Hub - Best FPL players GW15",
-   "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-15-article-26-27",
-   "published": "2026-12-08"
+   "name": "The Scout - GW15 transfer radar (premierleague.com)",
+   "url": "https://www.premierleague.com/en/news/4790034",
+   "published": "2026-12-09"
   },
   {
-   "name": "Fantasy Football Hub - Best FPL captain GW15",
-   "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-15-article-26-27",
-   "published": "2026-12-08"
-  },
-  {
-   "name": "RotoWire - FPL GW15 rankings & captain picks",
-   "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-15-rankings-best-players-captain-picks-gw15-150355",
-   "published": "2026-12-07"
-  },
-  {
-   "name": "Fantasy Football Scout - GW15 tips hub (watchlists)",
-   "url": "https://www.fantasyfootballscout.co.uk/fpl-gameweek-15-tips-best-players-predicted-line-ups-team-news-more-4",
-   "published": "2026-12-07"
-  },
-  {
-   "name": "Fantasy Football Scout - Buy, keep or sell GW15",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/jackson-dcl-rogers-bruno-buy-keep-or-sell-in-gameweek-15",
-   "published": "2026-12-08"
-  },
-  {
-   "name": "Fantasy Football Scout via Brentford FC - GW15 hints",
+   "name": "Fantasy Football Scout - GW15 hints, tips and advice (via brentfordfc.com)",
    "url": "https://www.brentfordfc.com/en/news/fpl-fantasy-football-scout-gameweek-15-premier-league-2026-27-hints-tips-advice",
    "published": "2026-12-08"
   },
   {
-   "name": "Fantasy Football Fix - GW15 transfer tips",
-   "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
+   "name": "FPL Dave - GW15 tips",
+   "url": "https://www.fpldave.com/gameweek/15",
+   "published": "2026-12-09"
+  },
+  {
+   "name": "OneFPL - Best GW15 wildcard team",
+   "url": "https://onefpl.com/blog/best-fpl-gw15-wildcard-team-2026",
    "published": "2026-12-07"
+  },
+  {
+   "name": "Scorezones - GW15 captain picks",
+   "url": "https://www.scorezones.net/article/fpl-gw15-captain-picks-differentials-tips/",
+   "published": "2026-12-05"
   }
  ]
 }
