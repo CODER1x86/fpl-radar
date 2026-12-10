@@ -526,3 +526,7 @@
 {"ts":"2026-12-09T19:05:30Z","id":357,"name":"Frimpong","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-05T12:30:05.588486Z"}
 {"ts":"2026-12-09T19:05:30Z","id":367,"name":"Gakpo","from":["d",50],"to":["a",100],"news":"","news_added":"2026-11-22T16:30:05.520808Z"}
 {"ts":"2026-12-10T07:10:23Z","id":356,"name":"Virgil","from":["a",100],"to":["d",75],"news":"Knee injury - 75% chance of playing","news_added":"2026-12-10T07:00:06.082425Z"}
+{"ts":"2026-12-10T17:17:53Z","id":340,"name":"Gelhardt","from":["i",0],"to":["d",50],"news":"Thigh injury - 50% chance of playing","news_added":"2026-11-23T12:00:05.467109Z"}
+{"ts":"2026-12-10T17:17:53Z","id":576,"name":"Stroud","from":["d",25],"to":["i",0],"news":"Calf injury - Unknown return date","news_added":"2026-12-03T16:30:05.584185Z"}
+{"ts":"2026-12-10T17:17:53Z","id":450,"name":"Livramento","from":["d",75],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-12-06T14:30:06.617747Z"}
+{"ts":"2026-12-10T17:17:53Z","id":514,"name":"Tel","from":["i",0],"to":["a",100],"news":"","news_added":"2026-11-07T18:30:09.104275Z"}
