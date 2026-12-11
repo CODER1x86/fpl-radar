@@ -557,3 +557,7 @@
 {"ts":"2026-12-11T14:30:34Z","id":419,"name":"Martinez","from":["d",75],"to":["d",25],"news":"Unspecified injury - 25% chance of playing","news_added":"2026-12-07T15:00:06.115927Z"}
 {"ts":"2026-12-11T14:30:34Z","id":543,"name":"Diarra","from":["d",50],"to":["d",75],"news":"Muscular injury - 75% chance of playing","news_added":"2026-11-01T08:30:09.264068Z"}
 {"ts":"2026-12-11T14:30:34Z","id":552,"name":"Brobbey","from":["d",50],"to":["d",75],"news":"Muscular injury - 75% chance of playing","news_added":"2026-11-10T11:30:10.818854Z"}
+{"ts":"2026-12-11T15:00:32Z","id":596,"name":"Ruggeri","from":["i",0],"to":["a",100],"news":"","news_added":"2026-10-10T18:00:10.750593Z"}
+{"ts":"2026-12-11T15:00:32Z","id":93,"name":"Schuster","from":["a",100],"to":["i",0],"news":"Knock - Unknown return date","news_added":"2026-12-11T15:00:06.153300Z"}
+{"ts":"2026-12-11T15:00:32Z","id":107,"name":"Furo","from":["i",0],"to":["d",25],"news":"Unspecified injury - 25% chance of playing","news_added":"2026-09-14T14:00:09.985723Z"}
+{"ts":"2026-12-11T15:00:32Z","id":491,"name":"Igor Jesus","from":["a",100],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-11T15:00:06.525441Z"}
