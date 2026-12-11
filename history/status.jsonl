@@ -550,3 +550,10 @@
 {"ts":"2026-12-11T13:30:30Z","id":337,"name":"Aaronson","from":["a",null],"to":["i",0],"news":"Foot injury - Unknown return date","news_added":"2026-12-11T13:30:06.410658Z"}
 {"ts":"2026-12-11T13:30:30Z","id":343,"name":"James","from":["i",0],"to":["d",50],"news":"Hamstring injury - 50% chance of playing","news_added":"2026-12-03T17:00:06.309217Z"}
 {"ts":"2026-12-11T13:30:30Z","id":347,"name":"Nmecha","from":["a",null],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-11T13:30:06.448669Z"}
+{"ts":"2026-12-11T14:30:34Z","id":12,"name":"Saka","from":["i",0],"to":["i",0],"news":"Thigh injury - Expected back 27 Dec","news_added":"2026-10-21T20:30:09.540957Z"}
+{"ts":"2026-12-11T14:30:34Z","id":19,"name":"Zubimendi","from":["i",0],"to":["d",75],"news":"Hamstring injury - 75% chance of playing","news_added":"2026-11-16T19:00:05.154377Z"}
+{"ts":"2026-12-11T14:30:34Z","id":200,"name":"Lacroix","from":["i",0],"to":["a",100],"news":"","news_added":"2026-10-28T23:00:10.088612Z"}
+{"ts":"2026-12-11T14:30:34Z","id":308,"name":"Furlong","from":["d",50],"to":["i",0],"news":"Knee injury - Unknown return date","news_added":"2026-12-04T14:30:06.267186Z"}
+{"ts":"2026-12-11T14:30:34Z","id":419,"name":"Martinez","from":["d",75],"to":["d",25],"news":"Unspecified injury - 25% chance of playing","news_added":"2026-12-07T15:00:06.115927Z"}
+{"ts":"2026-12-11T14:30:34Z","id":543,"name":"Diarra","from":["d",50],"to":["d",75],"news":"Muscular injury - 75% chance of playing","news_added":"2026-11-01T08:30:09.264068Z"}
+{"ts":"2026-12-11T14:30:34Z","id":552,"name":"Brobbey","from":["d",50],"to":["d",75],"news":"Muscular injury - 75% chance of playing","news_added":"2026-11-10T11:30:10.818854Z"}
