@@ -545,3 +545,8 @@
 {"ts":"2026-12-11T11:30:25Z","id":356,"name":"Virgil","from":["d",75],"to":["d",50],"news":"Knee injury - 50% chance of playing","news_added":"2026-12-10T07:00:06.082425Z"}
 {"ts":"2026-12-11T12:30:30Z","id":360,"name":"Bradley","from":["i",0],"to":["i",0],"news":"Knee injury - Unknown return date","news_added":"2026-07-23T12:01:23.565711Z"}
 {"ts":"2026-12-11T12:30:30Z","id":363,"name":"Leoni","from":["i",0],"to":["i",0],"news":"Knee injury - Unknown return date","news_added":"2026-07-23T12:01:23.596909Z"}
+{"ts":"2026-12-11T13:30:30Z","id":335,"name":"Stach","from":["a",100],"to":["d",75],"news":"Hip injury - 75% chance of playing","news_added":"2026-12-11T13:30:06.379440Z"}
+{"ts":"2026-12-11T13:30:30Z","id":336,"name":"Okafor","from":["d",75],"to":["i",0],"news":"Thigh injury - Expected back 1 Jan","news_added":"2026-12-05T19:00:05.944794Z"}
+{"ts":"2026-12-11T13:30:30Z","id":337,"name":"Aaronson","from":["a",null],"to":["i",0],"news":"Foot injury - Unknown return date","news_added":"2026-12-11T13:30:06.410658Z"}
+{"ts":"2026-12-11T13:30:30Z","id":343,"name":"James","from":["i",0],"to":["d",50],"news":"Hamstring injury - 50% chance of playing","news_added":"2026-12-03T17:00:06.309217Z"}
+{"ts":"2026-12-11T13:30:30Z","id":347,"name":"Nmecha","from":["a",null],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-11T13:30:06.448669Z"}
