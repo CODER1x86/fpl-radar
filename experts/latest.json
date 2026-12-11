@@ -1,90 +1,19 @@
-{
- "ts": "2026-12-10T06:33:45Z",
- "gw": 15,
- "xi": [
-  {
-   "id": 109,
-   "name": "Verbruggen",
-   "mentions": 1
-  },
-  {
-   "id": 115,
-   "name": "De Cuyper",
-   "mentions": 2
-  },
-  {
-   "id": 4,
-   "name": "Gabriel",
-   "mentions": 1
-  },
-  {
-   "id": 472,
-   "name": "Murillo",
-   "mentions": 1
-  },
-  {
-   "id": 453,
-   "name": "Barnes",
-   "mentions": 4
-  },
-  {
-   "id": 366,
-   "name": "Wirtz",
-   "mentions": 3
-  },
-  {
-   "id": 426,
-   "name": "B.Fernandes",
-   "mentions": 2
-  },
-  {
-   "id": 480,
-   "name": "Gibbs-White",
-   "mentions": 2
-  },
-  {
-   "id": 411,
-   "name": "Haaland",
-   "mentions": 3
-  },
-  {
-   "id": 106,
-   "name": "Thiago",
-   "mentions": 2
-  },
-  {
-   "id": 346,
-   "name": "Calvert-Lewin",
-   "mentions": 2
-  }
- ],
+{"ts": "2026-12-11T06:50:00Z", "gw": 15, "xi": [
+ {"id": 496, "name": "Kinsky", "mentions": 2},
+ {"id": 115, "name": "De Cuyper", "mentions": 3},
+ {"id": 4, "name": "Gabriel", "mentions": 1},
+ {"id": 112, "name": "Van Hecke", "mentions": 1},
+ {"id": 426, "name": "B.Fernandes", "mentions": 3},
+ {"id": 480, "name": "Gibbs-White", "mentions": 2},
+ {"id": 366, "name": "Wirtz", "mentions": 2},
+ {"id": 453, "name": "Barnes", "mentions": 2},
+ {"id": 183, "name": "Rudoni", "mentions": 1},
+ {"id": 411, "name": "Haaland", "mentions": 3},
+ {"id": 379, "name": "Isak", "mentions": 1}],
  "captain_id": 411,
- "notes": "Consensus 3-4-3 built around Barnes (4 sources), Wirtz and Haaland; captaincy split Haaland (FFS, fpldave) vs Wirtz (onefpl, scorezones) - model's Bruno Fernandes captaincy is not the expert default.",
+ "notes": "All three sources captain Haaland (MCI v CHE); Bruno Fernandes, De Cuyper and Haaland are unanimous, Wirtz/Gibbs-White/Barnes picked by two. Disagreement: FPL Radar model captains Bruno (5.21 vs Haaland 4.81 xP) and sells Wirtz for Gibbs-White, while experts back owning both. Scout picks Mateta as 2nd FWD, Rotowire Isak. FFS Scout Squad picks were paywalled.",
  "sources": [
-  {
-   "name": "The Scout - GW15 transfer radar (premierleague.com)",
-   "url": "https://www.premierleague.com/en/news/4790034",
-   "published": "2026-12-09"
-  },
-  {
-   "name": "Fantasy Football Scout - GW15 hints, tips and advice (via brentfordfc.com)",
-   "url": "https://www.brentfordfc.com/en/news/fpl-fantasy-football-scout-gameweek-15-premier-league-2026-27-hints-tips-advice",
-   "published": "2026-12-08"
-  },
-  {
-   "name": "FPL Dave - GW15 tips",
-   "url": "https://www.fpldave.com/gameweek/15",
-   "published": "2026-12-09"
-  },
-  {
-   "name": "OneFPL - Best GW15 wildcard team",
-   "url": "https://onefpl.com/blog/best-fpl-gw15-wildcard-team-2026",
-   "published": "2026-12-07"
-  },
-  {
-   "name": "Scorezones - GW15 captain picks",
-   "url": "https://www.scorezones.net/article/fpl-gw15-captain-picks-differentials-tips/",
-   "published": "2026-12-05"
-  }
- ]
-}
+  {"name": "Premier League - The Scout: Scout Selection GW15", "url": "https://www.premierleague.com/en/news/4790184", "published": "2026-12-10"},
+  {"name": "Fantasy Football Hub - Best FPL players for GW15", "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-15-article-26-27", "published": "2026-12-08"},
+  {"name": "RotoWire - FPL GW15 rankings & captain picks", "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-15-rankings-best-players-captain-picks-gw15-150355", "published": "2026-12-10"}
+ ]}
