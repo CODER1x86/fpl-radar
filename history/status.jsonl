@@ -536,3 +536,9 @@
 {"ts":"2026-12-10T21:40:24Z","id":545,"name":"Sadiki","from":["a",null],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-10T21:30:06.667726Z"}
 {"ts":"2026-12-11T07:35:23Z","id":536,"name":"Reinildo","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-11T07:30:06.365141Z"}
 {"ts":"2026-12-11T07:35:23Z","id":545,"name":"Sadiki","from":["d",75],"to":["d",75],"news":"Calf injury - 75% chance of playing","news_added":"2026-12-10T21:30:06.667726Z"}
+{"ts":"2026-12-11T10:30:43Z","id":126,"name":"O'Riley","from":["i",0],"to":["d",75],"news":"Ankle injury - 75% chance of playing","news_added":"2026-11-27T16:00:05.751888Z"}
+{"ts":"2026-12-11T10:30:43Z","id":137,"name":"Tzimas","from":["d",25],"to":["d",50],"news":"Lack of match fitness - 50% chance of playing","news_added":"2026-07-23T12:01:23.432796Z"}
+{"ts":"2026-12-11T10:30:43Z","id":253,"name":"Andersen","from":["i",0],"to":["a",100],"news":"","news_added":"2026-11-27T13:00:06.047138Z"}
+{"ts":"2026-12-11T10:30:43Z","id":268,"name":"King","from":["d",75],"to":["i",0],"news":"Ankle injury - Expected back 16 Jan","news_added":"2026-12-06T17:00:06.555944Z"}
+{"ts":"2026-12-11T10:30:43Z","id":269,"name":"Sessegnon","from":["d",75],"to":["i",0],"news":"Thigh injury - Unknown return date","news_added":"2026-12-06T14:30:06.458086Z"}
+{"ts":"2026-12-11T10:30:43Z","id":635,"name":"Larsson","from":["d",75],"to":["i",0],"news":"Muscular injury - Expected back 26 Dec","news_added":"2026-12-06T15:00:05.894880Z"}
