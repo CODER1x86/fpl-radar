@@ -571,3 +571,9 @@
 {"ts":"2026-12-11T18:35:30Z","id":605,"name":"Yalcouyé","from":["i",0],"to":["i",0],"news":"Knee injury - Unknown return date","news_added":"2026-11-23T14:30:06.034940Z"}
 {"ts":"2026-12-11T18:35:30Z","id":262,"name":"Smith Rowe","from":["i",0],"to":["i",0],"news":"Hip injury - Unknown return date","news_added":"2026-11-20T11:30:05.541395Z"}
 {"ts":"2026-12-11T18:35:30Z","id":542,"name":"E.Le Fée","from":["i",0],"to":["i",0],"news":"Knee injury - Unknown return date","news_added":"2026-11-29T17:00:06.022267Z"}
+{"ts":"2026-12-12T16:30:25Z","id":87,"name":"Ajer","from":["a",null],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-12T14:30:05.953302Z"}
+{"ts":"2026-12-12T16:30:25Z","id":99,"name":"Milambo","from":["i",0],"to":["a",100],"news":"","news_added":"2026-07-23T12:01:23.384798Z"}
+{"ts":"2026-12-12T16:30:25Z","id":335,"name":"Stach","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-11T13:30:06.379440Z"}
+{"ts":"2026-12-12T16:30:25Z","id":343,"name":"James","from":["d",50],"to":["a",100],"news":"","news_added":"2026-12-03T17:00:06.309217Z"}
+{"ts":"2026-12-12T16:30:25Z","id":347,"name":"Nmecha","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-11T13:30:06.448669Z"}
+{"ts":"2026-12-12T16:30:25Z","id":462,"name":"Steur","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-29T14:30:05.969253Z"}
