@@ -1,10 +1,10 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-12T09:30:26Z",
+   "last_ok": "2026-12-12T09:40:27Z",
    "last_status": 200,
-   "ms": 122,
-   "bytes": 1823731,
+   "ms": 41,
+   "bytes": 1823797,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -58,16 +58,16 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-12T09:30:26Z",
+ "last_ingest_attempt": "2026-12-12T09:40:27Z",
  "fixtures_last_ok": "2026-12-12T07:10:36Z",
  "picks_last_ok": "2026-12-12T09:20:27Z",
  "history_last_ok": "2026-12-12T09:20:27Z",
  "market_last": "2026-12-12T09:10:21Z",
  "raw_last": "2026-12-12T00:40:31Z",
- "last_ingest_ok": "2026-12-12T09:30:26Z",
- "data_observed_at": "2026-12-12T09:30:26Z",
+ "last_ingest_ok": "2026-12-12T09:40:27Z",
+ "data_observed_at": "2026-12-12T09:40:27Z",
  "last_archive": "2026-12-11T19:53:57Z",
- "last_model_ok": "2026-12-12T08:40:25Z",
+ "last_model_ok": "2026-12-12T09:40:27Z",
  "model_inputs_hash": "aa99c4a80ac29ecb",
  "blanks_doubles": {
   "15": {
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-12T09:30:26Z",
+ "last_alert_check": "2026-12-12T09:40:27Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 459,
-  "est_billable_minutes": 459,
+  "runs": 460,
+  "est_billable_minutes": 460,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -252,12 +252,12 @@
  "cadence": {
   "phase": "focus",
   "interval_minutes": 10,
-  "hours_to_deadline": 3.99,
+  "hours_to_deadline": 3.83,
   "deadline": "2026-12-12T13:30:00Z",
   "gw": 15,
   "focus_hours": 36,
   "focus_from": "2026-12-11T01:30:00Z",
-  "next_due": "2026-12-12T09:40:26Z",
-  "computed_at": "2026-12-12T09:30:26Z"
+  "next_due": "2026-12-12T09:50:27Z",
+  "computed_at": "2026-12-12T09:40:27Z"
  }
 }
