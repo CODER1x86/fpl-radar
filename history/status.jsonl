@@ -586,3 +586,8 @@
 {"ts":"2026-12-12T22:40:27Z","id":170,"name":"Emegha","from":["d",75],"to":["d",50],"news":"Hamstring injury - 50% chance of playing","news_added":"2026-12-12T18:00:05.679898Z"}
 {"ts":"2026-12-12T22:40:27Z","id":454,"name":"Elanga","from":["a",100],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-12T21:00:05.776843Z"}
 {"ts":"2026-12-12T22:40:27Z","id":460,"name":"Willock","from":["a",null],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-12T21:00:05.788155Z"}
+{"ts":"2026-12-13T14:50:24Z","id":126,"name":"O'Riley","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-27T16:00:05.751888Z"}
+{"ts":"2026-12-13T14:50:24Z","id":159,"name":"Caicedo","from":["a",100],"to":["d",75],"news":"Back injury - 75% chance of playing","news_added":"2026-12-13T14:00:06.087368Z"}
+{"ts":"2026-12-13T14:50:24Z","id":536,"name":"Reinildo","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-11T07:30:06.365141Z"}
+{"ts":"2026-12-13T14:50:24Z","id":543,"name":"Diarra","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-01T08:30:09.264068Z"}
+{"ts":"2026-12-13T14:50:24Z","id":552,"name":"Brobbey","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-10T11:30:10.818854Z"}
