@@ -606,3 +606,5 @@
 {"ts":"2026-12-13T20:05:24Z","id":160,"name":"Garnacho","from":["a",null],"to":["n",0],"news":"Ineligible to face parent club - Expected back 21 Dec","news_added":"2026-12-13T19:00:06.022981Z"}
 {"ts":"2026-12-13T20:05:24Z","id":416,"name":"De Ligt","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-13T19:00:06.276940Z"}
 {"ts":"2026-12-13T20:05:24Z","id":428,"name":"Cunha","from":["a",null],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-13T19:00:06.308632Z"}
+{"ts":"2026-12-13T22:10:35Z","id":207,"name":"Mingueza","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-13T21:00:06.471328Z"}
+{"ts":"2026-12-13T22:10:35Z","id":549,"name":"Talbi","from":["d",75],"to":["d",75],"news":"Hamstring injury - 75% chance of playing","news_added":"2026-12-13T15:00:06.260755Z"}
