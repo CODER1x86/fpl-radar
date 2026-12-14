@@ -1,19 +1,80 @@
-{"ts": "2026-12-11T06:50:00Z", "gw": 15, "xi": [
- {"id": 496, "name": "Kinsky", "mentions": 2},
- {"id": 115, "name": "De Cuyper", "mentions": 3},
- {"id": 4, "name": "Gabriel", "mentions": 1},
- {"id": 112, "name": "Van Hecke", "mentions": 1},
- {"id": 426, "name": "B.Fernandes", "mentions": 3},
- {"id": 480, "name": "Gibbs-White", "mentions": 2},
- {"id": 366, "name": "Wirtz", "mentions": 2},
- {"id": 453, "name": "Barnes", "mentions": 2},
- {"id": 183, "name": "Rudoni", "mentions": 1},
- {"id": 411, "name": "Haaland", "mentions": 3},
- {"id": 379, "name": "Isak", "mentions": 1}],
+{
+ "ts": "2026-12-14T22:16:41Z",
+ "gw": 16,
+ "xi": [
+  {
+   "id": 109,
+   "name": "Verbruggen",
+   "mentions": 1
+  },
+  {
+   "id": 115,
+   "name": "De Cuyper",
+   "mentions": 1
+  },
+  {
+   "id": 334,
+   "name": "Muharemović",
+   "mentions": 1
+  },
+  {
+   "id": 504,
+   "name": "Vuskovic",
+   "mentions": 1
+  },
+  {
+   "id": 15,
+   "name": "Ødegaard",
+   "mentions": 2
+  },
+  {
+   "id": 366,
+   "name": "Wirtz",
+   "mentions": 2
+  },
+  {
+   "id": 480,
+   "name": "Gibbs-White",
+   "mentions": 2
+  },
+  {
+   "id": 124,
+   "name": "Groß",
+   "mentions": 2
+  },
+  {
+   "id": 40,
+   "name": "Rogers",
+   "mentions": 2
+  },
+  {
+   "id": 411,
+   "name": "Haaland",
+   "mentions": 2
+  },
+  {
+   "id": 346,
+   "name": "Calvert-Lewin",
+   "mentions": 2
+  }
+ ],
  "captain_id": 411,
- "notes": "All three sources captain Haaland (MCI v CHE); Bruno Fernandes, De Cuyper and Haaland are unanimous, Wirtz/Gibbs-White/Barnes picked by two. Disagreement: FPL Radar model captains Bruno (5.21 vs Haaland 4.81 xP) and sells Wirtz for Gibbs-White, while experts back owning both. Scout picks Mateta as 2nd FWD, Rotowire Isak. FFS Scout Squad picks were paywalled.",
+ "notes": "Early-week GW16 view (Scout Selection not yet published): Haaland (v Hull) is the captain favourite with Odegaard (v MUN) the main alternative; Calvert-Lewin and Odegaard are RotoWire's top buys. Disagreement: FPL Radar model now captains Tavernier (5.40 xP) over Haaland (5.37) - essentially a tie.",
  "sources": [
-  {"name": "Premier League - The Scout: Scout Selection GW15", "url": "https://www.premierleague.com/en/news/4790184", "published": "2026-12-10"},
-  {"name": "Fantasy Football Hub - Best FPL players for GW15", "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-15-article-26-27", "published": "2026-12-08"},
-  {"name": "RotoWire - FPL GW15 rankings & captain picks", "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-15-rankings-best-players-captain-picks-gw15-150355", "published": "2026-12-10"}
- ]}
+  {
+   "name": "RotoWire - FPL GW16 transfer tips",
+   "url": "https://www.rotowire.com/soccer/article/fpl-gw16-transfer-tips-best-players-to-buy-sell-and-hold-151528",
+   "published": "2026-12-14"
+  },
+  {
+   "name": "Fantasy Football Scout - Who has the best fixtures from GW16",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
+   "published": "2026-12-14"
+  },
+  {
+   "name": "OneFPL - GW16 captain picks",
+   "url": "https://onefpl.com/blog/fpl-gw16-captain-picks-2026",
+   "published": "2026-12-14"
+  }
+ ]
+}
