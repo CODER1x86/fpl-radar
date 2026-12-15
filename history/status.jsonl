@@ -614,3 +614,6 @@
 {"ts":"2026-12-14T21:45:27Z","id":147,"name":"Tosin","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-14T21:30:06.083509Z"}
 {"ts":"2026-12-14T21:45:27Z","id":455,"name":"Tonali","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-14T20:30:05.733564Z"}
 {"ts":"2026-12-14T23:45:35Z","id":295,"name":"McBurnie","from":["d",75],"to":["d",75],"news":"Thigh injury - 75% chance of playing","news_added":"2026-12-14T21:30:06.231567Z"}
+{"ts":"2026-12-15T15:45:29Z","id":363,"name":"Leoni","from":["i",0],"to":["i",0],"news":"Knee injury - Expected back 30 Dec","news_added":"2026-07-23T12:01:23.596909Z"}
+{"ts":"2026-12-15T15:45:29Z","id":374,"name":"Endo","from":["a",100],"to":["i",0],"news":"Muscular injury - Expected back 30 Jan","news_added":"2026-12-15T15:30:05.386794Z"}
+{"ts":"2026-12-15T15:45:29Z","id":147,"name":"Tosin","from":["d",75],"to":["d",75],"news":"Calf injury - 75% chance of playing","news_added":"2026-12-14T21:30:06.083509Z"}
