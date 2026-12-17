@@ -632,3 +632,6 @@
 {"ts":"2026-12-17T15:15:30Z","id":635,"name":"Larsson","from":["i",0],"to":["d",75],"news":"Muscular injury - 75% chance of playing","news_added":"2026-12-06T15:00:05.894880Z"}
 {"ts":"2026-12-17T15:15:30Z","id":295,"name":"McBurnie","from":["d",75],"to":["i",0],"news":"Thigh injury - Unknown return date","news_added":"2026-12-14T21:30:06.231567Z"}
 {"ts":"2026-12-17T15:15:30Z","id":553,"name":"Isidor","from":["d",50],"to":["d",75],"news":"Hamstring injury - 75% chance of playing","news_added":"2026-12-13T16:30:05.980255Z"}
+{"ts":"2026-12-17T16:15:28Z","id":331,"name":"Gudmundsson","from":["a",100],"to":["d",75],"news":"Knock - 75% chance of playing","news_added":"2026-12-17T15:30:05.729988Z"}
+{"ts":"2026-12-17T16:15:28Z","id":332,"name":"Justin","from":["a",null],"to":["d",75],"news":"Knock - 75% chance of playing","news_added":"2026-12-17T15:30:05.741703Z"}
+{"ts":"2026-12-17T16:15:28Z","id":346,"name":"Calvert-Lewin","from":["a",100],"to":["d",75],"news":"Knock - 75% chance of playing","news_added":"2026-12-17T15:30:05.764040Z"}

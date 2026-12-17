@@ -1,18 +1,18 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-17T15:15:30Z",
+   "last_ok": "2026-12-17T16:15:28Z",
    "last_status": 200,
-   "ms": 203,
-   "bytes": 1834067,
+   "ms": 259,
+   "bytes": 1834953,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
   },
   "fixtures": {
-   "last_ok": "2026-12-17T13:15:26Z",
+   "last_ok": "2026-12-17T16:15:28Z",
    "last_status": 200,
-   "ms": 75,
+   "ms": 82,
    "bytes": 460914,
    "not_modified": false,
    "attempts": 1,
@@ -28,9 +28,9 @@
    "last_error": null
   },
   "history": {
-   "last_ok": "2026-12-17T09:55:25Z",
+   "last_ok": "2026-12-17T16:15:28Z",
    "last_status": 200,
-   "ms": 17,
+   "ms": 165,
    "bytes": 4373,
    "not_modified": false,
    "attempts": 1,
@@ -58,14 +58,14 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-17T15:15:30Z",
- "fixtures_last_ok": "2026-12-17T13:15:26Z",
+ "last_ingest_attempt": "2026-12-17T16:15:28Z",
+ "fixtures_last_ok": "2026-12-17T16:15:28Z",
  "picks_last_ok": "2026-12-17T15:15:30Z",
- "history_last_ok": "2026-12-17T09:55:25Z",
- "market_last": "2026-12-17T15:15:30Z",
+ "history_last_ok": "2026-12-17T16:15:28Z",
+ "market_last": "2026-12-17T16:15:28Z",
  "raw_last": "2026-12-17T04:45:32Z",
- "last_ingest_ok": "2026-12-17T15:15:30Z",
- "data_observed_at": "2026-12-17T15:15:30Z",
+ "last_ingest_ok": "2026-12-17T16:15:28Z",
+ "data_observed_at": "2026-12-17T16:15:28Z",
  "last_archive": "2026-12-16T21:45:23Z",
  "last_model_ok": "2026-12-17T09:55:25Z",
  "model_inputs_hash": "234054fb6e21b172",
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-17T15:15:30Z",
+ "last_alert_check": "2026-12-17T16:15:28Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 568,
-  "est_billable_minutes": 568,
+  "runs": 569,
+  "est_billable_minutes": 569,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -252,12 +252,12 @@
  "cadence": {
   "phase": "quiet",
   "interval_minutes": 60,
-  "hours_to_deadline": 43.74,
+  "hours_to_deadline": 42.74,
   "deadline": "2026-12-19T11:00:00Z",
   "gw": 16,
   "focus_hours": 36,
   "focus_from": "2026-12-17T23:00:00Z",
-  "next_due": "2026-12-17T16:15:30Z",
-  "computed_at": "2026-12-17T15:15:30Z"
+  "next_due": "2026-12-17T17:15:28Z",
+  "computed_at": "2026-12-17T16:15:28Z"
  }
 }
