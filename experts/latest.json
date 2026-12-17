@@ -1,80 +1,26 @@
 {
- "ts": "2026-12-14T22:16:41Z",
+ "ts": "2026-12-17T06:50:00Z",
  "gw": 16,
  "xi": [
-  {
-   "id": 109,
-   "name": "Verbruggen",
-   "mentions": 1
-  },
-  {
-   "id": 115,
-   "name": "De Cuyper",
-   "mentions": 1
-  },
-  {
-   "id": 334,
-   "name": "Muharemović",
-   "mentions": 1
-  },
-  {
-   "id": 504,
-   "name": "Vuskovic",
-   "mentions": 1
-  },
-  {
-   "id": 15,
-   "name": "Ødegaard",
-   "mentions": 2
-  },
-  {
-   "id": 366,
-   "name": "Wirtz",
-   "mentions": 2
-  },
-  {
-   "id": 480,
-   "name": "Gibbs-White",
-   "mentions": 2
-  },
-  {
-   "id": 124,
-   "name": "Groß",
-   "mentions": 2
-  },
-  {
-   "id": 40,
-   "name": "Rogers",
-   "mentions": 2
-  },
-  {
-   "id": 411,
-   "name": "Haaland",
-   "mentions": 2
-  },
-  {
-   "id": 346,
-   "name": "Calvert-Lewin",
-   "mentions": 2
-  }
+  {"id": 109, "name": "Verbruggen", "mentions": 2},
+  {"id": 115, "name": "De Cuyper", "mentions": 2},
+  {"id": 566, "name": "Silva", "mentions": 3},
+  {"id": 334, "name": "Muharemović", "mentions": 1},
+  {"id": 68, "name": "Tavernier", "mentions": 2},
+  {"id": 15, "name": "Ødegaard", "mentions": 2},
+  {"id": 366, "name": "Wirtz", "mentions": 2},
+  {"id": 127, "name": "Gomez", "mentions": 2},
+  {"id": 411, "name": "Haaland", "mentions": 4},
+  {"id": 346, "name": "Calvert-Lewin", "mentions": 2},
+  {"id": 79, "name": "Evanilson", "mentions": 2}
  ],
  "captain_id": 411,
- "notes": "Early-week GW16 view (Scout Selection not yet published): Haaland (v Hull) is the captain favourite with Odegaard (v MUN) the main alternative; Calvert-Lewin and Odegaard are RotoWire's top buys. Disagreement: FPL Radar model now captains Tavernier (5.40 xP) over Haaland (5.37) - essentially a tie.",
+ "notes": "Haaland (v Hull) is the near-unanimous GW16 captain (RotoWire #1, Hub AI by 2+ pts, The False 9); De Cuyper/Tavernier/Calvert-Lewin are the alternatives. Disagreement: FPL Radar model captains Gross (5.38 xP) over Haaland (5.37), a statistical tie. Scout Selection for GW16 2026/27 not yet published; Bournemouth/Liverpool/Man City played Carabao Cup QFs midweek (rotation watch).",
  "sources": [
-  {
-   "name": "RotoWire - FPL GW16 transfer tips",
-   "url": "https://www.rotowire.com/soccer/article/fpl-gw16-transfer-tips-best-players-to-buy-sell-and-hold-151528",
-   "published": "2026-12-14"
-  },
-  {
-   "name": "Fantasy Football Scout - Who has the best fixtures from GW16",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/who-has-the-best-fixtures-from-fpl-gameweek-16",
-   "published": "2026-12-14"
-  },
-  {
-   "name": "OneFPL - GW16 captain picks",
-   "url": "https://onefpl.com/blog/fpl-gw16-captain-picks-2026",
-   "published": "2026-12-14"
-  }
+  {"name": "RotoWire - FPL GW16 rankings & captain picks", "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-16-rankings-best-players-captain-picks-gw16-151695", "published": "2026-12-16"},
+  {"name": "Fantasy Football Hub - GW16 AI teams", "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-16-article-26-27", "published": "2026-12-16"},
+  {"name": "The False 9 - GW16 captain picks", "url": "https://thefalse9.com/2026/12/fpl-gw16-captain-picks.html", "published": "2026-12-17"},
+  {"name": "Fantasy Football Scout - GW16 early Scout Picks", "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups", "published": "2026-12-14"},
+  {"name": "Fantasy Six Pack - 2026-27 GW16 tips", "url": "https://fantasysixpack.net/2026-27-fpl-gameweek-16-tips/", "published": "2026-12-16"}
  ]
 }
