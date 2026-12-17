@@ -621,3 +621,6 @@
 {"ts":"2026-12-15T19:45:26Z","id":547,"name":"Mundle","from":["i",0],"to":["i",0],"news":"Knee injury - Expected back 2 Jan","news_added":"2026-09-09T14:00:08.462705Z"}
 {"ts":"2026-12-15T19:45:26Z","id":673,"name":"Browne","from":["a",null],"to":["i",0],"news":"Ankle injury - Unknown return date","news_added":"2026-12-15T19:00:06.448648Z"}
 {"ts":"2026-12-16T19:45:24Z","id":207,"name":"Mingueza","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-13T21:00:06.471328Z"}
+{"ts":"2026-12-17T06:55:33Z","id":548,"name":"Rigg","from":["a",null],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-17T06:00:06.941588Z"}
+{"ts":"2026-12-17T06:55:33Z","id":549,"name":"Talbi","from":["d",75],"to":["i",0],"news":"Hamstring injury - Expected back 16 Jan","news_added":"2026-12-13T15:00:06.260755Z"}
+{"ts":"2026-12-17T06:55:33Z","id":553,"name":"Isidor","from":["d",75],"to":["d",50],"news":"Hamstring injury - 50% chance of playing","news_added":"2026-12-13T16:30:05.980255Z"}
