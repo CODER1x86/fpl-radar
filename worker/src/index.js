@@ -50,7 +50,13 @@ async function due(env) {
 
 // Ask Radar: free Workers AI (10,000 Neurons/day on the Free plan; over the limit calls fail, nothing is billed).
 // The app sends the question plus a compact summary of the user's own projections; the model answers ONLY from it.
+// Optional `body.model` selects a preferred Workers AI model (falls back to the remaining models on error).
 const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/meta/llama-3.1-8b-instruct"];
+const MODEL_META = [
+  { id: "@cf/meta/llama-3.3-70b-instruct-fp8-fast", label: "Llama 3.3 70B Fast", tier: "free", provider: "workers-ai" },
+  { id: "@cf/meta/llama-4-scout-17b-16e-instruct", label: "Llama 4 Scout 17B", tier: "free", provider: "workers-ai" },
+  { id: "@cf/meta/llama-3.1-8b-instruct", label: "Llama 3.1 8B", tier: "free", provider: "workers-ai" },
+];
 const SYSTEM = `You are FPL Radar, an expert Fantasy Premier League assistant for one manager. Use ONLY the CONTEXT block
 (Radar model projections "xP", live FPL data: prices, status/news, ownership, transfers, points, form, fixtures, market)
 plus the earlier messages of this chat. Rules:
@@ -84,12 +90,14 @@ async function ask(req, env, h, origin) {
     .map(m => ({ role: m.role, content: String(m.content).slice(0, 1500) }));
   const messages = [{ role: "system", content: SYSTEM }, { role: "user", content: `CONTEXT:\n${context}` },
     { role: "assistant", content: "Got it. I will answer only from this data and the chat so far." }, ...past, { role: "user", content: `QUESTION: ${q}` }];
+  const preferred = typeof body.model === "string" && MODELS.includes(body.model) ? body.model : null;
+  const order = preferred ? [preferred, ...MODELS.filter(m => m !== preferred)] : MODELS;
   let last = "";
-  for (const m of MODELS) {
+  for (const m of order) {
     try {
       const r = await env.AI.run(m, { messages, max_tokens: 700, temperature: 0.3 });
       const text = (r && (r.response || (r.result && r.result.response))) || "";
-      if (text) return Response.json({ answer: text, model: m }, { headers: h });
+      if (text) return Response.json({ answer: text, model: m, provider: "workers-ai" }, { headers: h });
     } catch (e) { last = String(e && e.message || e); }
   }
   const quota = /neuron|quota|limit|429/i.test(last);
@@ -108,6 +116,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/ai") return ask(req, env, h, origin);
     if (req.method !== "GET") return new Response("method not allowed", { status: 405, headers: h });
     if (url.pathname === "/health") return Response.json({ ok: true }, { headers: h });
+    if (url.pathname === "/ai/models") return Response.json({ models: MODEL_META }, { headers: h });
     const path = url.pathname.replace(/^\/api/, "");
     const route = ROUTES.find(([re]) => re.test(path));
     if (!route) return Response.json({ error: "endpoint not allowed" }, { status: 404, headers: h });

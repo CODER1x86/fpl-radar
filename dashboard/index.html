@@ -21,6 +21,7 @@
 <header>
   <img src="icon-192.png" alt="">
   <div class="brand"><b>FPL <span>Radar</span></b><small id="upd">…</small></div>
+  <button class="hbtn" id="theme-btn" aria-label="Toggle theme" title="Theme">◐</button>
   <button class="hbtn" id="sysbtn" aria-label="System status"><span class="dot" id="dot"></span></button>
   <button class="hbtn" id="lang"></button>
 </header>
@@ -88,10 +89,11 @@
   <div class="pane" data-pane="planner:chips"><div id="chips-body"></div></div>
 </section>
 
-<!-- LIVE: live points · season history · elite -->
+<!-- LIVE: live points · competitions · season history · elite -->
 <section class="view" id="v-live">
-  <div class="seg" data-seg="live"><button data-p="live" data-t="sgLive"></button><button data-p="history" data-t="sgHistory"></button><button data-p="elite" data-t="sgElite"></button></div>
+  <div class="seg" data-seg="live"><button data-p="live" data-t="sgLive"></button><button data-p="competitions" data-t="sgComp"></button><button data-p="history" data-t="sgHistory"></button><button data-p="elite" data-t="sgElite"></button></div>
   <div class="pane" data-pane="live:live"><div id="live"></div><div class="card"><h2 data-t="lvLeagues">Your leagues</h2><div id="pf-leagues"></div></div></div>
+  <div class="pane" data-pane="live:competitions"><div id="competitions"></div></div>
   <div class="pane" data-pane="live:history">
     <div class="card hero"><div class="mute small" data-t="welcome">Welcome</div><div style="font-size:24px;font-weight:800" id="pf-name">—</div><div class="mute small" id="pf-mgr"></div>
       <div class="kpis" id="pf-kpis"></div></div>
@@ -140,6 +142,8 @@
 <script src="i18n.js?v=__APP_VERSION__"></script>
 <script src="app.js?v=__APP_VERSION__"></script>
 <script src="features.js?v=__APP_VERSION__"></script>
+<script src="competitions.js?v=__APP_VERSION__"></script>
+<script src="ai-providers.js?v=__APP_VERSION__"></script>
 <script src="chat.js?v=__APP_VERSION__"></script>
 </body>
 </html>
