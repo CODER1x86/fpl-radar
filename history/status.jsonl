@@ -657,3 +657,5 @@
 {"ts":"2026-12-18T15:35:33Z","id":37,"name":"Lindelöf","from":["d",75],"to":["i",0],"news":"Hamstring injury - Expected back 2 Jan","news_added":"2026-12-13T18:00:05.153898Z"}
 {"ts":"2026-12-18T15:35:33Z","id":618,"name":"Goretzka","from":["d",75],"to":["i",0],"news":"Unspecified injury - Expected back 16 Jan","news_added":"2026-12-13T17:00:05.801147Z"}
 {"ts":"2026-12-18T16:05:58Z","id":218,"name":"Doucouré","from":["a",null],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-18T16:00:07.962804Z"}
+{"ts":"2026-12-18T16:35:34Z","id":87,"name":"Ajer","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-12T14:30:05.953302Z"}
+{"ts":"2026-12-18T16:35:34Z","id":328,"name":"Struijk","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-18T16:30:06.447312Z"}
