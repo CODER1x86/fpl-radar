@@ -105,9 +105,10 @@
   <div class="pane" data-pane="live:elite"><div class="card"><h2 data-t="eliteTable">Top 100 managers: ownership</h2><div id="elite-table"></div></div></div>
 </section>
 
-<!-- EXPLORE: players · fixtures · prices · system -->
+<!-- EXPLORE: players · fix suite · fixtures · prices · system -->
 <section class="view" id="v-explore">
-  <div class="seg" data-seg="explore"><button data-p="players" data-t="sgPlayers"></button><button data-p="fixtures" data-t="sgFixtures"></button><button data-p="prices" data-t="sgPrices"></button><button data-p="system" data-t="sgSystem"></button></div>
+  <div class="seg" data-seg="explore"><button data-p="players" data-t="sgPlayers"></button><button data-p="fix" data-t="sgFix"></button><button data-p="fixtures" data-t="sgFixtures"></button><button data-p="prices" data-t="sgPrices"></button><button data-p="system" data-t="sgSystem"></button></div>
+  <div class="pane" data-pane="explore:fix"><div id="fix-suite"></div></div>
   <div class="pane" data-pane="explore:players">
     <div class="filters"><input id="q" inputmode="search" aria-label="Search"><select id="pos" aria-label="Position"></select><select id="sort" aria-label="Sort"></select></div>
     <div class="chips" id="who"></div>
@@ -143,6 +144,7 @@
 <script src="app.js?v=__APP_VERSION__"></script>
 <script src="features.js?v=__APP_VERSION__"></script>
 <script src="competitions.js?v=__APP_VERSION__"></script>
+<script src="fix-suite.js?v=__APP_VERSION__"></script>
 <script src="ai-providers.js?v=__APP_VERSION__"></script>
 <script src="chat.js?v=__APP_VERSION__"></script>
 </body>
