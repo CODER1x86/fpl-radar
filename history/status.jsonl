@@ -640,3 +640,17 @@
 {"ts":"2026-12-18T11:35:42Z","id":419,"name":"Martinez","from":["d",25],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-12-07T15:00:06.115927Z"}
 {"ts":"2026-12-18T12:35:44Z","id":406,"name":"Kovačić","from":["d",75],"to":["i",0],"news":"Unspecified injury - Unknown return date","news_added":"2026-12-05T21:30:05.970410Z"}
 {"ts":"2026-12-18T13:30:39Z","id":247,"name":"Hackney","from":["a",100],"to":["d",75],"news":"Knock - 75% chance of playing","news_added":"2026-12-18T13:30:15.119958Z"}
+{"ts":"2026-12-18T15:05:34Z","id":84,"name":"Collins","from":["i",0],"to":["i",0],"news":"Knee injury - Expected back 26 Dec","news_added":"2026-11-16T19:00:05.204970Z"}
+{"ts":"2026-12-18T15:05:34Z","id":102,"name":"Yarmoliuk","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-12T17:30:05.296008Z"}
+{"ts":"2026-12-18T15:05:34Z","id":107,"name":"Furo","from":["d",25],"to":["i",0],"news":"Foot injury - Expected back 26 Dec","news_added":"2026-09-14T14:00:09.985723Z"}
+{"ts":"2026-12-18T15:05:34Z","id":204,"name":"Mitchell","from":["d",75],"to":["d",25],"news":"Knee injury - 25% chance of playing","news_added":"2026-12-03T17:00:06.221627Z"}
+{"ts":"2026-12-18T15:05:34Z","id":208,"name":"Sarr","from":["i",0],"to":["i",0],"news":"Groin injury - Unknown return date","news_added":"2026-10-27T10:30:09.385934Z"}
+{"ts":"2026-12-18T15:05:34Z","id":633,"name":"Ahanor","from":["a",null],"to":["i",0],"news":"Hamstring injury - Expected back 6 Jan","news_added":"2026-12-18T15:00:06.993291Z"}
+{"ts":"2026-12-18T15:05:34Z","id":644,"name":"Timber","from":["a",100],"to":["i",0],"news":"Ankle injury - Expected back 2 Jan","news_added":"2026-12-18T15:00:07.016936Z"}
+{"ts":"2026-12-18T15:05:34Z","id":356,"name":"Virgil","from":["d",50],"to":["d",25],"news":"Knee injury - 25% chance of playing","news_added":"2026-12-10T07:00:06.082425Z"}
+{"ts":"2026-12-18T15:05:34Z","id":490,"name":"Wood","from":["a",null],"to":["i",0],"news":"Hamstring injury - Expected back 5 Jan","news_added":"2026-12-18T15:00:06.781277Z"}
+{"ts":"2026-12-18T15:05:34Z","id":491,"name":"Igor Jesus","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-11T15:00:06.525441Z"}
+{"ts":"2026-12-18T15:05:34Z","id":112,"name":"Van Hecke","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-14T20:30:05.420710Z"}
+{"ts":"2026-12-18T15:05:34Z","id":147,"name":"Tosin","from":["d",75],"to":["i",0],"news":"Calf injury - Unknown return date","news_added":"2026-12-14T21:30:06.083509Z"}
+{"ts":"2026-12-18T15:05:34Z","id":455,"name":"Tonali","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-14T20:30:05.733564Z"}
+{"ts":"2026-12-18T15:05:34Z","id":601,"name":"Williams-Barnett","from":["a",null],"to":["i",0],"news":"Fatigue - Expected back 26 Dec","news_added":"2026-12-18T15:00:06.952470Z"}
