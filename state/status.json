@@ -1,10 +1,10 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-18T15:25:32Z",
+   "last_ok": "2026-12-18T15:35:33Z",
    "last_status": 200,
-   "ms": 127,
-   "bytes": 1836150,
+   "ms": 219,
+   "bytes": 1836314,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -58,17 +58,17 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-18T15:25:32Z",
+ "last_ingest_attempt": "2026-12-18T15:35:33Z",
  "fixtures_last_ok": "2026-12-18T15:05:34Z",
  "picks_last_ok": "2026-12-18T15:25:32Z",
  "history_last_ok": "2026-12-18T11:25:32Z",
- "market_last": "2026-12-18T14:35:35Z",
+ "market_last": "2026-12-18T15:35:33Z",
  "raw_last": "2026-12-18T04:45:35Z",
- "last_ingest_ok": "2026-12-18T15:25:32Z",
- "data_observed_at": "2026-12-18T15:25:32Z",
+ "last_ingest_ok": "2026-12-18T15:35:33Z",
+ "data_observed_at": "2026-12-18T15:35:33Z",
  "last_archive": "2026-12-17T22:15:24Z",
- "last_model_ok": "2026-12-18T15:05:34Z",
- "model_inputs_hash": "382caa67069b06cc",
+ "last_model_ok": "2026-12-18T15:35:33Z",
+ "model_inputs_hash": "68cb047cc6d1a0f0",
  "blanks_doubles": {
   "16": {
    "doubles": [],
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-18T15:25:32Z",
+ "last_alert_check": "2026-12-18T15:35:33Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 636,
-  "est_billable_minutes": 636,
+  "runs": 637,
+  "est_billable_minutes": 637,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -252,12 +252,12 @@
  "cadence": {
   "phase": "focus",
   "interval_minutes": 10,
-  "hours_to_deadline": 19.57,
+  "hours_to_deadline": 19.41,
   "deadline": "2026-12-19T11:00:00Z",
   "gw": 16,
   "focus_hours": 36,
   "focus_from": "2026-12-17T23:00:00Z",
-  "next_due": "2026-12-18T15:35:32Z",
-  "computed_at": "2026-12-18T15:25:32Z"
+  "next_due": "2026-12-18T15:45:33Z",
+  "computed_at": "2026-12-18T15:35:33Z"
  }
 }
