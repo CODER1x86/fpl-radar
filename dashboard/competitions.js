@@ -217,8 +217,9 @@ else (() => {
   }
 
   window.renderCompetitions = renderCompetitions;
+  const isVisible = () => { const el = document.querySelector('[data-pane="live:competitions"]'); return el && el.classList.contains('on'); };
   const origOnData = window.onData;
-  window.onData = () => { if (origOnData) origOnData(); renderCompetitions(); };
+  window.onData = () => { if (origOnData) origOnData(); if (isVisible()) renderCompetitions(); };
   const origOnPane = window.onPane;
   window.onPane = (v, p) => { if (origOnPane) origOnPane(v, p); if (v === 'live' && p === 'competitions') renderCompetitions(); };
 })();

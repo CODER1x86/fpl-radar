@@ -194,8 +194,9 @@ else (() => {
   }
 
   window.renderFixSuite = renderFixSuite;
+  const isVisible = () => { const el = document.querySelector('[data-pane="explore:fix"]'); return el && el.classList.contains('on'); };
   const prevOnData = window.onData;
-  window.onData = () => { if (prevOnData) prevOnData(); renderFixSuite(); };
+  window.onData = () => { if (prevOnData) prevOnData(); if (isVisible()) renderFixSuite(); };
   const prevOnPane = window.onPane;
   window.onPane = (v, p) => { if (prevOnPane) prevOnPane(v, p); if (v === 'explore' && p === 'fix') renderFixSuite(); };
 })();

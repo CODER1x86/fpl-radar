@@ -186,7 +186,9 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:
 .seg button,.chips button,.btn,nav button{cursor:pointer;transition:transform .12s ease,background .15s ease,color .15s ease}
 .btn:active,.chips button:active,nav button:active{transform:scale(.97)}
 .btn{min-height:46px;border-radius:14px}
-.seg{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seg{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-x:auto;scrollbar-width:none;gap:2px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;white-space:nowrap;padding:8px 10px}
 #chat{height:100dvh;max-height:100dvh}
 .ch-model-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #ffffff38;background:#ffffff1a;color:#fff;border-radius:99px;padding:5px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;max-width:165px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-model-btn .mbadge{background:var(--neon);color:var(--brand);border-radius:99px;padding:1px 6px;font-size:9.5px;font-weight:800;flex:0 0 auto}
