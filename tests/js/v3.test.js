@@ -62,11 +62,18 @@ test('COMP.rangeStats computes net points, hits, best and worst GW', () => {
   assert.equal(f.worst.gw, 17);
 });
 
-test('COMP.unusedHalfChips flags urgent expiry before GW19', () => {
+test('COMP.unusedHalfChips flags urgent expiry before GW19 and schedules 1 chip per GW', () => {
   const s = COMP.unusedHalfChips([{ name: 'wildcard', event: 8 }], 16);
   assert.equal(s.gwsLeft, 4);
   assert.equal(s.urgent, true);
+  assert.equal(s.mustPlayEveryGw, false);
   assert.deepEqual(s.unused, ['freehit', 'bboost', '3xc']);
+  assert.deepEqual(s.schedule.map(x => [x.gw, x.chip]), [[16, 'bboost'], [17, 'freehit'], [18, '3xc']]);
+
+  const sAll = COMP.unusedHalfChips([], 16);
+  assert.equal(sAll.mustPlayEveryGw, true);
+  assert.equal(sAll.schedule.length, 4);
+  assert.equal(sAll.schedule.find(x => x.chip === 'freehit').gw, 18); // avoids GW19 lock
 });
 
 test('COMP.rankTier classifies global percentile tiers', () => {

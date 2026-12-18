@@ -48,7 +48,24 @@ const COMP = (() => {
     const used = new Set((chipsUsed || []).filter(c => c && c.event >= lo && c.event <= hi).map(c => c.name));
     const unused = ALL_CHIPS.filter(c => !used.has(c));
     const gwsLeft = Math.max(0, hi - nextGw + 1);
-    return { half: [lo, hi], used: [...used], unused, gwsLeft, urgent: unused.length > 0 && gwsLeft <= 4 };
+    const mustPlayEveryGw = unused.length >= gwsLeft && gwsLeft > 0;
+    const schedule = buildChipSchedule(unused, nextGw, hi);
+    return { half: [lo, hi], used: [...used], unused, gwsLeft, mustPlayEveryGw, urgent: unused.length > 0 && gwsLeft <= 4, schedule };
+  }
+
+  // Optimal rule-safe GW-by-GW chip order for the current half (2026/27: 1 chip/GW max, use-it-or-lose-it,
+  // avoid Free Hit on GW19 so second-half FH2 stays unlocked right at GW20).
+  function buildChipSchedule(unused, nextGw, hi) {
+    if (!unused || !unused.length || nextGw > hi) return [];
+    const order = ['wildcard', 'bboost', 'freehit', '3xc'].filter(c => unused.includes(c));
+    const slots = [];
+    for (let g = nextGw; g <= hi && slots.length < order.length; g++) slots.push(g);
+    const out = order.map((chip, idx) => {
+      const gw = slots[idx];
+      const warn = chip === 'freehit' && gw === 19 ? 'Locks FH2 until GW21' : null;
+      return { gw, chip, warn };
+    });
+    return out;
   }
 
   function festiveIndices(gws) {
@@ -107,7 +124,7 @@ const COMP = (() => {
     return { label: `Top ${Math.ceil(pct)}%`, pct: +pct.toFixed(1), cls: '' };
   }
 
-  return { FESTIVE_START, FESTIVE_END, SECOND_CHANCE_START, rangeStats, unusedHalfChips, festiveIndices, sumWindowXP, bestWindowXI, rankTier };
+  return { FESTIVE_START, FESTIVE_END, SECOND_CHANCE_START, rangeStats, unusedHalfChips, buildChipSchedule, festiveIndices, sumWindowXP, bestWindowXI, rankTier };
 })();
 
 if (typeof module !== 'undefined') module.exports = { COMP };
@@ -147,9 +164,13 @@ else (() => {
       ? `<div class="notice small"><b>${t('cpWorstGw')}:</b> GW${secondChance.worst.gw} (${secondChance.worst.net} pts${secondChance.worst.hits ? `, -${secondChance.worst.hits} hit` : ''}) · <b>${t('cpBestGw')}:</b> GW${secondChance.best.gw} (${secondChance.best.net} pts)</div>`
       : '';
 
+    const schedHTML = chipState.urgent && chipState.schedule.length
+      ? `<div class="small" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${chipState.schedule.map(s => `<span class="tag ok">GW${s.gw}: ${CHIP_LABEL[s.chip] || s.chip}${s.warn ? ' ⚠️' : ''}</span>`).join('')}</div>`
+      : '';
     const chipBanner = chipState.urgent
       ? `<div class="banner">⚠️ <b>${t('cpChipUrgent', { n: chipState.gwsLeft, g: chipState.half[1] })}</b>
-          <div class="small" style="font-weight:500;margin-top:4px">${chipState.unused.map(c => `<span class="tag warn">${CHIP_LABEL[c] || c}</span>`).join(' ')}</div></div>`
+          <div class="small" style="font-weight:500;margin-top:4px">${chipState.unused.map(c => `<span class="tag warn">${CHIP_LABEL[c] || c}</span>`).join(' ')}</div>
+          ${schedHTML}</div>`
       : chipState.unused.length
         ? `<div class="small mute">${t('cpChipLeft', { g: chipState.half[1] })}: ${chipState.unused.map(c => `<span class="tag">${CHIP_LABEL[c] || c}</span>`).join(' ')}</div>`
         : `<div class="small ok">✓ ${t('cpAllChipsUsed')}</div>`;

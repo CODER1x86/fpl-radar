@@ -548,6 +548,55 @@ def wildcard_squad(squad, players, proj, funds, weights):
     return {"gain": round(gain, 2), "changes": sorted(set(new) - set(squad)), "squad": new, "cost": round(total_cost, 1)}
 
 
+def schedule_chips(chip_rows, gws_in_half):
+    """Assign each unused chip in the current half to a distinct GW (1 chip/GW max, use-it-or-lose-it).
+
+    Maximizes total projected chip gain across remaining GWs in the half and adds a slight
+    preference against placing Free Hit on GW19 (so the second-half FH is not locked out in GW20).
+    """
+    from itertools import permutations
+    avail = [r for r in chip_rows if r.get("available")]
+    if not avail or not gws_in_half:
+        return []
+    slots = list(gws_in_half[:max(len(avail), min(len(gws_in_half), 5))])
+    gains = {}
+    for r in avail:
+        c = r["chip"]
+        smap = {x["gw"]: float(x.get("value") or 0.0) for x in r.get("series", [])}
+        base = float(r.get("value_now") or 0.0)
+        for g in slots:
+            val = smap.get(g, base if c == "wildcard" else 0.0)
+            # Slight tie-break penalty for FH on GW19 (blocks FH2 in GW20)
+            if c == "freehit" and g == 19:
+                val -= 0.25
+            gains[(c, g)] = val
+    n_assign = min(len(avail), len(slots))
+    # Limit brute-force permutations to <= 4 chips and <= 5 slots (at most 120 perms)
+    best = None
+    for chip_perm in permutations([r["chip"] for r in avail], n_assign):
+        for gw_combo in permutations(slots, n_assign):
+            if len(set(gw_combo)) < n_assign:
+                continue
+            score = sum(gains[(c, g)] for c, g in zip(chip_perm, gw_combo))
+            if best is None or score > best[0]:
+                best = (score, sorted(zip(gw_combo, chip_perm)))
+    if not best:
+        return []
+    out = []
+    by_chip = {r["chip"]: r for r in avail}
+    for g, c in best[1]:
+        r = by_chip[c]
+        smap = {x["gw"]: float(x.get("value") or 0.0) for x in r.get("series", [])}
+        out.append({
+            "gw": g,
+            "chip": c,
+            "name": CHIP_NAMES.get(c, c),
+            "value": round(smap.get(g, float(r.get("value_now") or 0.0)), 2),
+            "note": "FH1 on GW19 locks FH2 until GW21" if (c == "freehit" and g == 19) else None,
+        })
+    return out
+
+
 def chips_plan(squad, players, proj, gws, history, bank, sell, weights):
     nxt = gws[0]
     half = (1, 19) if nxt <= 19 else (20, 38)
@@ -594,7 +643,10 @@ def chips_plan(squad, players, proj, gws, history, bank, sell, weights):
         else:
             row["verdict"] = "hold"
         out.append(row)
-    return {"half": half, "horizon_last_gw": gws[-1], "chips": out,
+    gws_in_half = [g for g in gws if half[0] <= g <= half[1]]
+    sched = schedule_chips(out, gws_in_half)
+    return {"half": half, "horizon_last_gw": gws[-1], "chips": out, "schedule": sched,
+            "rules": "2026/27: 2 sets of 4 chips (GW1-19 & GW20-38), 1 chip/GW max, unused chips expire, no consecutive Free Hits.",
             "note": "Values are model xP gains within the projected horizon only; doubles/blanks beyond it are not known yet."}
 
 
