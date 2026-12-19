@@ -75,7 +75,8 @@ plus the earlier messages of this chat. Rules:
 - Format: a clear recommendation first, then 2-5 short reasons with numbers, then confidence (high/medium/low) and
   what would change it. Under 220 words.
 - Reply in the user's language and dialect: Egyptian Arabic (عامية مصرية) when the question is in Arabic; keep player
-  and club names in Latin letters.
+  and club names in Latin letters. NEVER output Chinese, Cyrillic or any other script characters.
+- Answer EVERY part of a multi-part question clearly (e.g. if asked about both captaincy AND chips, give a clear call on both).
 The CONTEXT may include SCREENSHOT SQUADS the user attached (read on their phone): a squad from a screenshot replaces the
 public squad; "SCOUT SQUAD" is a rival's or a scouted team. When a scout squad is present, compare it with the user's
 squad: shared players, the rival's differentials (threats) and the user's differentials (edges), with xP numbers.`;

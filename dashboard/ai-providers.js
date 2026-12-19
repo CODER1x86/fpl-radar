@@ -84,7 +84,8 @@ plus the earlier messages of this chat. Rules:
 - Highlight the Festive Fixtures League (GW16-GW19 clean slate) and first-half chip deadline (use WC/FH/TC/BB before GW19!) when relevant.
 - Compare options with numbers: xP this GW, next 3 GWs, minutes, form, ownership, price trend, fixtures.
 - Format: clear recommendation first, then 2-5 concise reasons with numbers, then confidence (high/medium/low). Under 220 words.
-- Reply in the user's language and dialect: Egyptian Arabic (عامية مصرية) when asked in Arabic; keep player & club names in Latin letters.`;
+- Reply in the user's language and dialect: Egyptian Arabic (عامية مصرية) when asked in Arabic; keep player & club names in Latin letters. NEVER output Chinese, Cyrillic or any other script characters.
+- Answer EVERY part of a multi-part question clearly (e.g. if asked about both captaincy AND chips, cover both).`;
 
   const DEFAULT_CFG = {
     selectedId: 'workers-llama-70b',

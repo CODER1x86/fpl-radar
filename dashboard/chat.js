@@ -223,6 +223,17 @@ else (() => {
     const s = CH.scouts[CH.scouts.length - 1];
     if (s) { const cmp = CHAT.compare(mySquad(), s.squad, P, FREngine.bestXI);
       c += `\n\nSCOUT SQUAD "${s.label}":\n${s.squad.map(line).join('\n')}\nCOMPARISON (best XI xP next ${cmp.k} GWs): me ${cmp.mine.horizon}, scout ${cmp.theirs.horizon}. Scout differentials: ${cmp.threats.map(nm).join(', ') || 'none'}. My differentials: ${cmp.edges.map(nm).join(', ') || 'none'}.`; }
+    // Enrich AI context with Festive Fixtures (GW16-19), Second Chance (GW6+), and 2026/27 chip expiry rules
+    if (window.COMP && TEAMDATA && TEAMDATA.history) {
+      const nextGw = (D && D.gw && D.gw.next) || 16;
+      const chipState = window.COMP.unusedHalfChips(TEAMDATA.history.chips || [], nextGw);
+      const fest = window.COMP.rangeStats(TEAMDATA.history.current || [], 16, 19);
+      const sc = window.COMP.rangeStats(TEAMDATA.history.current || [], 6, 38);
+      c += `\n\nCOMPETITIONS & 2026/27 CHIPS:\n- Festive Fixtures (GW16-19 clean slate): ${fest.net} net pts (${fest.gws}/4 GWs played, avg ${fest.avg}).\n- Second Chance (GW6+): ${sc.net} net pts (${sc.gws} GWs, avg ${sc.avg}${sc.worst ? `, worst GW${sc.worst.gw}=${sc.worst.net}pts` : ''}).\n- Half chips (GW${chipState.half[0]}-${chipState.half[1]}): unused=[${chipState.unused.join(', ') || 'none'}], ${chipState.gwsLeft} GW(s) left before expiry.`;
+      if (chipState.schedule && chipState.schedule.length) {
+        c += `\n- Suggested 1-chip/GW schedule: ${chipState.schedule.map(x => `GW${x.gw}:${x.chip}${x.warn ? ` (${x.warn})` : ''}`).join(', ')}.`;
+      }
+    }
     return c;
   }
   // set (or switch) what a screenshot card means: my squad -> chat context + "use as my squad"; scout -> comparison
