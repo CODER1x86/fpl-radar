@@ -96,7 +96,34 @@ else (() => {
   document.body.insertAdjacentHTML('beforeend', `
   <button id="chat-fab" aria-label="Ask Radar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></button>
   <div id="chat" role="dialog" aria-modal="true" aria-labelledby="chat-h" hidden>
-    <div class="ch-head"><button class="ch-x" id="chat-close" aria-label="Close">‹</button><div class="ch-title"><b id="chat-h"></b><small id="chat-sub"></small></div><button class="ch-x" id="chat-new" aria-label="New chat">⟲</button></div>
+    <div class="ch-head">
+      <button class="ch-x" id="chat-close" aria-label="Close">‹</button>
+      <div class="ch-title"><b id="chat-h"></b><small id="chat-sub"></small></div>
+      <button class="ch-model-btn" id="chat-model-btn" type="button" aria-label="AI Model">⚡</button>
+      <button class="ch-x" id="chat-new" aria-label="New chat">⟲</button>
+    </div>
+    <div class="ch-settings" id="chat-settings" hidden>
+      <div class="ch-set-row">
+        <label class="small mute" for="ai-sel" id="ai-sel-lbl">AI Model</label>
+        <select id="ai-sel"></select>
+      </div>
+      <div class="ch-set-row" id="ai-gemini-box" hidden>
+        <label class="small mute" for="ai-gemini-key">Google AI Studio API Key</label>
+        <input id="ai-gemini-key" type="password" placeholder="AIza…" autocomplete="off">
+      </div>
+      <div id="ai-custom-box" hidden>
+        <div class="ch-set-row"><label class="small mute" for="ai-custom-url">Base URL (OpenAI-compatible / Antigravity / OpenRouter)</label>
+          <input id="ai-custom-url" type="url" placeholder="https://openrouter.ai/api/v1" autocomplete="off"></div>
+        <div class="ch-set-row"><label class="small mute" for="ai-custom-model">Model ID</label>
+          <input id="ai-custom-model" type="text" placeholder="anthropic/claude-sonnet-4" autocomplete="off"></div>
+        <div class="ch-set-row"><label class="small mute" for="ai-custom-key">API Key (optional for local)</label>
+          <input id="ai-custom-key" type="password" placeholder="sk-…" autocomplete="off"></div>
+      </div>
+      <div class="ch-set-foot">
+        <span class="small mute" id="ai-key-note">Keys stay in this browser only.</span>
+        <button class="mini" type="button" id="ai-save-btn">Save</button>
+      </div>
+    </div>
     <div class="ch-body" id="chat-body" aria-live="polite"></div>
     <div class="ch-sugg" id="chat-sugg"></div>
     <div class="ch-att" id="chat-att"></div>
@@ -151,9 +178,31 @@ else (() => {
     if (CH.scouts.length) s.unshift('chQBeat');
     return s.map(k => `<button type="button" data-q="${k}">${t(k)}</button>`).join('');
   }
+  function syncModelUI() {
+    const P = window.AI_PROVIDERS;
+    const btn = $('#chat-model-btn'), sel = $('#ai-sel');
+    if (!P || !btn || !sel) return;
+    const cfg = P.getConfig(), disp = P.activeDisplay(cfg);
+    btn.innerHTML = `<span class="mbadge">${esc(disp.badge)}</span><span class="mname">${esc(disp.label)}</span>`;
+    if (!sel.options.length) {
+      sel.innerHTML = P.CATALOG.map(m => `<option value="${esc(m.id)}">${esc(m.providerLabel)} — ${esc(m.label)} (${esc(m.badge)})</option>`).join('');
+    }
+    sel.value = cfg.selectedId;
+    const entry = P.activeEntry(cfg);
+    $('#ai-gemini-box').hidden = entry.provider !== 'gemini';
+    $('#ai-custom-box').hidden = entry.provider !== 'custom';
+    $('#ai-gemini-key').value = cfg.geminiKey || '';
+    $('#ai-custom-url').value = cfg.customUrl || P.DEFAULT_CFG.customUrl;
+    $('#ai-custom-model').value = cfg.customModel || P.DEFAULT_CFG.customModel;
+    $('#ai-custom-key').value = cfg.customKey || '';
+    if ($('#ai-sel-lbl')) $('#ai-sel-lbl').textContent = t('aiModelLbl');
+    if ($('#ai-key-note')) $('#ai-key-note').textContent = t('aiKeyNote');
+    if ($('#ai-save-btn')) $('#ai-save-btn').textContent = t('aiSave');
+  }
   function draw() {
     $('#chat-h').textContent = t('askTitle');
     $('#chat-sub').textContent = CH.mineShot ? t('chSubShot') : t('chSub');
+    syncModelUI();
     const welcome = `<div class="msg bot">${t('chHello')}</div>`;
     body.innerHTML = welcome + CH.msgs.map(bubble).join('') + (CH.busy ? `<div class="msg bot typing"><span></span><span></span><span></span>${CH.busyMsg ? `<div class="small mute">${esc(CH.busyMsg)}</div>` : ''}</div>` : '');
     $('#chat-sugg').innerHTML = CH.busy ? '' : suggestions();
@@ -174,6 +223,17 @@ else (() => {
     const s = CH.scouts[CH.scouts.length - 1];
     if (s) { const cmp = CHAT.compare(mySquad(), s.squad, P, FREngine.bestXI);
       c += `\n\nSCOUT SQUAD "${s.label}":\n${s.squad.map(line).join('\n')}\nCOMPARISON (best XI xP next ${cmp.k} GWs): me ${cmp.mine.horizon}, scout ${cmp.theirs.horizon}. Scout differentials: ${cmp.threats.map(nm).join(', ') || 'none'}. My differentials: ${cmp.edges.map(nm).join(', ') || 'none'}.`; }
+    // Enrich AI context with Festive Fixtures (GW16-19), Second Chance (GW6+), and 2026/27 chip expiry rules
+    if (window.COMP && TEAMDATA && TEAMDATA.history) {
+      const nextGw = (D && D.gw && D.gw.next) || 16;
+      const chipState = window.COMP.unusedHalfChips(TEAMDATA.history.chips || [], nextGw);
+      const fest = window.COMP.rangeStats(TEAMDATA.history.current || [], 16, 19);
+      const sc = window.COMP.rangeStats(TEAMDATA.history.current || [], 6, 38);
+      c += `\n\nCOMPETITIONS & 2026/27 CHIPS:\n- Festive Fixtures (GW16-19 clean slate): ${fest.net} net pts (${fest.gws}/4 GWs played, avg ${fest.avg}).\n- Second Chance (GW6+): ${sc.net} net pts (${sc.gws} GWs, avg ${sc.avg}${sc.worst ? `, worst GW${sc.worst.gw}=${sc.worst.net}pts` : ''}).\n- Half chips (GW${chipState.half[0]}-${chipState.half[1]}): unused=[${chipState.unused.join(', ') || 'none'}], ${chipState.gwsLeft} GW(s) left before expiry.`;
+      if (chipState.schedule && chipState.schedule.length) {
+        c += `\n- Suggested 1-chip/GW schedule: ${chipState.schedule.map(x => `GW${x.gw}:${x.chip}${x.warn ? ` (${x.warn})` : ''}`).join(', ')}.`;
+      }
+    }
     return c;
   }
   // set (or switch) what a screenshot card means: my squad -> chat context + "use as my squad"; scout -> comparison
@@ -217,7 +277,10 @@ else (() => {
     const lastCard = CH.msgs.slice(start).reverse().find(m => m.role === 'card' && m.kind);
     const ask = text || (lastCard ? t(lastCard.kind === 'scout' ? 'chAutoScout' : 'chAutoMine') : '');
     if (ask) {
-      if (!PROXY) CH.msgs.push({ role: 'assistant', content: t('askErr', { e: 'no proxy' }), err: true });
+      const P = window.AI_PROVIDERS;
+      const cfg = P ? P.getConfig() : null;
+      const entry = P ? P.activeEntry(cfg) : null;
+      if (!PROXY && (!entry || entry.provider === 'workers-ai')) CH.msgs.push({ role: 'assistant', content: t('askErr', { e: 'no proxy' }), err: true });
       else {
         CH.busyMsg = t('chFresh'); draw();
         try {
@@ -226,9 +289,10 @@ else (() => {
           if (R().liveData) await R().liveData();
           CH.busyMsg = t('askWait'); draw();
           const hist = CHAT.history(CH.msgs.slice(0, start), 10);
-          const r = await fetch(PROXY + '/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: ask, context: contextBlock(ask), history: hist }) });
-          const j = await r.json();
-          CH.msgs.push(j.answer ? { role: 'assistant', content: j.answer, model: j.model } : { role: 'assistant', content: t('askErr', { e: j.error || r.status }), err: true });
+          const j = P
+            ? await P.ask({ proxy: PROXY, q: ask, context: contextBlock(ask), history: hist, cfg })
+            : await fetch(PROXY + '/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: ask, context: contextBlock(ask), history: hist }) }).then(r => r.json());
+          CH.msgs.push(j.answer ? { role: 'assistant', content: j.answer, model: j.model } : { role: 'assistant', content: t('askErr', { e: j.error || 'empty' }), err: true });
         } catch (err) { CH.msgs.push({ role: 'assistant', content: t('askErr', { e: err.message || err }), err: true }); }
       }
     }
@@ -240,6 +304,24 @@ else (() => {
   // ---- events -----------------------------------------------------------------------------
   $('#chat-fab').onclick = () => openChat();
   $('#chat-close').onclick = closeChat;
+  $('#chat-model-btn').onclick = () => { const p = $('#chat-settings'); if (p) { p.hidden = !p.hidden; if (!p.hidden) syncModelUI(); } };
+  $('#ai-sel').onchange = () => {
+    const P = window.AI_PROVIDERS; if (!P) return;
+    P.saveConfig({ selectedId: $('#ai-sel').value });
+    syncModelUI();
+  };
+  $('#ai-save-btn').onclick = () => {
+    const P = window.AI_PROVIDERS; if (!P) return;
+    P.saveConfig({
+      selectedId: $('#ai-sel').value,
+      geminiKey: $('#ai-gemini-key').value.trim(),
+      customUrl: $('#ai-custom-url').value.trim(),
+      customModel: $('#ai-custom-model').value.trim(),
+      customKey: $('#ai-custom-key').value.trim(),
+    });
+    $('#chat-settings').hidden = true;
+    syncModelUI();
+  };
   $('#chat-new').onclick = () => { if (!confirmClear()) return; CH.msgs = []; CH.scouts = []; CH.mineShot = null; save(); draw(); drawHome(); };
   function confirmClear() { const b = $('#chat-new'); if (b.dataset.arm) { delete b.dataset.arm; b.textContent = '⟲'; return true; } b.dataset.arm = 1; b.textContent = t('chSure'); setTimeout(() => { delete b.dataset.arm; b.textContent = '⟲'; }, 2500); return false; }
   $('#chat-form').onsubmit = e => { e.preventDefault(); send(q.value); };

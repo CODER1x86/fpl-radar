@@ -6,7 +6,7 @@ start probability and expected minutes. Then squad lineup, captaincy ranking and
 from __future__ import annotations
 
 import math
-from datetime import date
+from datetime import date, datetime, timezone
 
 import numpy as np
 
@@ -18,7 +18,38 @@ DCT = {1: 99, 2: 10, 3: 12, 4: 12}
 PRIOR = {1: (0, 0), 2: (0.05, 0.05), 3: (0.20, 0.15), 4: (0.40, 0.08)}
 AM = {1: 1.30, 2: 1.20, 3: 1.0, 4: 0.82, 5: 0.68}
 DM = {1: 0.65, 2: 0.75, 3: 1.0, 4: 1.25, 5: 1.5}
-VERSION = "m3-cloud-1.0"
+VERSION = "m3-cloud-2.0"
+
+
+def _parse_ko(ko):
+    if not ko or not isinstance(ko, str):
+        return None
+    try:
+        return datetime.fromisoformat(ko.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def _rest_hours(ko_dt, prev_kos):
+    if not ko_dt or not prev_kos:
+        return None
+    diffs = [(ko_dt - pk).total_seconds() / 3600.0 for pk in prev_kos if pk < ko_dt]
+    return min(diffs) if diffs else None
+
+
+def _team_kickoffs(fx) -> dict[int, list[datetime]]:
+    kos: dict[int, list[datetime]] = {}
+    for f in fx or []:
+        dt = _parse_ko(f.get("kickoff_time"))
+        if not dt:
+            continue
+        for side in ("team_h", "team_a"):
+            tid = f.get(side)
+            if tid is not None:
+                kos.setdefault(tid, []).append(dt)
+    for tid in kos:
+        kos[tid].sort()
+    return kos
 
 
 def ptail(mu, k):
@@ -73,8 +104,14 @@ def start_prob(p, g, k, played, europe, ovr, cons):
     return pr
 
 
-def params(p, g, k, opp_list, played, europe, ovr, cons=False):
-    """List of per-fixture parameter dicts for player p in GW g (empty list = blank)."""
+def params(p, g, k, opp_list, played, europe, ovr, cons=False, team_kos=None):
+    """List of per-fixture parameter dicts for player p in GW g (empty list = blank).
+
+    Incorporates:
+    - Home / away venue split (attack & clean-sheet multipliers)
+    - Kickoff congestion / short rest (<72h, <96h) rotation & fatigue haircut
+    - Winter festive congestion & early-kickoff away context
+    """
     m, pos = p["mins"], p["pos"]
     if pos not in GP or m <= 0:
         return []
@@ -90,11 +127,36 @@ def params(p, g, k, opp_list, played, europe, ovr, cons=False):
     bon = (p["bonus"] / m * 90 * BS + (1 - BS) * 0.3) * f
     sav = p["saves"] / m * 90
     pr = start_prob(p, g, k, played, europe, ovr, cons)
+    prev_kos = (team_kos or {}).get(p["team"], [])
     out = []
     for opp, ha, d, ko in opp_list:
-        lam = xgc90 * DM[d]
-        out.append(dict(pr=pr, f=f, mps=mps, eg=xg90 * f * AM[d], ea=xa90 * f * AM[d], lam=lam,
-                        pdc=ptail(dcmu, DCT[pos]), bon=bon, sav=sav, pos=pos, fdr=d, opp=opp, ha=ha))
+        ko_dt = _parse_ko(ko)
+        # Home / away split
+        att_ha = 1.07 if ha else 0.93
+        def_ha = 0.93 if ha else 1.07
+        # Kickoff time & congestion context
+        rest_h = _rest_hours(ko_dt, prev_kos)
+        rot_mult = 1.0
+        early_away = 1.0
+        winter_rot = False
+        if rest_h is not None:
+            if rest_h < 72:
+                rot_mult = 0.94 if pos == 1 else 0.87
+            elif rest_h < 96:
+                rot_mult = 0.97 if pos == 1 else 0.93
+        if ko_dt:
+            if ko_dt.month in (12, 1) and pos != 1 and p["team"] in europe:
+                rot_mult *= 0.96
+                winter_rot = True
+            if not ha and ko_dt.hour < 13:
+                early_away = 0.97
+        eff_pr = min(0.98, max(0.0, pr * rot_mult))
+        lam = xgc90 * DM[d] * def_ha
+        out.append(dict(pr=eff_pr, f=f, mps=mps, eg=xg90 * f * AM[d] * att_ha * early_away,
+                        ea=xa90 * f * AM[d] * att_ha * early_away, lam=lam,
+                        pdc=ptail(dcmu, DCT[pos]), bon=bon, sav=sav, pos=pos, fdr=d, opp=opp, ha=ha,
+                        rest_h=round(rest_h, 0) if rest_h is not None else None,
+                        ko=ko, winter_rot=winter_rot))
     return out
 
 
@@ -134,6 +196,7 @@ def project(players, fmap, fx, gws, cfg, today: date, squad_ids=()):
     europe = set(mc.get("europe_teams", []))
     ovr = active_overrides(cfg, today)
     played = team_games_played(fx)
+    team_kos = _team_kickoffs(fx)
     rng = np.random.default_rng(mc.get("seed", 8))
     ns = int(mc.get("simulations", 6000))
     squad = set(squad_ids)
@@ -141,8 +204,8 @@ def project(players, fmap, fx, gws, cfg, today: date, squad_ids=()):
     for i, p in players.items():
         if p["pos"] not in GP:
             continue
-        qb = [params(p, g, k, fmap[g].get(p["team"], []), played, europe, ovr) for k, g in enumerate(gws)]
-        qc = [params(p, g, k, fmap[g].get(p["team"], []), played, europe, ovr, cons=True) for k, g in enumerate(gws)]
+        qb = [params(p, g, k, fmap[g].get(p["team"], []), played, europe, ovr, team_kos=team_kos) for k, g in enumerate(gws)]
+        qc = [params(p, g, k, fmap[g].get(p["team"], []), played, europe, ovr, cons=True, team_kos=team_kos) for k, g in enumerate(gws)]
         b = [sum(xp_of(q) for q in qs) if p["mins"] > 0 else 0.0 for qs in qb]
         c = [sum(xp_of(q) for q in qs) if p["mins"] > 0 else 0.0 for qs in qc]
         rec = {"id": i, "b": [round(v, 2) for v in b], "c": [round(v, 2) for v in c]}
@@ -156,9 +219,28 @@ def project(players, fmap, fx, gws, cfg, today: date, squad_ids=()):
                        h5=round(float((s5 >= 40).mean()), 3), cap20=round(float((2 * g1 >= 20).mean()), 3),
                        blank=round(float((g1 <= 2).mean()), 3), sd1=round(float(g1.std()), 2))
         q0 = qb[0][0] if qb[0] else None
+        sigs = []
+        if q0:
+            if q0.get("ha") is True:
+                sigs.append("home")
+            elif q0.get("ha") is False:
+                sigs.append("away")
+            rh = q0.get("rest_h")
+            if rh is not None and rh < 72:
+                sigs.append(f"short_rest_{int(rh)}h")
+            elif rh is not None and rh < 96:
+                sigs.append(f"tight_rest_{int(rh)}h")
+            if q0.get("winter_rot"):
+                sigs.append("winter_europe_rot")
+        if p["team"] in europe and p["pos"] != 1:
+            sigs.append("europe")
+        if i in ovr:
+            sigs.append("override")
         rec["sp"] = round(q0["pr"], 2) if q0 else 0.0
         rec["em"] = round(q0["pr"] * q0["mps"] + 0.07 * 20, 0) if q0 else 0.0
         rec["ngw"] = [len(qs) for qs in qb]
+        rec["rest_h"] = q0.get("rest_h") if q0 else None
+        rec["signals"] = sigs
         rec["conf"] = ("High" if p["mins"] >= 540 and p["status"] == "a" else
                        "Low" if p["mins"] < 270 or p["status"] in ("i", "s", "u", "n") else "Medium")
         rec["ovr"] = ovr[i]["source"] if i in ovr else None
@@ -466,6 +548,55 @@ def wildcard_squad(squad, players, proj, funds, weights):
     return {"gain": round(gain, 2), "changes": sorted(set(new) - set(squad)), "squad": new, "cost": round(total_cost, 1)}
 
 
+def schedule_chips(chip_rows, gws_in_half):
+    """Assign each unused chip in the current half to a distinct GW (1 chip/GW max, use-it-or-lose-it).
+
+    Maximizes total projected chip gain across remaining GWs in the half and adds a slight
+    preference against placing Free Hit on GW19 (so the second-half FH is not locked out in GW20).
+    """
+    from itertools import permutations
+    avail = [r for r in chip_rows if r.get("available")]
+    if not avail or not gws_in_half:
+        return []
+    slots = list(gws_in_half[:max(len(avail), min(len(gws_in_half), 5))])
+    gains = {}
+    for r in avail:
+        c = r["chip"]
+        smap = {x["gw"]: float(x.get("value") or 0.0) for x in r.get("series", [])}
+        base = float(r.get("value_now") or 0.0)
+        for g in slots:
+            val = smap.get(g, base if c == "wildcard" else 0.0)
+            # Slight tie-break penalty for FH on GW19 (blocks FH2 in GW20)
+            if c == "freehit" and g == 19:
+                val -= 0.25
+            gains[(c, g)] = val
+    n_assign = min(len(avail), len(slots))
+    # Limit brute-force permutations to <= 4 chips and <= 5 slots (at most 120 perms)
+    best = None
+    for chip_perm in permutations([r["chip"] for r in avail], n_assign):
+        for gw_combo in permutations(slots, n_assign):
+            if len(set(gw_combo)) < n_assign:
+                continue
+            score = sum(gains[(c, g)] for c, g in zip(chip_perm, gw_combo))
+            if best is None or score > best[0]:
+                best = (score, sorted(zip(gw_combo, chip_perm)))
+    if not best:
+        return []
+    out = []
+    by_chip = {r["chip"]: r for r in avail}
+    for g, c in best[1]:
+        r = by_chip[c]
+        smap = {x["gw"]: float(x.get("value") or 0.0) for x in r.get("series", [])}
+        out.append({
+            "gw": g,
+            "chip": c,
+            "name": CHIP_NAMES.get(c, c),
+            "value": round(smap.get(g, float(r.get("value_now") or 0.0)), 2),
+            "note": "FH1 on GW19 locks FH2 until GW21" if (c == "freehit" and g == 19) else None,
+        })
+    return out
+
+
 def chips_plan(squad, players, proj, gws, history, bank, sell, weights):
     nxt = gws[0]
     half = (1, 19) if nxt <= 19 else (20, 38)
@@ -486,9 +617,11 @@ def chips_plan(squad, players, proj, gws, history, bank, sell, weights):
     wc = wildcard_squad(squad, players, proj, funds, weights)
     thresholds = {"3xc": 9.0, "bboost": 10.0, "freehit": 12.0, "wildcard": 15.0}
     out = []
+    gws_left = half[1] - nxt + 1
+    unused_count = sum(1 for c in ("wildcard", "freehit", "bboost", "3xc") if c not in used)
     for c in ("wildcard", "freehit", "bboost", "3xc"):
         row = {"chip": c, "name": CHIP_NAMES[c], "available": c not in used, "used_gw": used.get(c),
-               "expires_gw": half[1], "gws_left_in_half": half[1] - nxt + 1, "threshold": thresholds[c]}
+               "expires_gw": half[1], "gws_left_in_half": gws_left, "threshold": thresholds[c]}
         if c == "wildcard":
             row["value_now"] = wc["gain"]
             row["series"] = [{"gw": nxt, "value": wc["gain"]}]
@@ -505,12 +638,15 @@ def chips_plan(squad, players, proj, gws, history, bank, sell, weights):
             row["verdict"] = "used"
         elif row["best_gw"] == nxt and (row["value_now"] or 0) >= thresholds[c]:
             row["verdict"] = "use_now"
-        elif half[1] - nxt + 1 <= 2 and row["available"]:
+        elif row["available"] and (gws_left <= 2 or unused_count >= gws_left):
             row["verdict"] = "use_before_expiry"
         else:
             row["verdict"] = "hold"
         out.append(row)
-    return {"half": half, "horizon_last_gw": gws[-1], "chips": out,
+    gws_in_half = [g for g in gws if half[0] <= g <= half[1]]
+    sched = schedule_chips(out, gws_in_half)
+    return {"half": half, "horizon_last_gw": gws[-1], "chips": out, "schedule": sched,
+            "rules": "2026/27: 2 sets of 4 chips (GW1-19 & GW20-38), 1 chip/GW max, unused chips expire, no consecutive Free Hits.",
             "note": "Values are model xP gains within the projected horizon only; doubles/blanks beyond it are not known yet."}
 
 

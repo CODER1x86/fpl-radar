@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FPL Radar</title>
 <meta name="robots" content="noindex">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fpl-radar-proxy.ahmedmahdy.workers.dev https://generativelanguage.googleapis.com https://openrouter.ai https://api.openai.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,6 +23,7 @@
 <header>
   <img src="icon-192.png" alt="">
   <div class="brand"><b>FPL <span>Radar</span></b><small id="upd">…</small></div>
+  <button class="hbtn" id="theme-btn" aria-label="Toggle theme" title="Theme">◐</button>
   <button class="hbtn" id="sysbtn" aria-label="System status"><span class="dot" id="dot"></span></button>
   <button class="hbtn" id="lang"></button>
 </header>
@@ -47,6 +50,13 @@
     <div class="hero-sum" id="hero-sum"></div>
   </div>
   <div class="card" id="push-card" style="display:none"></div>
+  <div class="card" id="festive-teaser" style="cursor:pointer" data-go="live:competitions">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <b data-t="cpFestiveTitle">Festive Fixtures League</b>
+      <span class="tag ok">GW16–19</span>
+    </div>
+    <div class="small mute" style="margin-top:4px" data-t="cpFestiveSub"></div>
+  </div>
   <div class="card"><h2 data-t="todo">This week</h2><div id="home-todo"></div></div>
   <div class="card"><h2 data-t="flags">Flagged players</h2><div id="flags"></div></div>
   <div class="card"><h2><span data-t="alerts">Latest alerts</span><small id="next-rem"></small></h2><div id="alerts-top"></div></div>
@@ -88,10 +98,11 @@
   <div class="pane" data-pane="planner:chips"><div id="chips-body"></div></div>
 </section>
 
-<!-- LIVE: live points · season history · elite -->
+<!-- LIVE: live points · competitions · season history · elite -->
 <section class="view" id="v-live">
-  <div class="seg" data-seg="live"><button data-p="live" data-t="sgLive"></button><button data-p="history" data-t="sgHistory"></button><button data-p="elite" data-t="sgElite"></button></div>
+  <div class="seg" data-seg="live"><button data-p="live" data-t="sgLive"></button><button data-p="competitions" data-t="sgComp"></button><button data-p="history" data-t="sgHistory"></button><button data-p="elite" data-t="sgElite"></button></div>
   <div class="pane" data-pane="live:live"><div id="live"></div><div class="card"><h2 data-t="lvLeagues">Your leagues</h2><div id="pf-leagues"></div></div></div>
+  <div class="pane" data-pane="live:competitions"><div id="competitions"></div></div>
   <div class="pane" data-pane="live:history">
     <div class="card hero"><div class="mute small" data-t="welcome">Welcome</div><div style="font-size:24px;font-weight:800" id="pf-name">—</div><div class="mute small" id="pf-mgr"></div>
       <div class="kpis" id="pf-kpis"></div></div>
@@ -103,9 +114,10 @@
   <div class="pane" data-pane="live:elite"><div class="card"><h2 data-t="eliteTable">Top 100 managers: ownership</h2><div id="elite-table"></div></div></div>
 </section>
 
-<!-- EXPLORE: players · fixtures · prices · system -->
+<!-- EXPLORE: players · fix suite · fixtures · prices · system -->
 <section class="view" id="v-explore">
-  <div class="seg" data-seg="explore"><button data-p="players" data-t="sgPlayers"></button><button data-p="fixtures" data-t="sgFixtures"></button><button data-p="prices" data-t="sgPrices"></button><button data-p="system" data-t="sgSystem"></button></div>
+  <div class="seg" data-seg="explore"><button data-p="players" data-t="sgPlayers"></button><button data-p="fix" data-t="sgFix"></button><button data-p="fixtures" data-t="sgFixtures"></button><button data-p="prices" data-t="sgPrices"></button><button data-p="system" data-t="sgSystem"></button></div>
+  <div class="pane" data-pane="explore:fix"><div id="fix-suite"></div></div>
   <div class="pane" data-pane="explore:players">
     <div class="filters"><input id="q" inputmode="search" aria-label="Search"><select id="pos" aria-label="Position"></select><select id="sort" aria-label="Sort"></select></div>
     <div class="chips" id="who"></div>
@@ -140,6 +152,9 @@
 <script src="i18n.js?v=__APP_VERSION__"></script>
 <script src="app.js?v=__APP_VERSION__"></script>
 <script src="features.js?v=__APP_VERSION__"></script>
+<script src="competitions.js?v=__APP_VERSION__"></script>
+<script src="fix-suite.js?v=__APP_VERSION__"></script>
+<script src="ai-providers.js?v=__APP_VERSION__"></script>
 <script src="chat.js?v=__APP_VERSION__"></script>
 </body>
 </html>

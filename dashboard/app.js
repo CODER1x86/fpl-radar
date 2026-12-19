@@ -18,6 +18,8 @@ function applyLang(){document.documentElement.lang=LANG;document.documentElement
  $('#who').querySelectorAll('button').forEach(b=>b.onclick=()=>{who=b.dataset.w;applyLang()});
  if(D){render();if(window.onData)onData()}}
 $('#lang').onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('fr-lang',LANG)}catch(e){}applyLang()};
+// Theme toggle (auto -> dark -> light)
+(function initTheme(){const btn=$('#theme-btn');const apply=m=>{if(m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',m);if(btn)btn.textContent=m==='dark'?'🌙':m==='light'?'☀️':'◐'};let mode='auto';try{mode=localStorage.getItem('fr-theme')||'auto'}catch(e){}apply(mode);if(btn)btn.onclick=()=>{mode=mode==='auto'?'dark':mode==='dark'?'light':'auto';try{localStorage.setItem('fr-theme',mode)}catch(e){}apply(mode)}})();
 // 5 tabs, each with a few sub-pages (segmented control); last choice remembered per tab
 function seg(view,p){const box=document.querySelector(`[data-seg="${view}"]`);if(!box)return;
  const ps=[...box.querySelectorAll('button')].map(b=>b.dataset.p);if(!ps.includes(p)){let s=null;try{s=localStorage.getItem('fr-seg-'+view)}catch(e){}p=ps.includes(s)?s:ps[0]}
