@@ -59,3 +59,4 @@
 {"ts":"2026-12-16T21:45:23Z","file":"2026-12-16T2145Z.json.gz","gws":[16,17,18,19,20],"model":"m3-cloud-1.0","inputs_hash":"bbedeae3e6543bfa"}
 {"ts":"2026-12-17T22:15:24Z","file":"2026-12-17T2215Z.json.gz","gws":[16,17,18,19,20],"model":"m3-cloud-1.0","inputs_hash":"8a31a862aae3af6b"}
 {"ts":"2026-12-18T23:10:50Z","file":"2026-12-18T2310Z.json.gz","gws":[16,17,18,19,20],"model":"m3-cloud-1.0","inputs_hash":"20ca8b952622f80e"}
+{"ts":"2026-12-19T08:40:45Z","file":"2026-12-19T0840Z.json.gz","gws":[16,17,18,19,20],"model":"m3-cloud-2.0","inputs_hash":"d6e3d9ec6671e74b"}
