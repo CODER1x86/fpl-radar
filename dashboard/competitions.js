@@ -124,13 +124,43 @@ const COMP = (() => {
     return { label: `Top ${Math.ceil(pct)}%`, pct: +pct.toFixed(1), cls: '' };
   }
 
-  return { FESTIVE_START, FESTIVE_END, SECOND_CHANCE_START, rangeStats, unusedHalfChips, buildChipSchedule, festiveIndices, sumWindowXP, bestWindowXI, rankTier };
+  // Interactive 6-a-side FPL Challenge builder (supports custom formation, 1-per-club rule, and bonus mode).
+  function challengeSix(playersMap, opts = {}) {
+    const form = opts.formation || '1-3-1';
+    const maxPerClub = opts.onePerClub === false ? 3 : 1;
+    const mode = opts.mode || 'standard';
+    const [d, m, f] = form.split('-').map(n => +n || 1);
+    const need = { 1: 1, 2: d, 3: m, 4: f };
+    const list = Object.values(playersMap || {})
+      .filter(p => p && p.posn >= 1 && p.posn <= 4 && p.st === 'a')
+      .map(p => {
+        const xp = Array.isArray(p.b) ? (+p.b[0] || 0) : 0;
+        const boost = mode === 'crosses' ? (p.posn === 3 ? 2.4 : p.posn === 2 ? 1.2 : 0.2) : 0;
+        return { ...p, cxp: +(xp + boost).toFixed(2) };
+      })
+      .sort((a, b) => b.cxp - a.cxp);
+    const got = { 1: [], 2: [], 3: [], 4: [] }, clubs = {};
+    for (const p of list) {
+      if (got[p.posn].length >= need[p.posn]) continue;
+      if ((clubs[p.t] || 0) >= maxPerClub) continue;
+      got[p.posn].push(p);
+      clubs[p.t] = (clubs[p.t] || 0) + 1;
+    }
+    const xi = [].concat(got[1], got[2], got[3], got[4]);
+    if (xi.length < 6) return null;
+    const cap = xi.reduce((a, b) => (b.cxp > a.cxp ? b : a));
+    const total = +(xi.reduce((s, p) => s + p.cxp, 0) + cap.cxp).toFixed(1);
+    return { xi, formation: form, captain: cap, total, mode, maxPerClub };
+  }
+
+  return { FESTIVE_START, FESTIVE_END, SECOND_CHANCE_START, rangeStats, unusedHalfChips, buildChipSchedule, festiveIndices, sumWindowXP, bestWindowXI, rankTier, challengeSix };
 })();
 
 if (typeof module !== 'undefined') module.exports = { COMP };
 else (() => {
   const CHIP_LABEL = { wildcard: 'Wildcard', freehit: 'Free Hit', bboost: 'Bench Boost', '3xc': 'Triple Captain' };
   const PN = { 1: 'GKP', 2: 'DEF', 3: 'MID', 4: 'FWD' };
+  const chState = { formation: '1-3-1', mode: 'crosses', onePerClub: true };
 
   function renderCompetitions() {
     const box = document.querySelector('#competitions');
@@ -226,7 +256,19 @@ else (() => {
           <a class="mini" href="https://fplchallenge.premierleague.com/" target="_blank" rel="noopener">${t('cpOpen')} ↗</a>
         </div>
         <p class="small mute" style="margin-top:6px">${t('cpChallengeSub')}</p>
-        ${xiList(cBest, `GW${gws[0] || nextGw} Challenge XI`)}
+        <div class="two" style="margin-bottom:8px">
+          <select id="ch6-form" aria-label="Challenge formation">${['1-3-1','1-2-2','1-1-3','2-2-1','2-1-2','3-1-1'].map(fm => `<option value="${fm}" ${chState.formation === fm ? 'selected' : ''}>${fm}</option>`).join('')}</select>
+          <select id="ch6-mode" aria-label="Challenge rule">${[['crosses','+2 Crosses (GW16)'],['standard','Standard xP']].map(([v,lbl]) => `<option value="${v}" ${chState.mode === v ? 'selected' : ''}>${lbl}</option>`).join('')}</select>
+        </div>
+        <label class="small mute" style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><input type="checkbox" id="ch6-club" style="width:auto" ${chState.onePerClub ? 'checked' : ''}> Max 1 player per club</label>
+        ${(() => { const c6 = COMP.challengeSix(normP, chState); return c6 ? `<div class="comp-xi"><div class="small mute" style="margin-bottom:6px"><b>${c6.formation}</b> · <span class="num"><b>${c6.total}</b> pts est.</span> · C: <b>${esc(c6.captain.n)}</b></div><div class="comp-chips">${c6.xi.map(p => `<span class="pchip">${p.id === c6.captain.id ? '<b>©</b> ' : ''}${esc(p.n)} <i>${esc(p.t)} · ${f1(p.cxp)}</i></span>`).join('')}</div></div>` : xiList(cBest, `GW${gws[0] || nextGw} Challenge XI`); })()}
+      </div>
+
+      <div class="card">
+        <h2>📰 Live FPL Intel</h2>
+        ${Array.isArray(D.intel) && D.intel.length
+          ? D.intel.slice(0, 8).map(it => `<div class="row" style="align-items:flex-start"><div style="flex:1"><a href="${esc(it.url || '#')}" target="_blank" rel="noopener"><b>${esc(it.title)}</b></a><div class="small mute">${esc(it.source)} · ${(it.tags || []).map(tg => `<span class="tag">${esc(tg)}</span>`).join(' ')}</div></div></div>`).join('')
+          : `<div class="small mute">Feeds auto-refresh in the pipeline (BBC Sport, The Guardian, Fantasy Football Scout).</div>`}
       </div>
 
       <div class="card">
@@ -235,6 +277,10 @@ else (() => {
         <div class="row"><span class="k">${t('cpCupMatches')}</span><span class="v num">${cup.length ? cup.length : t('cpCupWait')}</span></div>
       </div>
     `;
+    const cf = document.querySelector('#ch6-form'), cm = document.querySelector('#ch6-mode'), cc = document.querySelector('#ch6-club');
+    if (cf) cf.onchange = () => { chState.formation = cf.value; renderCompetitions(); };
+    if (cm) cm.onchange = () => { chState.mode = cm.value; renderCompetitions(); };
+    if (cc) cc.onchange = () => { chState.onePerClub = cc.checked; renderCompetitions(); };
   }
 
   window.renderCompetitions = renderCompetitions;

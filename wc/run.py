@@ -460,9 +460,24 @@ def write_public(ctx, d, proj_out):
     write_json(p("public", "status.json"), status, compact=False)
     if st.get("cadence"):
         write_json(p("public", "schedule.json"), st["cadence"], compact=False)
+    intel_data = read_json(p("public", "intel.json"), None)
+    try:
+        stale_intel = True
+        if intel_data and intel_data.get("ts"):
+            age_s = (ctx.now - dt.datetime.fromisoformat(intel_data["ts"].replace("Z", "+00:00"))).total_seconds()
+            stale_intel = age_s > 3 * 3600
+        if stale_intel:
+            from . import intel as _intel
+            fresh_intel = _intel.collect(timeout=8)
+            if fresh_intel.get("items"):
+                intel_data = fresh_intel
+                write_json(p("public", "intel.json"), intel_data, compact=False)
+    except Exception:
+        pass
     write_json(p("public", "dashboard.json"), {"status": status, "gw": gwj, "projection": slim, "alerts": alerts,
                                                 "prices": prices, "validation": [v for v in val if v],
-                                                "consistency": st.get("consistency")})
+                                                "consistency": st.get("consistency"),
+                                                "intel": (intel_data or {}).get("items", [])[:15]})
 
 
 def replacement_note(alert, absent, d, lp):

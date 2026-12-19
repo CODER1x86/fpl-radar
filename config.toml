@@ -80,34 +80,12 @@ roll_value = 1.5                           # xP a banked free transfer is worth 
 
 # Manual availability overrides: fraction of normal start probability for GW start_gw, start_gw+1, ...
 # Each override must carry a source and an expiry; expired overrides are ignored automatically.
-[[overrides]]
-id = 368
-name = "Szoboszlai"
-start_gw = 8
-availability = [0.0, 0.25, 0.55, 0.75, 0.75]
-source = "Liverpool press conference / injury reports, 2026-10-22"
-expires = "2026-11-25"
-
-[[overrides]]
-id = 423
-name = "Shaw"
-start_gw = 8
-availability = [0.0, 0.3, 0.5, 0.65, 0.65]
-source = "Man Utd injury update, 2026-10-22"
-expires = "2026-11-25"
-
-[[overrides]]
-id = 397
-name = "Semenyo"
-start_gw = 8
-availability = [0.0, 0.0, 0.0, 0.0, 0.0]
-source = "Club statement: ~8 weeks out, 2026-10"
-expires = "2026-12-15"
-
-[[overrides]]
-id = 12
-name = "Saka"
-start_gw = 8
-availability = [0.0, 0.0, 0.4, 0.7, 0.7]
-source = "Arsenal injury reports, 2026-10-22 (FPL status d, 50%)"
-expires = "2026-11-25"
+# Expired Oct 2026 overrides (Szoboszlai, Shaw, Semenyo, Saka) were cleaned up on 2026-12-19.
+# Example:
+# [[overrides]]
+# id = 123
+# name = "Player"
+# start_gw = 16
+# availability = [0.0, 0.5, 1.0]
+# source = "Club press conference"
+# expires = "2027-01-15"
