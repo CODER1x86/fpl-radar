@@ -669,3 +669,5 @@
 {"ts":"2026-12-19T14:00:37Z","id":448,"name":"Burn","from":["a",100],"to":["d",75],"news":"Ankle injury - 75% chance of playing","news_added":"2026-12-19T14:00:06.777294Z"}
 {"ts":"2026-12-19T14:00:37Z","id":454,"name":"Elanga","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-12T21:00:05.776843Z"}
 {"ts":"2026-12-19T14:00:37Z","id":460,"name":"Willock","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-12T21:00:05.788155Z"}
+{"ts":"2026-12-19T16:00:42Z","id":447,"name":"Botman","from":["a",null],"to":["d",75],"news":"Back injury - 75% chance of playing","news_added":"2026-12-19T15:00:06.672160Z"}
+{"ts":"2026-12-19T16:00:42Z","id":464,"name":"Wissa","from":["a",null],"to":["s",0],"news":"Suspended until 30 Dec","news_added":"2026-12-19T15:30:06.535492Z"}
