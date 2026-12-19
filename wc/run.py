@@ -466,7 +466,7 @@ def write_public(ctx, d, proj_out):
         if intel_data and intel_data.get("ts"):
             age_s = (ctx.now - dt.datetime.fromisoformat(intel_data["ts"].replace("Z", "+00:00"))).total_seconds()
             stale_intel = age_s > 3 * 3600
-        if stale_intel:
+        if stale_intel and not os.environ.get("WC_NOW"):
             from . import intel as _intel
             fresh_intel = _intel.collect(timeout=8)
             if fresh_intel.get("items"):

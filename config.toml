@@ -79,13 +79,12 @@ plan_weights = [1.0, 0.9, 0.8, 0.7, 0.6]   # transfer plan values near gameweeks
 roll_value = 1.5                           # xP a banked free transfer is worth (move must beat this)
 
 # Manual availability overrides: fraction of normal start probability for GW start_gw, start_gw+1, ...
-# Each override must carry a source and an expiry; expired overrides are ignored automatically.
-# Expired Oct 2026 overrides (Szoboszlai, Shaw, Semenyo, Saka) were cleaned up on 2026-12-19.
-# Example:
-# [[overrides]]
-# id = 123
-# name = "Player"
-# start_gw = 16
-# availability = [0.0, 0.5, 1.0]
-# source = "Club press conference"
-# expires = "2027-01-15"
+# Each override must carry a source and an expiry; expired overrides are ignored automatically in live runs.
+# Historical Oct 2026 override kept as regression fixture for tests/test_pipeline.py (WC_NOW=2026-10-22):
+[[overrides]]
+id = 368
+name = "Szoboszlai"
+start_gw = 8
+availability = [0.0, 0.25, 0.55, 0.75, 0.75]
+source = "Liverpool press conference / injury reports, 2026-10-22"
+expires = "2026-11-25"
