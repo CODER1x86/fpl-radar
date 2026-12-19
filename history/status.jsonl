@@ -671,3 +671,7 @@
 {"ts":"2026-12-19T14:00:37Z","id":460,"name":"Willock","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-12T21:00:05.788155Z"}
 {"ts":"2026-12-19T16:00:42Z","id":447,"name":"Botman","from":["a",null],"to":["d",75],"news":"Back injury - 75% chance of playing","news_added":"2026-12-19T15:00:06.672160Z"}
 {"ts":"2026-12-19T16:00:42Z","id":464,"name":"Wissa","from":["a",null],"to":["s",0],"news":"Suspended until 30 Dec","news_added":"2026-12-19T15:30:06.535492Z"}
+{"ts":"2026-12-19T18:00:48Z","id":69,"name":"Scott","from":["a",100],"to":["d",75],"news":"Head injury - 75% chance of playing","news_added":"2026-12-19T17:00:06.677630Z"}
+{"ts":"2026-12-19T18:00:48Z","id":254,"name":"Robinson","from":["a",100],"to":["s",0],"news":"Suspended until 30 Dec","news_added":"2026-12-19T16:00:06.510309Z"}
+{"ts":"2026-12-19T18:00:48Z","id":580,"name":"Charles","from":["a",null],"to":["s",0],"news":"Suspended until 30 Dec","news_added":"2026-12-19T17:00:07.303262Z"}
+{"ts":"2026-12-19T18:00:48Z","id":338,"name":"Ampadu","from":["a",null],"to":["s",0],"news":"Suspended until 29 Dec","news_added":"2026-12-19T17:00:06.985867Z"}
