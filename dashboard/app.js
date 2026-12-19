@@ -73,7 +73,8 @@ async function load(){
    fetch('proxy.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))])}catch(e){offline();return}
  checkVersion();
  D=dash;PJ=pj;PROXY=(px&&px.proxy)||'';OWNER=(D.status&&D.status.owner)||4969994;BASE=D.projection;
- try{TEAM=+localStorage.getItem('fr-team')||null}catch(e){}
+ try{const qid=new URLSearchParams(location.search).get('team');if(qid&&/^\d{1,9}$/.test(qid)){localStorage.setItem('fr-team',qid);TEAM=+qid}}catch(e){}
+ try{if(!TEAM)TEAM=+localStorage.getItem('fr-team')||null}catch(e){}
  if(!TEAM){showLogin();return}
  await loadTeam()}
 async function loadTeam(){
@@ -96,8 +97,10 @@ async function loadTeam(){
 function showLogin(err){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-login').classList.add('on');$('#nav').style.display='none';
  $('#login-err').textContent=err||'';$('#upd').textContent=t('welcomeTo')}
 function hideLogin(){$('#v-login').classList.remove('on');$('#nav').style.display='';if(!document.querySelector('.view.on')){let v='home';try{v=localStorage.getItem('fr-tab3')||'home'}catch(e){}go($('#v-'+v)?v:'home')}}
-function doLogin(id){id=parseInt(String(id).replace(/\D/g,''),10);if(!id){$('#login-err').textContent=t('loginBad');return}
+function parseTeamId(raw){const s=String(raw||'');const m=s.match(/\/entry\/(\d{1,9})/);if(m)return parseInt(m[1],10);const d=s.replace(/\D/g,'');return d?parseInt(d.slice(0,9),10):0}
+function doLogin(id){id=parseTeamId(id);if(!id){$('#login-err').textContent=t('loginBad');return}
  TEAM=id;try{localStorage.setItem('fr-team',id)}catch(e){}go('home');loadTeam()}
+if($('#paste-id'))$('#paste-id').onclick=async()=>{try{const txt=await navigator.clipboard.readText();const id=parseTeamId(txt);if(id){$('#tid').value=id;doLogin(id)}else{$('#login-err').textContent=t('loginBad')}}catch(e){$('#tid').focus();$('#login-err').textContent=t('pasteFail')}};
 
 async function checkVersion(){if(APP_V.startsWith('__'))return;try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;
  if(v&&v!==APP_V){let n=0;try{n=+sessionStorage.getItem('fr-rl')||0}catch(e){}

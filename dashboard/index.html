@@ -34,9 +34,13 @@
   <div class="card hero" style="text-align:center"><img src="icon-192.png" alt="" style="width:72px;height:72px;border-radius:18px;margin:6px auto 8px;display:block">
     <div style="font-size:22px;font-weight:800">FPL <span style="color:var(--neon)">Radar</span></div><div class="mute small" data-t="tagline"></div></div>
   <div class="card"><h2 data-t="enterId">Enter your FPL Team ID</h2>
-    <input id="tid" aria-label="FPL Team ID" inputmode="numeric" placeholder="e.g. 4969994" autocomplete="off">
+    <input id="tid" aria-label="FPL Team ID" inputmode="text" placeholder="e.g. 4969994 or paste FPL URL" autocomplete="off">
     <div class="bad small" id="login-err" style="margin-top:6px"></div>
     <button class="btn" id="go-login" data-t="continue">Continue</button>
+    <div class="two" style="margin-top:8px">
+      <button class="btn sec" type="button" id="paste-id" data-t="pasteId">📋 Paste ID / URL</button>
+      <a class="btn sec" href="https://fantasy.premierleague.com/entry/" target="_blank" rel="noopener" data-t="getMyId">Get my Team ID ↗</a>
+    </div>
     <details style="margin-top:12px"><summary data-t="findId">Where do I find my Team ID?</summary><p class="small" data-t="findIdTxt"></p></details></div>
 </section>
 
