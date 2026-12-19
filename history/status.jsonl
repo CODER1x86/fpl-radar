@@ -659,3 +659,6 @@
 {"ts":"2026-12-18T16:05:58Z","id":218,"name":"Doucouré","from":["a",null],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-18T16:00:07.962804Z"}
 {"ts":"2026-12-18T16:35:34Z","id":87,"name":"Ajer","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-12T14:30:05.953302Z"}
 {"ts":"2026-12-18T16:35:34Z","id":328,"name":"Struijk","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-18T16:30:06.447312Z"}
+{"ts":"2026-12-19T12:00:41Z","id":90,"name":"Hickey","from":["i",0],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-11-17T11:00:05.107723Z"}
+{"ts":"2026-12-19T12:00:41Z","id":93,"name":"Schuster","from":["i",0],"to":["i",0],"news":"Ankle injury - Unknown return date","news_added":"2026-12-11T15:00:06.153300Z"}
+{"ts":"2026-12-19T12:00:41Z","id":108,"name":"Wilson","from":["i",0],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-11-28T16:30:05.448452Z"}
