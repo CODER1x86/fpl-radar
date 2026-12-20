@@ -681,3 +681,10 @@
 {"ts":"2026-12-20T14:35:34Z","id":247,"name":"Hackney","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-18T13:30:15.119958Z"}
 {"ts":"2026-12-20T14:35:34Z","id":545,"name":"Sadiki","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-10T21:30:06.667726Z"}
 {"ts":"2026-12-20T14:35:34Z","id":552,"name":"Brobbey","from":["a",100],"to":["d",75],"news":"Hamstring injury - 75% chance of playing","news_added":"2026-12-20T13:30:07.153216Z"}
+{"ts":"2026-12-20T16:35:39Z","id":19,"name":"Zubimendi","from":["d",75],"to":["a",100],"news":"","news_added":"2026-11-16T19:00:05.154377Z"}
+{"ts":"2026-12-20T16:35:39Z","id":223,"name":"Mateta","from":["a",100],"to":["d",75],"news":"Thigh injury - 75% chance of playing","news_added":"2026-12-20T16:00:07.049290Z"}
+{"ts":"2026-12-20T16:35:39Z","id":643,"name":"Chilwell","from":["a",100],"to":["d",75],"news":"Leg injury - 75% chance of playing","news_added":"2026-12-20T16:00:07.509779Z"}
+{"ts":"2026-12-20T16:35:39Z","id":239,"name":"Garner","from":["a",100],"to":["s",0],"news":"Suspended until 29 Dec","news_added":"2026-12-20T15:00:06.435238Z"}
+{"ts":"2026-12-20T16:35:39Z","id":305,"name":"Davis","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-20T15:00:06.505920Z"}
+{"ts":"2026-12-20T16:35:39Z","id":428,"name":"Cunha","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-13T19:00:06.308632Z"}
+{"ts":"2026-12-20T16:35:39Z","id":472,"name":"Murillo","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-13T16:00:05.631403Z"}
