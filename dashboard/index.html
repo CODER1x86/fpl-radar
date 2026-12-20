@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FPL Radar</title>
 <meta name="robots" content="noindex">
+<meta name="app-version" content="__APP_VERSION__">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fpl-radar-proxy.ahmedmahdy.workers.dev https://generativelanguage.googleapis.com https://openrouter.ai https://api.openai.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fpl-radar-proxy.ahmedmahdy.workers.dev https://generativelanguage.googleapis.com https://openrouter.ai https://api.openai.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -118,21 +119,21 @@
   <div class="pane" data-pane="live:elite"><div class="card"><h2 data-t="eliteTable">Top 100 managers: ownership</h2><div id="elite-table"></div></div></div>
 </section>
 
-<!-- EXPLORE: players · fix suite · fixtures · prices · system -->
+<!-- EXPLORE: players · fix suite (with prices & market) · fixtures · system -->
 <section class="view" id="v-explore">
-  <div class="seg" data-seg="explore"><button data-p="players" data-t="sgPlayers"></button><button data-p="fix" data-t="sgFix"></button><button data-p="fixtures" data-t="sgFixtures"></button><button data-p="prices" data-t="sgPrices"></button><button data-p="system" data-t="sgSystem"></button></div>
-  <div class="pane" data-pane="explore:fix"><div id="fix-suite"></div></div>
+  <div class="seg" data-seg="explore"><button data-p="players" data-t="sgPlayers"></button><button data-p="fix" data-t="sgFix"></button><button data-p="fixtures" data-t="sgFixtures"></button><button data-p="system" data-t="sgSystem"></button></div>
+  <div class="pane" data-pane="explore:fix">
+    <div id="fix-suite"></div>
+    <div class="card"><h2 data-t="prTitle">Price pressure this GW</h2><p class="mute small" data-t="prNote"></p><div id="pressure"></div></div>
+    <div class="card"><h2 data-t="mkTitle">Market watch</h2><div id="market"></div></div>
+    <div class="card"><h2 data-t="prices">Observed price changes</h2><div id="prices"></div></div>
+  </div>
   <div class="pane" data-pane="explore:players">
     <div class="filters"><input id="q" inputmode="search" aria-label="Search"><select id="pos" aria-label="Position"></select><select id="sort" aria-label="Sort"></select></div>
     <div class="chips" id="who"></div>
     <div class="card" id="plist"></div>
   </div>
   <div class="pane" data-pane="explore:fixtures"><div class="card"><h2 data-t="fixtures">Fixtures (FDR)</h2><div class="mute small" id="bd"></div><div class="tbl"><table id="fx"></table></div></div></div>
-  <div class="pane" data-pane="explore:prices">
-    <div class="card"><h2 data-t="prTitle">Price pressure this GW</h2><p class="mute small" data-t="prNote"></p><div id="pressure"></div></div>
-    <div class="card"><h2 data-t="mkTitle">Market watch</h2><div id="market"></div></div>
-    <div class="card"><h2 data-t="prices">Observed price changes</h2><div id="prices"></div></div>
-  </div>
   <div class="pane" data-pane="explore:system">
     <div class="card" id="sys"><h2 data-t="health">System health</h2><div id="health"></div></div>
     <div class="card"><h2 data-t="plan">Deadline alert schedule</h2><div id="plan"></div><p class="mute small" data-t="planNote"></p></div>
@@ -151,7 +152,6 @@
   <button data-v="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-t="tExplore">Explore</span></button>
 </nav>
 
-<script>const APP_V='__APP_VERSION__';</script>
 <script src="engine.js?v=__APP_VERSION__"></script>
 <script src="i18n.js?v=__APP_VERSION__"></script>
 <script src="app.js?v=__APP_VERSION__"></script>

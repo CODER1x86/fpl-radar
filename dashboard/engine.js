@@ -123,6 +123,47 @@
     }
     return { out, est };
   }
+  function scheduleChips(chipRows, gwsInHalf) {
+    const avail = (chipRows || []).filter(r => r && r.available);
+    if (!avail.length || !gwsInHalf.length) return [];
+    const slots = gwsInHalf.slice(0, Math.max(avail.length, Math.min(gwsInHalf.length, 5)));
+    const gains = {};
+    for (const r of avail) {
+      const smap = {}; (r.series || []).forEach(x => smap[x.gw] = +(x.value || 0));
+      const base = +(r.value_now || 0);
+      for (const g of slots) {
+        let val = smap[g] != null ? smap[g] : (r.chip === 'wildcard' ? base : 0);
+        if (r.chip === 'freehit' && g === 19) val -= 0.25; // keep FH2 unlocked at GW20
+        gains[`${r.chip}:${g}`] = val;
+      }
+    }
+    const nAssign = Math.min(avail.length, slots.length);
+    const perms = (arr, k) => {
+      if (k === 0) return [[]];
+      const out = [];
+      for (let i = 0; i < arr.length; i++) {
+        const rest = arr.slice(0, i).concat(arr.slice(i + 1));
+        for (const p of perms(rest, k - 1)) out.push([arr[i], ...p]);
+      }
+      return out;
+    };
+    const cPerms = perms(avail.map(r => r.chip), nAssign), gPerms = perms(slots, nAssign);
+    let best = null;
+    for (const cp of cPerms) {
+      for (const gp of gPerms) {
+        let score = 0;
+        for (let idx = 0; idx < nAssign; idx++) score += gains[`${cp[idx]}:${gp[idx]}`] || 0;
+        if (!best || score > best.score) best = { score, pairs: gp.map((g, idx) => [g, cp[idx]]).sort((a, b) => a[0] - b[0]) };
+      }
+    }
+    if (!best) return [];
+    const byChip = Object.fromEntries(avail.map(r => [r.chip, r]));
+    return best.pairs.map(([g, c]) => {
+      const r = byChip[c], smap = {}; (r.series || []).forEach(x => smap[x.gw] = +(x.value || 0));
+      return { gw: g, chip: c, name: r.name, value: +(smap[g] != null ? smap[g] : +(r.value_now || 0)).toFixed(2),
+        note: c === 'freehit' && g === 19 ? 'FH1 on GW19 locks FH2 until GW21' : null };
+    });
+  }
   function chipsPlan(squad, P, gws, history, bank, sell, W) {
     const nxt = gws[0], half = nxt <= 19 ? [1, 19] : [20, 38], used = {};
     (history && history.chips || []).forEach(c => { if (c.event >= half[0] && c.event <= half[1]) used[c.name] = c.event; });
@@ -140,12 +181,16 @@
       for (const q of [1, 2, 3, 4]) { let n = need[q]; for (const p of Object.values(P).filter(p => p.posn === q && p.st === 'a' && !wxi.xi.includes(p.id)).sort((a, b) => a.c - b.c)) { if (n <= 0) break; if ((tc[p.team] || 0) < 3) { bench.push(p.id); tc[p.team] = (tc[p.team] || 0) + 1; n--; } } }
       const nw = wxi.xi.concat(bench); if (nw.length === 15 && nw.reduce((s, i) => s + P[i].c, 0) <= funds + 1e-9) { wcGain = +(wval(nw, P, W) - wval(squad, P, W)).toFixed(2); wcN = nw.filter(i => !squad.includes(i)).length; } }
     const TH = { '3xc': 9, bboost: 10, freehit: 12, wildcard: 15 }, NAMES = { wildcard: 'Wildcard', freehit: 'Free Hit', bboost: 'Bench Boost', '3xc': 'Triple Captain' };
-    return { half, chips: ['wildcard', 'freehit', 'bboost', '3xc'].map(c => {
-      const row = { chip: c, name: NAMES[c], available: !(c in used), used_gw: used[c], expires_gw: half[1], gws_left_in_half: half[1] - nxt + 1, threshold: TH[c] };
+    const gwsLeft = half[1] - nxt + 1, unusedCount = ['wildcard', 'freehit', 'bboost', '3xc'].filter(c => !(c in used)).length;
+    const chips = ['wildcard', 'freehit', 'bboost', '3xc'].map(c => {
+      const row = { chip: c, name: NAMES[c], available: !(c in used), used_gw: used[c], expires_gw: half[1], gws_left_in_half: gwsLeft, threshold: TH[c] };
       if (c === 'wildcard') Object.assign(row, { value_now: wcGain, series: [{ gw: nxt, value: wcGain }], best_gw: nxt, moves: wcN });
       else { const s = per[c], b = s.reduce((a, x) => !a || x.value > a.value ? x : a, null); Object.assign(row, { series: s, value_now: s[0] ? s[0].value : null, best_gw: b ? b.gw : null }); }
-      row.verdict = !row.available ? 'used' : (row.best_gw === nxt && (row.value_now || 0) >= TH[c]) ? 'use_now' : (half[1] - nxt + 1 <= 2 ? 'use_before_expiry' : 'hold');
-      return row; }) };
+      row.verdict = !row.available ? 'used' : (row.best_gw === nxt && (row.value_now || 0) >= TH[c]) ? 'use_now' : (gwsLeft <= 2 || unusedCount >= gwsLeft ? 'use_before_expiry' : 'hold');
+      return row;
+    });
+    const gwsInHalf = gws.filter(g => g >= half[0] && g <= half[1]);
+    return { half, chips, schedule: scheduleChips(chips, gwsInHalf) };
   }
   // Build a projection object with the same shape the UI already renders for the owner's server-side plan.
   function buildForTeam(pj, base, team, done = [], opts = {}) {
@@ -180,5 +225,7 @@
       chips: chipsPlan(plan.squad, P, gws, team.history, plan.bank_after, plan.selling, W), scenarios,
       transfers: { horizon: 5, best_per_out: plan.bestPerOut.slice(0, 15).map(s => ({ ...s, out_n: nm(s.out), in_n: nm(s.in) })), pairs: [] } };
   }
-  G.FREngine = { players, bestXI, planTransfers, buildForTeam, dist, freeTransfers, sellingPrices };
-})(window);
+  const api = { players, bestXI, planTransfers, buildForTeam, dist, freeTransfers, sellingPrices, chipsPlan, scheduleChips };
+  if (typeof module !== 'undefined') module.exports = { FREngine: api };
+  if (G) G.FREngine = api;
+})(typeof window !== 'undefined' ? window : null);

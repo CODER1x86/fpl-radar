@@ -1,3 +1,4 @@
+const APP_V=(document.querySelector('meta[name="app-version"]')||{}).content||'__APP_VERSION__';
 let LANG='en';try{LANG=localStorage.getItem('fr-lang')||'en'}catch(e){}
 const t=(k,v={})=>(I18N[LANG][k]??I18N.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -41,7 +42,7 @@ setInterval(tick,15000);
 const shirt=gk=>`<svg viewBox="0 0 64 64"><path d="M22 6l-12 6-8 14 9 5 4-6v33h34V25l4 6 9-5-8-14-12-6c-2 5-6 8-10 8s-8-3-10-8z" fill="${gk?'#ffd166':'#ffffff'}" stroke="#1d0a20" stroke-width="2"/><path d="M22 6c2 5 6 8 10 8s8-3 10-8" fill="none" stroke="${gk?'#1d0a20':'#963cff'}" stroke-width="3"/></svg>`;
 const POSN={GKP:1,DEF:2,MID:3,FWD:4};
 function tileFn(o){const by=D.byId;return (i,n)=>{const p=by[i]||{n:'?',t:'',b:[],st:'a'};const isNew=o.newIds&&o.newIds.has(i);
- return `<div class="pl ${o.mark&&p.mine?'mine':''} ${isNew?'new':''}">${i===o.cap?'<span class="bdg">C</span>':i===o.vice?'<span class="bdg">V</span>':''}${n!=null?`<span class="bdg sub">${n}</span>`:''}${p.st&&p.st!=='a'?'<span class="flg">!</span>':''}${shirt(p.pos==='GKP')}<div class="nm">${esc(p.n)}</div><div class="pt num">${o.val(p)} · ${esc(p.t)}</div></div>`}}
+ return `<div class="pl ${o.mark&&p.mine?'mine':''} ${isNew?'new':''}" data-pid="${i}" role="button" tabindex="0">${i===o.cap?'<span class="bdg">C</span>':i===o.vice?'<span class="bdg">V</span>':''}${n!=null?`<span class="bdg sub">${n}</span>`:''}${p.st&&p.st!=='a'?'<span class="flg">!</span>':''}${shirt(p.pos==='GKP')}<div class="nm">${esc(p.n)}</div><div class="pt num">${o.val(p)} · ${esc(p.t)}</div></div>`}}
 function pitchHTML(ids,o){const by=D.byId,tile=tileFn(o);const lines=[4,3,2,1].map(k=>ids.filter(i=>by[i]&&POSN[by[i].pos]===k));
  return '<div class="pitch-wrap"><div class="pitch">'+lines.filter(r=>r.length).map(r=>'<div class="line">'+r.map(i=>tile(i)).join('')+'</div>').join('')+'</div></div>'}
 function benchHTML(ids,o){const tile=tileFn(o);return `<div class="bench">${ids.map((i,k)=>tile(i,D.byId[i]&&D.byId[i].pos==='GKP'?t('gk2'):k)).join('')}</div>`}
@@ -64,26 +65,53 @@ function setDone(a){try{localStorage.setItem(doneKey(),JSON.stringify(a))}catch(
 function markDone(o,i){const a=getDone();if(!a.some(x=>x[0]===o))a.push([o,i]);setDone(a)}
 function undoDone(o){setDone(getDone().filter(x=>x[0]!==o))}
 let PROXY='',TEAM=null,PJ=null,BASE=null,TEAMDATA=null,OWNER=null;
+const BOOT_KEY='fr-boot-v4';
 const prox=path=>fetch(PROXY+'/api'+path,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
-function offline(){$('#upd').textContent='offline';$('#banner').innerHTML=`<div class="banner bad">⚠️ ${t('nodata')}<div class="small" style="font-weight:500;margin-top:4px">${t('fixOffline')}</div><button class="btn sec" onclick="location.reload()">${t('retry')}</button></div>`}
-async function load(){
- let dash,pj,px;
- try{[dash,pj,px]=await Promise.all([fetch('data/dashboard.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.json()),
-   fetch('data/players.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-   fetch('proxy.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))])}catch(e){offline();return}
- checkVersion();
- D=dash;PJ=pj;PROXY=(px&&px.proxy)||'';OWNER=(D.status&&D.status.owner)||4969994;BASE=D.projection;
+function offline(){$('#upd').textContent='offline';$('#banner').innerHTML=`<div class="banner bad">⚠️ ${t('nodata')}<div class="small" style="font-weight:500;margin-top:4px">${t('fixOffline')}</div><button class="btn sec" id="retry-btn">${t('retry')}</button></div>`;const rb=$('#retry-btn');if(rb)rb.onclick=()=>location.reload()}
+function initFromSnapshot(dash,pj,px){
+ D=dash;if(pj)PJ=pj;PROXY=(px&&px.proxy)||PROXY||'';OWNER=(D.status&&D.status.owner)||4969994;BASE=D.projection;
  try{const qid=new URLSearchParams(location.search).get('team');if(qid&&/^\d{1,9}$/.test(qid)){localStorage.setItem('fr-team',qid);TEAM=+qid}}catch(e){}
  try{if(!TEAM)TEAM=+localStorage.getItem('fr-team')||null}catch(e){}
+}
+async function load(){
+ // Instant <30ms Stale-While-Revalidate boot from local snapshot when available
+ let booted=false,cachedGen=null;
+ if(!D){
+  try{const snap=JSON.parse(localStorage.getItem(BOOT_KEY)||'null');
+   if(snap&&snap.dash){cachedGen=snap.dash.status&&snap.dash.status.generated_at;initFromSnapshot(snap.dash,null,snap.px||{});
+    if(TEAM){D.byId=D.projection?Object.fromEntries(D.projection.players.map(p=>[p.id,p])):{};hideLogin();render();booted=true}}}catch(e){}
+ }else{cachedGen=D.status&&D.status.generated_at}
+ checkVersion();
+ try{
+  // Lightweight 1.2 KB status check first when we already have a warm snapshot & players table
+  if(cachedGen&&PJ&&D){
+   const st=await fetch('data/status.json').then(r=>r.ok?r.json():null).catch(()=>null);
+   if(st&&st.generated_at&&st.generated_at===cachedGen){if(TEAM&&!TEAMDATA)await loadTeam();return}
+  }
+  const [dash,pj,px]=await Promise.all([
+   fetch('data/dashboard.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}),
+   fetch('data/players.json').then(r=>r.ok?r.json():null).catch(()=>null),
+   fetch('proxy.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);
+  try{localStorage.setItem(BOOT_KEY,JSON.stringify({dash,px}))}catch(e){}
+  initFromSnapshot(dash,pj,px);
+ }catch(e){if(!booted)offline();return}
  if(!TEAM){showLogin();return}
  await loadTeam()}
 async function loadTeam(){
  $('#upd').textContent='…';
  if(!PROXY){TEAMDATA=null}else{
   try{const cur=(D.gw&&D.gw.current)||null;
-   const [entry,history,transfers]=await Promise.all([prox(`/entry/${TEAM}/`),prox(`/entry/${TEAM}/history/`),prox(`/entry/${TEAM}/transfers/`).catch(()=>[])]);
-   const ev=entry.current_event||cur;const picks=ev?await prox(`/entry/${TEAM}/event/${ev}/picks/`).catch(()=>null):null;
-   TEAMDATA={entry,history,transfers,picks}}catch(e){TEAMDATA={error:String(e.message||e)}}}
+   // Try single-round-trip Worker edge bundle first, falling back to 4 parallel requests (zero waterfall!)
+   let bundled=null;
+   try{const br=await fetch(`${PROXY}/bundle/${TEAM}${cur?'?gw='+cur:''}`);if(br.ok)bundled=await br.json()}catch(e){}
+   if(bundled&&bundled.entry&&bundled.history){TEAMDATA=bundled}
+   else{
+    const [entry,history,transfers,picks0]=await Promise.all([
+     prox(`/entry/${TEAM}/`),prox(`/entry/${TEAM}/history/`),prox(`/entry/${TEAM}/transfers/`).catch(()=>[]),
+     cur?prox(`/entry/${TEAM}/event/${cur}/picks/`).catch(()=>null):Promise.resolve(null)]);
+    const ev=entry.current_event||cur;
+    const picks=(ev&&ev!==cur)?await prox(`/entry/${TEAM}/event/${ev}/picks/`).catch(()=>picks0):picks0;
+    TEAMDATA={entry,history,transfers,picks}}}catch(e){TEAMDATA={error:String(e.message||e)}}}
  if(TEAMDATA&&TEAMDATA.error&&TEAM!==OWNER){showLogin(t('loginErr'));return}
  const DONE=getDone(),SY=getSync();
  if(SY&&TEAMDATA&&TEAMDATA.picks&&PJ&&BASE){ // squad read from the manager's screenshot overrides the public picks until the deadline
@@ -102,10 +130,10 @@ function doLogin(id){id=parseTeamId(id);if(!id){$('#login-err').textContent=t('l
  TEAM=id;try{localStorage.setItem('fr-team',id)}catch(e){}go('home');loadTeam()}
 if($('#paste-id'))$('#paste-id').onclick=async()=>{try{const txt=await navigator.clipboard.readText();const id=parseTeamId(txt);if(id){$('#tid').value=id;doLogin(id)}else{$('#login-err').textContent=t('loginBad')}}catch(e){$('#tid').focus();$('#login-err').textContent=t('pasteFail')}};
 
-async function checkVersion(){if(APP_V.startsWith('__'))return;try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;
+async function checkVersion(){if(APP_V.startsWith('__'))return;try{const r=await fetch('version.json',{cache:'no-store'});const v=(await r.json()).v;
  if(v&&v!==APP_V){let n=0;try{n=+sessionStorage.getItem('fr-rl')||0}catch(e){}
   if(n<2){try{sessionStorage.setItem('fr-rl',n+1)}catch(e){}location.replace(location.pathname+'?v='+v);return}
-  if(!$('#newver'))document.body.insertAdjacentHTML('afterbegin',`<button id="newver" class="btn" style="position:fixed;z-index:9;top:calc(env(safe-area-inset-top) + 60px);left:16px;right:16px;width:auto" onclick="location.replace(location.pathname+'?v=${v}')">${t('newVer')}</button>`)}
+  if(!$('#newver')){document.body.insertAdjacentHTML('afterbegin',`<button id="newver" class="btn" style="position:fixed;z-index:9;top:calc(env(safe-area-inset-top) + 60px);left:16px;right:16px;width:auto">${t('newVer')}</button>`);$('#newver').onclick=()=>location.replace(location.pathname+'?v='+v)}}
  else{try{sessionStorage.removeItem('fr-rl')}catch(e){}}}catch(e){}}
 function render(){const S=D.status||{},P=D.projection,G=D.gw||{};
  $('#dot').style.background=S.health==='ok'&&S.freshness==='current'?'var(--neon)':S.health==='failing'?'var(--mag)':'#ffb547';
@@ -127,7 +155,14 @@ function renderPhase(S,G,P){const c=S.cadence||{},ph=c.phase||'focus',m=c.interv
  $('#phase-txt').textContent=ph==='quiet'?t('phQuietTxt',{t:when(c.focus_from)}):ph==='live'?t('phLiveTxt',{t:when(c.focus_from)}):t('phFocusTxt',{m});
  const old=P&&G.next&&P.gws&&P.gws[0]!==G.next;
  $('#plan-notice').innerHTML=old?`<div class="notice">${t('oldPlan',{g:P.gws[0],n:G.next,t:when(c.focus_from)})}</div>`:''}
-function renderHome(P){const pl=P.plan||{moves:[]},L=(pl.lineups||[])[0]||P.lineups[0]||{},C=(P.chips||{}).chips||[],now=C.find(c=>c.verdict==='use_now');
+function activeChipNow(P){
+ const CP=P&&P.chips||{},C=CP.chips||[],nxt=(P&&P.gws&&P.gws[0])||0;
+ const direct=C.find(c=>c.verdict==='use_now');if(direct)return direct;
+ const sched=(CP.schedule||[]).find(s=>s.gw===nxt);
+ if(sched){const c=C.find(x=>x.chip===sched.chip);if(c&&c.verdict==='use_before_expiry')return c}
+ return null;
+}
+function renderHome(P){const pl=P.plan||{moves:[]},L=(pl.lineups||[])[0]||P.lineups[0]||{},now=activeChipNow(P);
  const done=(pl.done||[]).length,n=pl.moves.length;
  const tr=done?t('madeN',{n:done})+(n?' + '+t('makeN',{n}):''):n?pl.moves.map(m=>`${m.out_n} → ${m.in_n}`).join(', '):t('noMove');
  const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -161,8 +196,9 @@ function renderPlan(P){const pl=P.plan||{moves:[]},L=(pl.lineups||[])[0]||P.line
   const caps=L.xi.map(i=>D.byId[i]).filter(Boolean).sort((a,b)=>b.b[0]-a.b[0]).slice(0,4);
   $('#s-captain').innerHTML=`<div class="row"><span class="k">${t('capRow')}</span><span class="v">${esc(L.captain_n)}</span></div><div class="row"><span class="k">${t('viceRow')}</span><span class="v">${esc(L.vice_n)}</span></div><p class="small mute">${t('capWhy')}</p>`+caps.map(p=>`<div class="row small"><span>${esc(p.n)} <span class="mute">${esc(p.t)}</span></span><span class="num">${f1(p.b[0])} xP · P90 ${f1(p.u1)} · ≥10 ${pc(p.h1)}</span></div>`).join('')}
  // 4 chip
- const C=(P.chips||{}).chips||[],now=C.find(c=>c.verdict==='use_now');
- $('#s-chip').innerHTML=`<div class="big-line">${now?t('chipUse',{c:now.name}):t('chipNone')}</div>`+C.filter(c=>c.available).map(c=>`<div class="row small"><span>${esc(c.name)}</span><span>${t('verdict_'+c.verdict)}${c.best_gw?` · GW${c.best_gw}`:''}</span></div>`).join('')+`<button class="btn sec" data-go="planner:chips">${t('chipDetail')}</button>`;
+ const C=(P.chips||{}).chips||[],now=activeChipNow(P),sched=(P.chips||{}).schedule||[];
+ const schedLine=sched.length&&C.some(c=>c.verdict==='use_before_expiry')?`<div class="small" style="margin:6px 0;display:flex;flex-wrap:wrap;gap:5px">${sched.map(s=>`<span class="tag ${s.gw===P.gws[0]?'ok':''}">GW${s.gw}: ${esc(s.name)} (+${f1(s.value)})</span>`).join('')}</div>`:'';
+ $('#s-chip').innerHTML=`<div class="big-line">${now?t('chipUse',{c:now.name}):t('chipNone')}</div>`+schedLine+C.filter(c=>c.available).map(c=>`<div class="row small"><span>${esc(c.name)}</span><span>${t('verdict_'+c.verdict)}${c.best_gw?` · GW${c.best_gw}`:''}</span></div>`).join('')+`<button class="btn sec" data-go="planner:chips">${t('chipDetail')}</button>`;
  const fl=P.players.filter(p=>p.mine&&p.st!=='a');
  $('#flags').innerHTML=fl.length?fl.map(p=>`<div class="row"><span><b>${esc(p.n)}</b> <span class="mute small">${esc(p.t)}</span><br><span class="mute small">${esc(p.news)}</span></span><span class="pill warn num">${p.st}${p.ch!=null?' '+p.ch+'%':''}</span></div>`).join(''):`<div class="ok">${t('allFit')}</div>`}
 
@@ -180,7 +216,9 @@ function renderLab(P){const SC=P.scenarios||[];if(!SC.find(s=>s.key===labKey))la
  $('#lab-table').innerHTML=`<tr><th class="l"></th><th>${t('xpShort')}</th><th>${t('p50')}</th><th>${t('p90')}</th><th>${t('p60')}</th></tr>`+SC.map(s=>`<tr class="${s.key===labKey?'sel':''}"><td class="l">${t(SCN[s.key])}</td><td class="num">${f1(s.dist?s.dist.mean:s.xp)}</td><td class="num">${s.dist?s.dist.p50:'—'}</td><td class="num">${s.dist?s.dist.p90:'—'}</td><td class="num">${s.dist?pc(s.dist.prob['60']):'—'}</td></tr>`).join('')}
 
 function renderChips(P){const CP=P.chips;if(!CP){$('#chips-body').innerHTML=`<div class="card empty">${t('none')}</div>`;return}
- $('#chips-body').innerHTML=CP.chips.map(c=>{const ser=c.series||[],mx=Math.max(c.threshold*1.3,...ser.map(x=>x.value||0),1);
+ const sched=CP.schedule||[];
+ const schedCard=sched.length?`<div class="card"><div class="small mute" style="margin-bottom:6px">1-Chip / GW Optimal Half Schedule</div><div style="display:flex;flex-wrap:wrap;gap:6px">${sched.map(s=>`<span class="tag ${s.gw===P.gws[0]?'ok':'warn'}"><b>GW${s.gw}</b>: ${esc(s.name)} (+${f1(s.value)} xP)</span>`).join('')}</div></div>`:'';
+ $('#chips-body').innerHTML=schedCard+CP.chips.map(c=>{const ser=c.series||[],mx=Math.max(c.threshold*1.3,...ser.map(x=>x.value||0),1);
   const bars=ser.map(x=>`<div class="cb"><div class="cbv num">${f1(x.value)}</div><div class="cbb"><i style="height:${Math.max(2,x.value/mx*100)}%" class="${x.value>=c.threshold?'hot':''}"></i><em style="bottom:${c.threshold/mx*100}%"></em></div><div class="cbl num">GW${x.gw}</div></div>`).join('');
   const who=c.chip==='3xc'&&ser.length?' · '+ser.map(x=>D.byId[x.who]?D.byId[x.who].n:'').filter((v,i,a)=>a.indexOf(v)===i).join('/'):'';
   return `<div class="card"><h2>${esc(c.name)}<span class="pill ${c.verdict==='use_now'||c.verdict==='use_before_expiry'?'ok':''}">${t('verdict_'+c.verdict)}</span></h2>
@@ -197,7 +235,7 @@ function renderMore(P){const pl=P.plan||{},LS=(pl.lineups&&pl.lineups.length?pl.
 function drawPlayers(){if(!D||!D.projection)return;const q=$('#q').value.trim().toLowerCase(),ps=$('#pos').value,sk=$('#sort').value||'b1';
  const key=p=>sk==='b1'?p.b[0]:sk==='b5'?sum(p.b):sk==='u1'?(p.u1??0):p[sk];
  const L=D.projection.players.filter(p=>(!q||p.n.toLowerCase().includes(q)||String(p.t).toLowerCase().includes(q))&&(!ps||p.pos===ps)&&(!who||p[who])).sort((a,b)=>key(b)-key(a)).slice(0,60);
- $('#plist').innerHTML=L.map(p=>`<div class="prow"><div class="top"><span><b>${esc(p.n)}</b>${p.mine?` <span class="pill">${t('mine')}</span>`:''} <span class="mute small">${esc(p.t)} · ${p.pos} · <span class="num">£${p.c}m</span></span></span>${p.st!=='a'?`<span class="pill warn num">${p.st}${p.ch!=null?' '+p.ch+'%':''}</span>`:''}</div><div class="nums num" dir="ltr"><span>xP <b>${f1(p.b[0])}</b></span><span>5GW <b>${f1(sum(p.b))}</b></span><span>P90 <b>${f1(p.u1)}</b></span><span>≥10 <b>${pc(p.h1)}</b></span><span>start <b>${pc(p.sp)}</b></span><span>own <b>${p.own}%</b></span></div></div>`).join('')||`<div class="empty">—</div>`}
+ $('#plist').innerHTML=L.map(p=>`<div class="prow" data-pid="${p.id}" role="button" tabindex="0"><div class="top"><span><b>${esc(p.n)}</b>${p.mine?` <span class="pill">${t('mine')}</span>`:''} <span class="mute small">${esc(p.t)} · ${p.pos} · <span class="num">£${p.c}m</span></span></span>${p.st!=='a'?`<span class="pill warn num">${p.st}${p.ch!=null?' '+p.ch+'%':''}</span>`:''}</div><div class="nums num" dir="ltr"><span>xP <b>${f1(p.b[0])}</b></span><span>5GW <b>${f1(sum(p.b))}</b></span><span>P90 <b>${f1(p.u1)}</b></span><span>≥10 <b>${pc(p.h1)}</b></span><span>start <b>${pc(p.sp)}</b></span><span>own <b>${p.own}%</b></span></div></div>`).join('')||`<div class="empty">—</div>`}
 ['#q','#pos','#sort'].forEach(s=>$(s).addEventListener('input',drawPlayers));
 
 function renderSys(S,P){const src=S.sources||{};
@@ -209,7 +247,7 @@ function renderSys(S,P){const src=S.sources||{};
  const V=D.validation||[];$('#val').innerHTML=V.length?V.map(v=>`<div class="row"><span>GW${v.gw} (${v.n} ${t('players')})</span><span class="v small num">MAE ${v.mae} · ${t('bias')} ${v.bias_actual_minus_proj}</span></div>`).join(''):`<p class="mute small">${t('valNone')}</p>`;
  $('#cons').innerHTML=(D.consistency||[]).map(c=>`<div class="small">${c.ok?'✅':'❌'} ${esc(c.check)}</div>`).join('')}
 
-$('#copy').onclick=e=>{if(!D||!D.projection)return;const P=D.projection,pl=P.plan||{moves:[]},L=(pl.lineups||[])[0]||P.lineups[0];const C=(P.chips||{}).chips||[],now=C.find(c=>c.verdict==='use_now');
+$('#copy').onclick=e=>{if(!D||!D.projection)return;const P=D.projection,pl=P.plan||{moves:[]},L=(pl.lineups||[])[0]||P.lineups[0];const now=activeChipNow(P);
  const txt=[`FPL Radar — GW${P.gws[0]}`,`${t('st1')}: `+(pl.moves.length?pl.moves.map(m=>`${m.out_n} → ${m.in_n}`).join(' | '):t('noMove')),
   `XI (${L.formation}): ${L.xi_n.join(', ')}`,`${t('bench')}: ${L.bench_n.map((n,k)=>(k?k+'. ':'GK ')+n).join(', ')}`,`${t('capRow')}: ${L.captain_n} · ${t('viceRow')}: ${L.vice_n}`,`${t('st4')}: ${now?now.name:t('chipNone')}`].join('\n');
  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{e.target.textContent=t('copied');setTimeout(()=>e.target.textContent=t('copyPlan'),1500)}).catch(()=>prompt('',txt))};

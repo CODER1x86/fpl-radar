@@ -377,11 +377,10 @@ else {
     if (view === 'squad' && p === 'sync') renderSync();
     if (view === 'squad' && p === 'review') renderReview();
     if (view === 'live' && p === 'live') renderLive();
-    if (view === 'explore' && p === 'prices') { renderPressure(); renderMarket(); liveData().then(renderMarket); }
+    if (view === 'explore' && (p === 'prices' || p === 'fix')) { renderPressure(); renderMarket(); liveData().then(renderMarket); }
   };
   window.onData = () => {
     if (window.onChatData) window.onChatData();
-    renderPressure(); renderMarket();
     const on = document.querySelector('.view.on'); if (!on) return;
     const v = on.id.slice(2), b = document.querySelector(`[data-seg="${v}"] button.on`); if (b) window.onPane(v, b.dataset.p);
     if (v === 'live') renderLive(true);
