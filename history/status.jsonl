@@ -689,3 +689,5 @@
 {"ts":"2026-12-20T16:35:39Z","id":428,"name":"Cunha","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-13T19:00:06.308632Z"}
 {"ts":"2026-12-20T16:35:39Z","id":472,"name":"Murillo","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-13T16:00:05.631403Z"}
 {"ts":"2026-12-20T20:35:32Z","id":203,"name":"Canvot","from":["a",null],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-20T20:00:06.296055Z"}
+{"ts":"2026-12-21T10:56:47Z","id":305,"name":"Davis","from":["d",75],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-20T15:00:06.505920Z"}
+{"ts":"2026-12-21T10:56:47Z","id":318,"name":"Philogene","from":["a",100],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-21T10:30:07.302825Z"}
