@@ -694,3 +694,5 @@
 {"ts":"2026-12-21T19:00:41Z","id":158,"name":"Gittens","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-21T19:00:07.036652Z"}
 {"ts":"2026-12-21T19:00:41Z","id":165,"name":"João Pedro","from":["d",75],"to":["a",100],"news":"","news_added":"2026-10-24T16:30:09.687729Z"}
 {"ts":"2026-12-21T21:00:34Z","id":149,"name":"Colwill","from":["a",null],"to":["s",0],"news":"Suspended until 30 Dec","news_added":"2026-12-21T21:00:06.900717Z"}
+{"ts":"2026-12-21T23:00:44Z","id":54,"name":"Gomes","from":["a",100],"to":["s",0],"news":"Suspended until 2 Jan","news_added":"2026-12-21T21:30:05.731548Z"}
+{"ts":"2026-12-21T23:00:44Z","id":160,"name":"Garnacho","from":["n",0],"to":["a",100],"news":"","news_added":"2026-12-13T19:00:06.022981Z"}
