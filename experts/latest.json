@@ -1,26 +1,85 @@
 {
- "ts": "2026-12-17T06:50:00Z",
- "gw": 16,
+ "ts": "2026-12-22T06:33:14Z",
+ "gw": 17,
  "xi": [
-  {"id": 109, "name": "Verbruggen", "mentions": 2},
-  {"id": 115, "name": "De Cuyper", "mentions": 2},
-  {"id": 566, "name": "Silva", "mentions": 3},
-  {"id": 334, "name": "Muharemović", "mentions": 1},
-  {"id": 68, "name": "Tavernier", "mentions": 2},
-  {"id": 15, "name": "Ødegaard", "mentions": 2},
-  {"id": 366, "name": "Wirtz", "mentions": 2},
-  {"id": 127, "name": "Gomez", "mentions": 2},
-  {"id": 411, "name": "Haaland", "mentions": 4},
-  {"id": 346, "name": "Calvert-Lewin", "mentions": 2},
-  {"id": 79, "name": "Evanilson", "mentions": 2}
+  {
+   "id": 109,
+   "name": "Verbruggen",
+   "mentions": 2
+  },
+  {
+   "id": 115,
+   "name": "De Cuyper",
+   "mentions": 3
+  },
+  {
+   "id": 4,
+   "name": "Gabriel",
+   "mentions": 3
+  },
+  {
+   "id": 230,
+   "name": "Branthwaite",
+   "mentions": 2
+  },
+  {
+   "id": 124,
+   "name": "Groß",
+   "mentions": 3
+  },
+  {
+   "id": 366,
+   "name": "Wirtz",
+   "mentions": 3
+  },
+  {
+   "id": 480,
+   "name": "Gibbs-White",
+   "mentions": 2
+  },
+  {
+   "id": 426,
+   "name": "B.Fernandes",
+   "mentions": 2
+  },
+  {
+   "id": 411,
+   "name": "Haaland",
+   "mentions": 4
+  },
+  {
+   "id": 106,
+   "name": "Thiago",
+   "mentions": 4
+  },
+  {
+   "id": 249,
+   "name": "Barry",
+   "mentions": 2
+  }
  ],
  "captain_id": 411,
- "notes": "Haaland (v Hull) is the near-unanimous GW16 captain (RotoWire #1, Hub AI by 2+ pts, The False 9); De Cuyper/Tavernier/Calvert-Lewin are the alternatives. Disagreement: FPL Radar model captains Gross (5.38 xP) over Haaland (5.37), a statistical tie. Scout Selection for GW16 2026/27 not yet published; Bournemouth/Liverpool/Man City played Carabao Cup QFs midweek (rotation watch).",
+ "notes": "Consensus 3-4-3 core: Haaland (C), Thiago, De Cuyper, Gabriel, Gross, Wirtz; main disagreement is captaincy (BeatFPL favours B.Fernandes vs Forest as the rank-gaining pick, others Haaland) and Wirtz is kept by experts while the model sells him for Mbeumo.",
  "sources": [
-  {"name": "RotoWire - FPL GW16 rankings & captain picks", "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-16-rankings-best-players-captain-picks-gw16-151695", "published": "2026-12-16"},
-  {"name": "Fantasy Football Hub - GW16 AI teams", "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-ai-teams-gameweek-16-article-26-27", "published": "2026-12-16"},
-  {"name": "The False 9 - GW16 captain picks", "url": "https://thefalse9.com/2026/12/fpl-gw16-captain-picks.html", "published": "2026-12-17"},
-  {"name": "Fantasy Football Scout - GW16 early Scout Picks", "url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-gameweek-16-early-scout-picks-three-double-ups", "published": "2026-12-14"},
-  {"name": "Fantasy Six Pack - 2026-27 GW16 tips", "url": "https://fantasysixpack.net/2026-27-fpl-gameweek-16-tips/", "published": "2026-12-16"}
+  {
+   "name": "Fantasy Football Scout - GW17 early Scout Picks (FPL Marc)",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
+   "published": "2026-12-22"
+  },
+  {
+   "name": "Beat FPL - GW17 guide 26/27",
+   "url": "https://www.beatfpl.com/guides/fpl-gw17-guide-26-27",
+   "published": "2026-12-21"
+  },
+  {
+   "name": "FPL Copilot - GW17 tips",
+   "url": "https://fplcopilot.com/blog/fpl-tips-gw17",
+   "published": "2026-12-18"
+  },
+  {
+   "name": "FPL Dave - GW17",
+   "url": "https://www.fpldave.com/gameweek/17",
+   "published": "2026-12-21"
+  }
  ]
 }
