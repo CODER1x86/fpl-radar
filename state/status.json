@@ -1,10 +1,10 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-22T16:35:34Z",
+   "last_ok": "2026-12-22T17:35:54Z",
    "last_status": 200,
-   "ms": 190,
-   "bytes": 1844885,
+   "ms": 135,
+   "bytes": 1844900,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -58,17 +58,17 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-22T16:35:34Z",
+ "last_ingest_attempt": "2026-12-22T17:35:54Z",
  "fixtures_last_ok": "2026-12-22T16:35:34Z",
  "picks_last_ok": "2026-12-22T12:35:36Z",
  "history_last_ok": "2026-12-22T12:35:36Z",
- "market_last": "2026-12-22T16:35:34Z",
+ "market_last": "2026-12-22T17:35:54Z",
  "raw_last": "2026-12-22T09:00:45Z",
- "last_ingest_ok": "2026-12-22T16:35:34Z",
- "data_observed_at": "2026-12-22T16:35:34Z",
- "last_archive": "2026-12-21T15:00:36Z",
- "last_model_ok": "2026-12-22T05:00:47Z",
- "model_inputs_hash": "8c75055f93de7add",
+ "last_ingest_ok": "2026-12-22T17:35:54Z",
+ "data_observed_at": "2026-12-22T17:35:54Z",
+ "last_archive": "2026-12-22T17:35:54Z",
+ "last_model_ok": "2026-12-22T17:35:54Z",
+ "model_inputs_hash": "b5b4b7ecc2fcaf42",
  "blanks_doubles": {
   "17": {
    "doubles": [],
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-22T16:35:34Z",
+ "last_alert_check": "2026-12-22T17:35:54Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,16 +135,16 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 754,
-  "est_billable_minutes": 754,
+  "runs": 755,
+  "est_billable_minutes": 755,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
  "freshness": "current",
  "data_age_minutes": 0.0,
  "last_delivery": {
-  "ts": "2026-12-19T09:45:57Z",
-  "n": 1,
+  "ts": "2026-12-22T17:35:54Z",
+  "n": 4,
   "records": [
    {
     "channel": "github_issue",
@@ -177,10 +177,10 @@
   "21": "2027-01-16T11:00:00Z",
   "22": "2027-01-23T13:30:00Z",
   "23": "2027-01-30T11:00:00Z",
-  "24": "2027-02-06T13:30:00Z",
-  "25": "2027-02-10T18:30:00Z",
-  "26": "2027-02-20T13:30:00Z",
-  "27": "2027-02-27T13:30:00Z",
+  "24": "2027-02-05T18:30:00Z",
+  "25": "2027-02-09T18:00:00Z",
+  "26": "2027-02-20T11:00:00Z",
+  "27": "2027-02-26T18:30:00Z",
   "28": "2027-03-03T18:30:00Z",
   "29": "2027-03-13T13:30:00Z",
   "30": "2027-03-20T13:30:00Z",
@@ -252,12 +252,12 @@
  "cadence": {
   "phase": "quiet",
   "interval_minutes": 60,
-  "hours_to_deadline": 90.41,
+  "hours_to_deadline": 89.4,
   "deadline": "2026-12-26T11:00:00Z",
   "gw": 17,
   "focus_hours": 36,
   "focus_from": "2026-12-24T23:00:00Z",
-  "next_due": "2026-12-22T17:35:34Z",
-  "computed_at": "2026-12-22T16:35:34Z"
+  "next_due": "2026-12-22T18:35:54Z",
+  "computed_at": "2026-12-22T17:35:54Z"
  }
 }
