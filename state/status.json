@@ -1,19 +1,19 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-22T09:00:45Z",
+   "last_ok": "2026-12-22T10:32:46Z",
    "last_status": 200,
-   "ms": 148,
-   "bytes": 1844807,
+   "ms": 250,
+   "bytes": 1844907,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
   },
   "fixtures": {
-   "last_ok": "2026-12-22T07:00:46Z",
+   "last_ok": "2026-12-22T10:32:46Z",
    "last_status": 200,
-   "ms": 47,
-   "bytes": 484282,
+   "ms": 82,
+   "bytes": 484272,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -58,14 +58,14 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-22T09:00:45Z",
- "fixtures_last_ok": "2026-12-22T07:00:46Z",
+ "last_ingest_attempt": "2026-12-22T10:32:46Z",
+ "fixtures_last_ok": "2026-12-22T10:32:46Z",
  "picks_last_ok": "2026-12-22T05:00:47Z",
  "history_last_ok": "2026-12-22T05:00:47Z",
- "market_last": "2026-12-22T09:00:45Z",
+ "market_last": "2026-12-22T10:32:46Z",
  "raw_last": "2026-12-22T09:00:45Z",
- "last_ingest_ok": "2026-12-22T09:00:45Z",
- "data_observed_at": "2026-12-22T09:00:45Z",
+ "last_ingest_ok": "2026-12-22T10:32:46Z",
+ "data_observed_at": "2026-12-22T10:32:46Z",
  "last_archive": "2026-12-21T15:00:36Z",
  "last_model_ok": "2026-12-22T05:00:47Z",
  "model_inputs_hash": "8c75055f93de7add",
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-22T09:00:45Z",
+ "last_alert_check": "2026-12-22T10:32:46Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -121,7 +121,7 @@
   {
    "check": "projection age < 24h",
    "ok": true,
-   "detail": "8.3h"
+   "detail": "5.5h"
   },
   {
    "check": "no duplicate price rows",
@@ -129,14 +129,14 @@
    "detail": "0 duplicates"
   }
  ],
- "last_validate_ok": "2026-12-21T10:56:47Z",
+ "last_validate_ok": "2026-12-22T10:32:46Z",
  "consecutive_failures": 0,
  "warnings": [],
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 748,
-  "est_billable_minutes": 748,
+  "runs": 749,
+  "est_billable_minutes": 749,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -252,12 +252,12 @@
  "cadence": {
   "phase": "live",
   "interval_minutes": 120,
-  "hours_to_deadline": 97.99,
+  "hours_to_deadline": 96.45,
   "deadline": "2026-12-26T11:00:00Z",
   "gw": 17,
   "focus_hours": 36,
   "focus_from": "2026-12-24T23:00:00Z",
-  "next_due": "2026-12-22T11:00:45Z",
-  "computed_at": "2026-12-22T09:00:45Z"
+  "next_due": "2026-12-22T12:32:46Z",
+  "computed_at": "2026-12-22T10:32:46Z"
  }
 }
