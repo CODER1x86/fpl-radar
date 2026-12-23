@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-22T06:33:14Z",
+ "ts": "2026-12-23T06:33:34Z",
  "gw": 17,
  "xi": [
   {
@@ -10,17 +10,17 @@
   {
    "id": 115,
    "name": "De Cuyper",
-   "mentions": 3
+   "mentions": 4
   },
   {
    "id": 4,
    "name": "Gabriel",
-   "mentions": 3
+   "mentions": 4
   },
   {
    "id": 230,
    "name": "Branthwaite",
-   "mentions": 2
+   "mentions": 3
   },
   {
    "id": 124,
@@ -35,12 +35,12 @@
   {
    "id": 480,
    "name": "Gibbs-White",
-   "mentions": 2
+   "mentions": 3
   },
   {
    "id": 426,
    "name": "B.Fernandes",
-   "mentions": 2
+   "mentions": 3
   },
   {
    "id": 411,
@@ -50,7 +50,7 @@
   {
    "id": 106,
    "name": "Thiago",
-   "mentions": 4
+   "mentions": 7
   },
   {
    "id": 249,
@@ -59,7 +59,7 @@
   }
  ],
  "captain_id": 411,
- "notes": "Consensus 3-4-3 core: Haaland (C), Thiago, De Cuyper, Gabriel, Gross, Wirtz; main disagreement is captaincy (BeatFPL favours B.Fernandes vs Forest as the rank-gaining pick, others Haaland) and Wirtz is kept by experts while the model sells him for Mbeumo.",
+ "notes": "Consensus 3-4-3 core: Haaland (C), Thiago (strongest new consensus buy), De Cuyper, Gabriel, Gross, B.Fernandes; disagreement: captaincy (BeatFPL B.Fernandes vs Haaland elsewhere) and Wirtz kept by experts while the model sells him for Mbeumo (Mbeumo in no expert pick).",
  "sources": [
   {
    "name": "Fantasy Football Scout - GW17 early Scout Picks (FPL Marc)",
@@ -80,6 +80,21 @@
    "name": "FPL Dave - GW17",
    "url": "https://www.fpldave.com/gameweek/17",
    "published": "2026-12-21"
+  },
+  {
+   "name": "Premier League - The Scout's GW17 transfer radar",
+   "url": "https://www.premierleague.com/en/news/4803405/the-scouts-fpl-gameweek-17-transfer-radar",
+   "published": "2026-12-22"
+  },
+  {
+   "name": "Fantasy Football Hub - GW17 ultimate guide",
+   "url": "https://www.fantasyfootballhub.co.uk/articles/fantasy-premier-league-ultimate-guide-fpl-tips",
+   "published": "2026-12-22"
+  },
+  {
+   "name": "Fantasy Football Fix - GW17 transfer tips",
+   "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
+   "published": "2026-12-22"
   }
  ]
 }
