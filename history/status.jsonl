@@ -705,3 +705,7 @@
 {"ts":"2026-12-23T14:40:31Z","id":336,"name":"Okafor","from":["i",0],"to":["d",50],"news":"Thigh injury - 50% chance of playing","news_added":"2026-12-05T19:00:05.944794Z"}
 {"ts":"2026-12-23T14:40:31Z","id":648,"name":"Bahoya","from":["a",100],"to":["d",75],"news":"Groin injury - 75% chance of playing","news_added":"2026-12-23T14:30:06.565602Z"}
 {"ts":"2026-12-23T14:40:31Z","id":552,"name":"Brobbey","from":["d",75],"to":["i",0],"news":"Unspecified injury - Unknown return date","news_added":"2026-12-20T13:30:07.153216Z"}
+{"ts":"2026-12-23T15:40:33Z","id":12,"name":"Saka","from":["i",0],"to":["i",0],"news":"Thigh injury - Expected back 30 Dec","news_added":"2026-10-21T20:30:09.540957Z"}
+{"ts":"2026-12-23T15:40:33Z","id":69,"name":"Scott","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-19T17:00:06.677630Z"}
+{"ts":"2026-12-23T15:40:33Z","id":84,"name":"Collins","from":["i",0],"to":["i",0],"news":"Knee injury - Unknown return date","news_added":"2026-11-16T19:00:05.204970Z"}
+{"ts":"2026-12-23T15:40:33Z","id":448,"name":"Burn","from":["d",75],"to":["d",50],"news":"Ankle injury - 50% chance of playing","news_added":"2026-12-19T14:00:06.777294Z"}
