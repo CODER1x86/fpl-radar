@@ -696,3 +696,6 @@
 {"ts":"2026-12-21T21:00:34Z","id":149,"name":"Colwill","from":["a",null],"to":["s",0],"news":"Suspended until 30 Dec","news_added":"2026-12-21T21:00:06.900717Z"}
 {"ts":"2026-12-21T23:00:44Z","id":54,"name":"Gomes","from":["a",100],"to":["s",0],"news":"Suspended until 2 Jan","news_added":"2026-12-21T21:30:05.731548Z"}
 {"ts":"2026-12-21T23:00:44Z","id":160,"name":"Garnacho","from":["n",0],"to":["a",100],"news":"","news_added":"2026-12-13T19:00:06.022981Z"}
+{"ts":"2026-12-23T11:35:33Z","id":282,"name":"Giles","from":["i",0],"to":["d",50],"news":"Calf injury - 50% chance of playing","news_added":"2026-12-17T22:00:06.258956Z"}
+{"ts":"2026-12-23T11:35:33Z","id":147,"name":"Tosin","from":["i",0],"to":["i",0],"news":"Calf injury - Expected back 6 Jan","news_added":"2026-12-14T21:30:06.083509Z"}
+{"ts":"2026-12-23T11:35:33Z","id":601,"name":"Williams-Barnett","from":["i",0],"to":["a",100],"news":"","news_added":"2026-12-18T15:00:06.952470Z"}
