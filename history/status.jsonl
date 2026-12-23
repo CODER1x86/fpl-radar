@@ -700,3 +700,8 @@
 {"ts":"2026-12-23T11:35:33Z","id":147,"name":"Tosin","from":["i",0],"to":["i",0],"news":"Calf injury - Expected back 6 Jan","news_added":"2026-12-14T21:30:06.083509Z"}
 {"ts":"2026-12-23T11:35:33Z","id":601,"name":"Williams-Barnett","from":["i",0],"to":["a",100],"news":"","news_added":"2026-12-18T15:00:06.952470Z"}
 {"ts":"2026-12-23T12:40:57Z","id":280,"name":"Coyle","from":["a",100],"to":["i",0],"news":"Concussion - Expected back 29 Dec","news_added":"2026-12-23T12:00:06.636171Z"}
+{"ts":"2026-12-23T14:40:31Z","id":331,"name":"Gudmundsson","from":["a",100],"to":["d",50],"news":"Groin injury - 50% chance of playing","news_added":"2026-12-23T14:30:06.427147Z"}
+{"ts":"2026-12-23T14:40:31Z","id":335,"name":"Stach","from":["a",100],"to":["d",50],"news":"Knock - 50% chance of playing","news_added":"2026-12-23T14:30:06.433985Z"}
+{"ts":"2026-12-23T14:40:31Z","id":336,"name":"Okafor","from":["i",0],"to":["d",50],"news":"Thigh injury - 50% chance of playing","news_added":"2026-12-05T19:00:05.944794Z"}
+{"ts":"2026-12-23T14:40:31Z","id":648,"name":"Bahoya","from":["a",100],"to":["d",75],"news":"Groin injury - 75% chance of playing","news_added":"2026-12-23T14:30:06.565602Z"}
+{"ts":"2026-12-23T14:40:31Z","id":552,"name":"Brobbey","from":["d",75],"to":["i",0],"news":"Unspecified injury - Unknown return date","news_added":"2026-12-20T13:30:07.153216Z"}
