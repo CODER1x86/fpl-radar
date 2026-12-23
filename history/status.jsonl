@@ -713,3 +713,10 @@
 {"ts":"2026-12-23T16:40:36Z","id":363,"name":"Leoni","from":["i",0],"to":["d",50],"news":"Knee injury - 50% chance of playing","news_added":"2026-07-23T12:01:23.596909Z"}
 {"ts":"2026-12-23T16:40:36Z","id":486,"name":"McAtee","from":["i",0],"to":["d",75],"news":"Hamstring injury - 75% chance of playing","news_added":"2026-12-02T20:00:06.129898Z"}
 {"ts":"2026-12-23T16:40:36Z","id":487,"name":"Dominguez","from":["i",0],"to":["d",75],"news":"Muscular injury - 75% chance of playing","news_added":"2026-10-24T13:00:08.751863Z"}
+{"ts":"2026-12-23T17:40:41Z","id":65,"name":"J.Araujo","from":["i",0],"to":["a",100],"news":"","news_added":"2026-08-09T08:00:05.645826Z"}
+{"ts":"2026-12-23T17:40:41Z","id":107,"name":"Furo","from":["i",0],"to":["d",75],"news":"Foot injury - 75% chance of playing","news_added":"2026-09-14T14:00:09.985723Z"}
+{"ts":"2026-12-23T17:40:41Z","id":203,"name":"Canvot","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-20T20:00:06.296055Z"}
+{"ts":"2026-12-23T17:40:41Z","id":204,"name":"Mitchell","from":["d",25],"to":["d",50],"news":"Knee injury - 50% chance of playing","news_added":"2026-12-03T17:00:06.221627Z"}
+{"ts":"2026-12-23T17:40:41Z","id":222,"name":"Strand Larsen","from":["a",100],"to":["d",75],"news":"Ankle injury - 75% chance of playing","news_added":"2026-12-23T17:30:06.803826Z"}
+{"ts":"2026-12-23T17:40:41Z","id":223,"name":"Mateta","from":["d",75],"to":["i",0],"news":"Hamstring injury - Unknown return date","news_added":"2026-12-20T16:00:07.049290Z"}
+{"ts":"2026-12-23T17:40:41Z","id":643,"name":"Chilwell","from":["d",75],"to":["i",0],"news":"Calf injury - Unknown return date","news_added":"2026-12-20T16:00:07.509779Z"}
