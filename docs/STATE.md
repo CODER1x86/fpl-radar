@@ -1,8 +1,23 @@
 # STATE — FPL Radar Handoff Log
 
-**Updated:** 2026-12-20 12:32 Africa/Cairo · **Branch:** `main` · **HEAD:** `48b9a55`
+**Updated:** 2026-12-25 Africa/Cairo · **Branch:** `feat/v4-p1-p2` (not merged yet) · **Base:** `main` @ `9d88868`
 **Live App:** https://coder1x86.github.io/fpl-radar/
 **Proxy Worker:** https://fpl-radar-proxy.ahmedmahdy.workers.dev
+
+## v4.1 on `feat/v4-p1-p2` (all P1 + P2 items from the v4.0-p0 list)
+- **Player Inspector bottom sheet (`dashboard/inspector.js`, new):** click / Enter / Space on any `[data-pid]` (pitch tiles, player rows) opens an iOS-style sheet with next 5 GWs (opponent, FDR colour, blank/double), xP bar per GW, rating, start probability, signal tags (EN/AR), set-piece duties, price-pressure bar (only when live net transfers are known), and "Compare in H2H" (`window.fixCompare`) / "Ask Radar" (`window.openRadarChat`). Esc, scrim tap or swipe-down closes; focus returns to the tile. Added to `index.html` and the SW shell (cache bumped to `fpl-radar-shell-v4`).
+- **Live SSE streaming in Ask Radar (`dashboard/chat.js`):** `onChunk` passed to `AI_PROVIDERS.ask`; one bubble grows token by token (redraw once per frame); partial text is kept if the stream fails, with the error appended.
+- **Session-only key toggle (`dashboard/chat.js`, `i18n.js`):** checkbox in the model settings drives `sessionOnly`; keys then live in `sessionStorage` only and are blanked from `localStorage`.
+- **Set pieces (`wc/normalize.py`, `wc/run.py`):** `corners_and_indirect_freekicks_order` → `cor`, `direct_freekicks_order` → `fk` (plus existing `pen`) now exported on every dashboard player row.
+- **Match-correlated Monte-Carlo (`wc/model.py`):** `MatchState` shares one attack draw per (fixture, team); goals/assists use a Gaussian copula (ρ = 0.55) so marginals and xP are unchanged; goals conceded use the opponent's attack draw, so teammates share clean sheets and opponents are linked. `model.correlated = false` in config restores the independent sampler. No scipy dependency (own `norm_cdf` / `pois_ppf`).
+- **Multi-GW beam search (`dashboard/engine.js` `beamPlan`):** per GW chooses roll / 1 move / 2 moves, carries FTs (cap 5), −4 per extra move, width 5, dedupes identical squads; shown on demand in Planner → Transfers ("Multi-GW transfer path"). ~0.2 s on the real 2026/27 squad; on the 23 Dec data it agrees with the greedy plan (Wirtz → Mbeumo now, then roll).
+- **Tests:** `tests/js/v4.test.js` (scheduleChips, consumeSSE, streaming `ask`, sessionOnly storage, beamPlan, INSPECTOR.model) and `tests/test_model_v4.py` (Poisson/normal helpers, teammate and opponent correlation, set-piece extraction). JS 31/31, Python 28/28.
+
+## Next steps
+1. Merge `feat/v4-p1-p2` into `main` (deploys the app and pipeline).
+2. Optional: use `pen` / `cor` / `fk` as small xP inputs in `params()` (now only shown, not modelled).
+3. Optional: run the beam search server-side in `wc/model.py` so the owner's plan and the daily brief use it too.
+4. PR #44 (`feat/cup`) is still open and 13 commits behind `main`.
 
 ## Completed & Live (v3.0 → v4.0-p0)
 - **Competitions Hub (`dashboard/competitions.js`):** Festive Fixtures League (`GW16–19`), Second Chance (`GW6+`), interactive 6-a-side FPL Challenge rule builder, Overall Cup & Rank Tiers, Live FPL Intel RSS news card.
@@ -20,7 +35,7 @@
 - Python syntax & CI: `tests.yml`, `radar-pipeline`, `deploy-proxy` all green after `7c911f5` (`48b9a55` pushed).
 - Note: `config.toml` keeps one historical Oct 2026 override (`id=368`) strictly for the `WC_NOW=2026-10-22` regression test in `tests/test_pipeline.py`.
 
-## Remaining Next Steps (for next agent / after quota reset)
+## Previous next-step list (v4.0-p0, now done on `feat/v4-p1-p2`)
 1. **P1 — Player Inspector Bottom Sheet:** Wire click/Enter on `[data-pid]` elements (already added on pitch tiles in `app.js` and `#plist` rows) to an iOS-style bottom sheet showing 5-GW fixtures, xP breakdown, signal tags, price bar, "Compare in H2H", and "Ask Radar".
 2. **P1 — Live SSE Streaming in `dashboard/chat.js`:** Pass `onChunk` into `AI_PROVIDERS.ask(...)` so replies stream token-by-token (backend `worker/src/index.js` and `ai-providers.js` already support it).
 3. **P1 — `sessionStorage` toggle checkbox in Ask Radar settings UI** (`dashboard/chat.js`, adapter already supports `sessionOnly`).

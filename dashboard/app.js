@@ -184,7 +184,9 @@ function renderPlan(P){const pl=P.plan||{moves:[]},L=(pl.lineups||[])[0]||P.line
  h+=`<details style="margin-top:6px"><summary>${t('addOwn')}</summary><div class="filters" style="margin-top:8px"><select id="own-out"></select><select id="own-in"></select></div><button class="btn sec" id="own-add">${t('addBtn')}</button></details>`;
  h+=`<div class="row"><span class="k">${t('gainW')}</span><span class="v num ok">+${f1(pl.net)}</span></div><div class="row"><span class="k">${t('bankAfter')}</span><span class="v num">£${pl.bank_after??'—'}m</span></div><div class="row"><span class="k">${t('ftNext')}</span><span class="v num">${pl.ft_after??'—'}</span></div>`;
  if(pl.stop&&pl.stop.next_out_n)h+=`<details><summary>${t('stopWhy')}</summary><p class="small">${t('stopTxt',{o:esc(pl.stop.next_out_n),i:esc(pl.stop.next_in_n),g:pl.stop.next_gain,t:pl.stop.threshold,r:pl.stop.reason})}</p></details>`;
+ if(PJ&&window.FREngine&&(P.squad||[]).length)h+=`<details id="beam-box"><summary>${t('beamT')}</summary><div id="beam-body" class="small mute">…</div></details>`;
  $('#s-transfers').innerHTML=h;
+ const bx=$('#beam-box');if(bx)bx.addEventListener('toggle',()=>{if(!bx.open||bx.dataset.done)return;bx.dataset.done=1;setTimeout(()=>drawBeam(P),0)});
  $('#s-transfers').querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const [o,i]=b.dataset.done.split(':').map(Number);markDone(o,i)});
  $('#s-transfers').querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>undoDone(+b.dataset.undo));
  const sq=(P.squad||[]).map(i=>D.byId[i]).filter(Boolean);$('#own-out').innerHTML=`<option value="">${t('outPick')}</option>`+sq.map(p=>`<option value="${p.id}">${esc(p.n)} (${p.pos})</option>`).join('');
@@ -202,6 +204,15 @@ function renderPlan(P){const pl=P.plan||{moves:[]},L=(pl.lineups||[])[0]||P.line
  const fl=P.players.filter(p=>p.mine&&p.st!=='a');
  $('#flags').innerHTML=fl.length?fl.map(p=>`<div class="row"><span><b>${esc(p.n)}</b> <span class="mute small">${esc(p.t)}</span><br><span class="mute small">${esc(p.news)}</span></span><span class="pill warn num">${p.st}${p.ch!=null?' '+p.ch+'%':''}</span></div>`).join(''):`<div class="ok">${t('allFit')}</div>`}
 
+// Multi-GW beam search (computed on demand: ~0.2 s in the browser)
+function drawBeam(P){const box=$('#beam-body');if(!box)return;
+ try{const AP=FREngine.players(PJ),pl=P.plan||{},sell=pl.selling||{},W=[1,0.9,0.8,0.7,0.6].slice(0,(PJ.gws||[]).length);
+  const b=FREngine.beamPlan(P.squad.filter(i=>AP[i]),AP,P.bank||0,sell,P.free_transfers_est??1,W);if(!b){box.textContent=t('none');return}
+  const nm=i=>AP[i]?AP[i].n:String(i),gw=k=>(PJ.gws||[])[k];
+  box.classList.remove('mute');
+  box.innerHTML=`<p class="mute">${t('beamSub')}</p>`+b.path.map(s=>`<div class="row"><span class="k">GW${gw(s.k)} <span class="mute">· ${s.ft_before} FT</span></span><span class="v">${s.moves.length?s.moves.map(m=>`${esc(nm(m.out))} → <b>${esc(nm(m.in))}</b>`).join('<br>'):t('beamRoll')}${s.hits?` <span class="bad">-${s.hits*4}</span>`:''}</span></div>`).join('')
+   +`<div class="row"><span class="k">${t('beamGain')}</span><span class="v num ${b.gain_vs_hold>=0?'ok':'bad'}">${b.gain_vs_hold>=0?'+':''}${f1(b.gain_vs_hold)}</span></div>`}
+ catch(e){box.textContent=String(e.message||e)}}
 function renderLab(P){const SC=P.scenarios||[];if(!SC.find(s=>s.key===labKey))labKey=SC[0]?SC[0].key:'plan';
  $('#lab-chips').innerHTML=Object.keys(SCN).map(k=>{const s=SC.find(x=>x.key===k);return `<button class="${k===labKey?'on':''}" data-k="${k}" ${s?'':'disabled'}>${t(SCN[k])}</button>`}).join('');
  $('#lab-chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{labKey=b.dataset.k;renderLab(P)});

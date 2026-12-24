@@ -154,7 +154,7 @@ def params(p, g, k, opp_list, played, europe, ovr, cons=False, team_kos=None):
         lam = xgc90 * DM[d] * def_ha
         out.append(dict(pr=eff_pr, f=f, mps=mps, eg=xg90 * f * AM[d] * att_ha * early_away,
                         ea=xa90 * f * AM[d] * att_ha * early_away, lam=lam,
-                        pdc=ptail(dcmu, DCT[pos]), bon=bon, sav=sav, pos=pos, fdr=d, opp=opp, ha=ha,
+                        pdc=ptail(dcmu, DCT[pos]), bon=bon, sav=sav, pos=pos, fdr=d, opp=opp, ha=ha, tm=p["team"],
                         rest_h=round(rest_h, 0) if rest_h is not None else None,
                         ko=ko, winter_rot=winter_rot))
     return out
@@ -167,7 +167,51 @@ def xp_of(q):
                       + (q["sav"] / 3 if pos == 1 else 0)) + 0.05
 
 
-def simulate(qs_by_gw, ns, rng):
+RHO_ATT = 0.55  # copula correlation of a player's goals/assists with his team's attacking output
+
+
+def norm_cdf(z):
+    """Standard normal CDF without scipy (Abramowitz-Stegun 7.1.26, |error| < 1.5e-7)."""
+    z = np.asarray(z, dtype=float)
+    x = np.abs(z) / math.sqrt(2.0)
+    t = 1.0 / (1.0 + 0.3275911 * x)
+    y = 1.0 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * np.exp(-x * x)
+    return 0.5 * (1.0 + np.sign(z) * y)
+
+
+def pois_ppf(u, lam, kmax=15):
+    """Inverse Poisson CDF, vectorised over u: smallest k with P(X <= k) >= u."""
+    u = np.asarray(u, dtype=float)
+    k = np.zeros(u.shape, dtype=np.int64)
+    if lam <= 0:
+        return k
+    pk = math.exp(-lam)
+    cdf = pk
+    for j in range(1, kmax + 1):
+        k += u > cdf
+        pk *= lam / j
+        cdf += pk
+    return k
+
+
+class MatchState:
+    """Shared standard-normal draws per (fixture, team): one for the team's attack. A team's goals conceded
+    use the opponent's attack draw, so teammates share clean sheets and the two sides of a match are linked."""
+
+    def __init__(self, ns, rng):
+        self.ns, self.rng, self.z = ns, rng, {}
+
+    def att(self, ko, team):
+        key = (ko, team)
+        if key not in self.z:
+            self.z[key] = self.rng.standard_normal(self.ns)
+        return self.z[key]
+
+
+def simulate(qs_by_gw, ns, rng, match=None):
+    """Per-sample points for one player. With a MatchState, goals/assists are correlated with the team's
+    attack (Gaussian copula, marginals unchanged) and goals conceded are shared by the whole team in that
+    match (driven by the opponent's attack draw). Without one, players are independent (legacy behaviour)."""
     out = np.zeros((ns, len(qs_by_gw)))
     for k, qs in enumerate(qs_by_gw):
         for q in qs:
@@ -176,9 +220,16 @@ def simulate(qs_by_gw, ns, rng):
             pos = q["pos"]
             plays = rng.random(ns) < q["pr"]
             cameo = (~plays) & (rng.random(ns) < 0.07)
-            G = rng.poisson(q["eg"], ns)
-            A = rng.poisson(q["ea"], ns)
-            GC = rng.poisson(q["lam"], ns)
+            if match is not None and q.get("tm") is not None and q.get("opp") is not None:
+                za, zd = match.att(q.get("ko"), q["tm"]), match.att(q.get("ko"), q["opp"])
+                r2 = math.sqrt(1 - RHO_ATT ** 2)
+                G = pois_ppf(norm_cdf(RHO_ATT * za + r2 * rng.standard_normal(ns)), q["eg"])
+                A = pois_ppf(norm_cdf(RHO_ATT * za + r2 * rng.standard_normal(ns)), q["ea"])
+                GC = pois_ppf(norm_cdf(zd), q["lam"])
+            else:
+                G = rng.poisson(q["eg"], ns)
+                A = rng.poisson(q["ea"], ns)
+                GC = rng.poisson(q["lam"], ns)
             CS = GC == 0
             DC = rng.random(ns) < q["pdc"]
             ret = 2 * G + A + (CS * (pos <= 2))
@@ -200,6 +251,7 @@ def project(players, fmap, fx, gws, cfg, today: date, squad_ids=()):
     rng = np.random.default_rng(mc.get("seed", 8))
     ns = int(mc.get("simulations", 6000))
     squad = set(squad_ids)
+    match = MatchState(ns, np.random.default_rng(mc.get("seed", 8) + 1)) if mc.get("correlated", True) else None
     res, sims = {}, {}
     for i, p in players.items():
         if p["pos"] not in GP:
@@ -210,7 +262,7 @@ def project(players, fmap, fx, gws, cfg, today: date, squad_ids=()):
         c = [sum(xp_of(q) for q in qs) if p["mins"] > 0 else 0.0 for qs in qc]
         rec = {"id": i, "b": [round(v, 2) for v in b], "c": [round(v, 2) for v in c]}
         if p["mins"] > 0 and (i in squad or sum(b) >= 8 or p["own"] >= 5):
-            sim = simulate(qb, ns, rng)
+            sim = simulate(qb, ns, rng, match)
             g1, s3, s5 = sim[:, 0], sim[:, :3].sum(1), sim.sum(1)
             sims[i] = g1
             rec.update(u1=round(float(np.percentile(g1, 90)), 1), u3=round(float(np.percentile(s3, 90)), 1),
@@ -376,7 +428,8 @@ def dream_team(players, proj, k=0, per_pos=25, max_club=3):
 
 def team_distribution(xi, captain, proj, sims, k=0, thresholds=(40, 50, 60, 70, 80)):
     """Distribution of a lineup's GW points from the per-player Monte-Carlo draws (captain doubled).
-    Players are simulated independently, so the spread is somewhat understated (no team/match correlation)."""
+    Draws are correlated within each match (shared team attack and goals conceded), so stacks of teammates
+    widen the spread as they do in reality."""
     n = len(next(iter(sims.values()))) if sims else 0
     if not n:
         return None
@@ -386,7 +439,7 @@ def team_distribution(xi, captain, proj, sims, k=0, thresholds=(40, 50, 60, 70, 
     return {"mean": round(float(tot.mean()), 1), "p10": round(float(np.percentile(tot, 10)), 0),
             "p50": round(float(np.percentile(tot, 50)), 0), "p90": round(float(np.percentile(tot, 90)), 0),
             "prob": {str(t): round(float((tot >= t).mean()), 3) for t in thresholds},
-            "note": "independent-player simulation; real spread is wider"}
+            "note": "match-correlated simulation (shared team goals and clean sheets)"}
 
 
 def free_transfers(history: dict | None, upto_gw: int) -> int | None:

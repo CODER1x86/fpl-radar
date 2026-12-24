@@ -21,6 +21,8 @@ def players(boot) -> dict[int, dict]:
             "bonus": e["bonus"], "saves": e["saves"], "cs": e["clean_sheets"],
             "tin": e["transfers_in_event"], "tout": e["transfers_out_event"], "cce": e["cost_change_event"],
             "pen": e.get("penalties_order"),
+            "cor": e.get("corners_and_indirect_freekicks_order"),
+            "fk": e.get("direct_freekicks_order"),
         }
     return out
 

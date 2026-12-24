@@ -194,6 +194,8 @@ else (() => {
   }
 
   window.renderFixSuite = renderFixSuite;
+  // used by the Player Inspector: open the comparator with this player as A
+  window.fixCompare = (a, b) => { state.a = +a; if (b) state.b = +b; else if (state.b === state.a) state.b = null; go('explore', 'fix'); renderFixSuite(); };
   const isVisible = () => { const el = document.querySelector('[data-pane="explore:fix"]'); return el && el.classList.contains('on'); };
   const prevOnData = window.onData;
   window.onData = () => { if (prevOnData) prevOnData(); if (isVisible()) renderFixSuite(); };

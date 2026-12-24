@@ -66,6 +66,60 @@
     return { moves, squad: cur, gain: +(base - start).toFixed(2), net: +(base - start - 4 * hits).toFixed(2), hits,
       ft_after: Math.min(5, ft - Math.min(moves.length, ft) + 1), bank_after: +money.toFixed(1), selling: sp, stop, bestPerOut };
   }
+  // Multi-GW beam search: for each gameweek in the horizon choose roll / 1 move / 2 moves, carrying free
+  // transfers (cap 5) and charging -4 per extra move. Keeps the `width` best paths by points so far.
+  // Points for GW k = W[k] * bestXI(squad at GW k).xp; banked FTs left at the end are worth `roll` each.
+  function beamPlan(squad, P, bank, sell, ft, W, opts = {}) {
+    const width = opts.width ?? 5, branch = opts.branch ?? 5, top = opts.top ?? 20, hit = opts.hit ?? 4, roll = opts.roll ?? 1.5;
+    const H = W.length; if (!H) return null;
+    const score = (i, k) => W.slice(k).reduce((s, w, j) => s + w * ((P[i] && P[i].b[k + j]) || 0), 0);
+    const pools = {};
+    const poolFor = (q, k) => pools[q + ':' + k] || (pools[q + ':' + k] = Object.values(P).filter(p => p.posn === q && !['u', 'n'].includes(p.st))
+      .sort((a, b) => score(b.id, k) - score(a.id, k)).slice(0, top).map(p => p.id));
+    const fwd = (ids, k) => W.slice(k).reduce((s, w, j) => { const r = bestXI(ids, P, k + j); return s + w * (r ? r.xp : 0); }, 0);
+    const sp0 = {}; squad.forEach(i => sp0[i] = sell[i] ?? (P[i] ? P[i].c : 0));
+    // best single moves from a squad at GW k, ranked by forward value
+    function singles(st, k) {
+      const tc = {}; st.squad.forEach(x => { if (P[x]) tc[P[x].team] = (tc[P[x].team] || 0) + 1; });
+      const out = [];
+      for (const o of st.squad) {
+        if (!P[o]) continue; const budget = st.money + st.sp[o];
+        for (const i of poolFor(P[o].posn, k)) {
+          if (st.squad.includes(i) || P[i].c > budget + 1e-9) continue;
+          if (P[i].team !== P[o].team && (tc[P[i].team] || 0) >= 3) continue;
+          out.push({ out: o, in: i, v: fwd(st.squad.filter(x => x !== o).concat(i), k) });
+        }
+      }
+      return out.sort((a, b) => b.v - a.v).slice(0, branch);
+    }
+    const apply = (st, m) => { const sp = { ...st.sp, [m.in]: P[m.in].c }; delete sp[m.out];
+      return { ...st, squad: st.squad.filter(x => x !== m.out).concat(m.in), money: +(st.money + st.sp[m.out] - P[m.in].c).toFixed(1), sp }; };
+    let beam = [{ squad: squad.slice(), money: bank || 0, sp: sp0, ft: ft ?? 1, pts: 0, hits: 0, path: [] }];
+    for (let k = 0; k < H; k++) {
+      const next = [];
+      for (const st of beam) {
+        const opts2 = [[]];
+        const s1 = singles(st, k);
+        for (const m of s1) opts2.push([m]);
+        for (const m of s1.slice(0, 3)) { const a = apply(st, m); const s2 = singles(a, k).filter(x => x.out !== m.in && x.in !== m.out); if (s2[0]) opts2.push([m, s2[0]]); }
+        for (const ms of opts2) {
+          let s = st; for (const m of ms) s = apply(s, m);
+          const extra = Math.max(0, ms.length - st.ft), r = bestXI(s.squad, P, k);
+          const ftNext = Math.min(5, Math.max(0, st.ft - ms.length) + 1);
+          next.push({ ...s, ft: ftNext, hits: st.hits + extra, pts: st.pts + W[k] * (r ? r.xp : 0) - hit * extra,
+            path: st.path.concat([{ k, moves: ms.map(m => ({ out: m.out, in: m.in })), hits: extra, ft_before: st.ft }]) });
+        }
+      }
+      // dedupe identical squads, keep the best
+      const seen = new Map();
+      for (const n of next) { const key = n.squad.slice().sort((a, b) => a - b).join(',') + '|' + n.ft; const o = seen.get(key); if (!o || n.pts + roll * n.ft > o.pts + roll * o.ft) seen.set(key, n); }
+      beam = [...seen.values()].sort((a, b) => (b.pts + roll * b.ft) - (a.pts + roll * a.ft)).slice(0, width);
+    }
+    const best = beam[0];
+    const holdPts = W.reduce((s, w, k) => { const r = bestXI(squad, P, k); return s + w * (r ? r.xp : 0); }, 0);
+    return { path: best.path, squad: best.squad, bank_after: best.money, hits: best.hits, ft_end: best.ft,
+      pts: +best.pts.toFixed(2), gain_vs_hold: +(best.pts - holdPts).toFixed(2), width, horizon: H };
+  }
   function dreamTeam(P, k, perPos = 25) {
     const xp = i => P[i].b[k] || 0;
     const pool = Object.values(P).filter(p => !['u', 'n'].includes(p.st)).sort((a, b) => b.b[k] - a.b[k]);
@@ -225,7 +279,7 @@
       chips: chipsPlan(plan.squad, P, gws, team.history, plan.bank_after, plan.selling, W), scenarios,
       transfers: { horizon: 5, best_per_out: plan.bestPerOut.slice(0, 15).map(s => ({ ...s, out_n: nm(s.out), in_n: nm(s.in) })), pairs: [] } };
   }
-  const api = { players, bestXI, planTransfers, buildForTeam, dist, freeTransfers, sellingPrices, chipsPlan, scheduleChips };
+  const api = { players, bestXI, planTransfers, beamPlan, buildForTeam, dist, freeTransfers, sellingPrices, chipsPlan, scheduleChips };
   if (typeof module !== 'undefined') module.exports = { FREngine: api };
   if (G) G.FREngine = api;
 })(typeof window !== 'undefined' ? window : null);

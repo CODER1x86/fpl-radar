@@ -1,6 +1,6 @@
 // FPL Radar service worker v3.2: Web Push notifications + lightweight app-shell cache fallback.
-const SHELL_CACHE = 'fpl-radar-shell-v3';
-const SHELL_ASSETS = ['./', 'app.css', 'app.js', 'i18n.js', 'engine.js', 'features.js', 'competitions.js', 'fix-suite.js', 'ai-providers.js', 'chat.js', 'icon-192.png', 'manifest.webmanifest'];
+const SHELL_CACHE = 'fpl-radar-shell-v4';
+const SHELL_ASSETS = ['./', 'app.css', 'app.js', 'i18n.js', 'engine.js', 'features.js', 'competitions.js', 'fix-suite.js', 'ai-providers.js', 'chat.js', 'inspector.js', 'icon-192.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(

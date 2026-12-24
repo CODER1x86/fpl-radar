@@ -402,7 +402,8 @@ def write_public(ctx, d, proj_out):
             q = pl[i]
             rows.append({"id": i, "n": q["name"], "t": teams.get(q["team"], q["team"]), "pos": N.POS[q["pos"]],
                          "c": q["cost"], "st": q["status"], "ch": q["chance"], "news": q["news"], "own": q["own"],
-                         "pts": q["pts"], "mine": i in lp["squad"], "watch": i in cfg["watchlist"]["ids"],
+                         "pts": q["pts"], "pen": q.get("pen"), "cor": q.get("cor"), "fk": q.get("fk"),
+                         "mine": i in lp["squad"], "watch": i in cfg["watchlist"]["ids"],
                          **{k: v for k, v in r.items() if k != "c"}, "cons": r.get("c")})
         tname = lambda i: pl[i]["name"] if i in pl else str(i)
         lus = []

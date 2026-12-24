@@ -119,6 +119,7 @@ else (() => {
         <div class="ch-set-row"><label class="small mute" for="ai-custom-key">API Key (optional for local)</label>
           <input id="ai-custom-key" type="password" placeholder="sk-…" autocomplete="off"></div>
       </div>
+      <label class="ch-set-row ch-set-chk small"><input id="ai-session-only" type="checkbox"> <span id="ai-session-lbl">Forget keys when this tab closes (sessionStorage)</span></label>
       <div class="ch-set-foot">
         <span class="small mute" id="ai-key-note">Keys stay in this browser only.</span>
         <button class="mini" type="button" id="ai-save-btn">Save</button>
@@ -195,6 +196,8 @@ else (() => {
     $('#ai-custom-url').value = cfg.customUrl || P.DEFAULT_CFG.customUrl;
     $('#ai-custom-model').value = cfg.customModel || P.DEFAULT_CFG.customModel;
     $('#ai-custom-key').value = cfg.customKey || '';
+    if ($('#ai-session-only')) $('#ai-session-only').checked = !!cfg.sessionOnly;
+    if ($('#ai-session-lbl')) $('#ai-session-lbl').textContent = t('aiSessionOnly');
     if ($('#ai-sel-lbl')) $('#ai-sel-lbl').textContent = t('aiModelLbl');
     if ($('#ai-key-note')) $('#ai-key-note').textContent = t('aiKeyNote');
     if ($('#ai-save-btn')) $('#ai-save-btn').textContent = t('aiSave');
@@ -204,7 +207,7 @@ else (() => {
     $('#chat-sub').textContent = CH.mineShot ? t('chSubShot') : t('chSub');
     syncModelUI();
     const welcome = `<div class="msg bot">${t('chHello')}</div>`;
-    body.innerHTML = welcome + CH.msgs.map(bubble).join('') + (CH.busy ? `<div class="msg bot typing"><span></span><span></span><span></span>${CH.busyMsg ? `<div class="small mute">${esc(CH.busyMsg)}</div>` : ''}</div>` : '');
+    body.innerHTML = welcome + CH.msgs.map(bubble).join('') + (CH.busy && !CH.streaming ? `<div class="msg bot typing"><span></span><span></span><span></span>${CH.busyMsg ? `<div class="small mute">${esc(CH.busyMsg)}</div>` : ''}</div>` : '');
     $('#chat-sugg').innerHTML = CH.busy ? '' : suggestions();
     $('#chat-att').innerHTML = CH.pending.map((a, k) => `<div class="att"><img src="${a.url}" alt=""><button type="button" class="att-x" data-rm="${k}" aria-label="Remove">×</button>
       <div class="att-kind">${['auto', 'mine', 'scout'].map(v => `<button type="button" data-kind="${k}:${v}" class="${a.kind === v ? 'on' : ''}">${t('chK_' + v)}</button>`).join('')}</div></div>`).join('');
@@ -289,11 +292,25 @@ else (() => {
           if (R().liveData) await R().liveData();
           CH.busyMsg = t('askWait'); draw();
           const hist = CHAT.history(CH.msgs.slice(0, start), 10);
+          // stream the reply token by token into one bubble (redraw at most once per frame)
+          const onChunk = acc => {
+            if (!CH.streaming) { CH.streaming = { role: 'assistant', content: '' }; CH.msgs.push(CH.streaming); CH.busyMsg = ''; }
+            CH.streaming.content = acc;
+            if (!CH.raf) CH.raf = (typeof requestAnimationFrame === 'function' ? requestAnimationFrame : f => setTimeout(f, 16))(() => { CH.raf = 0; draw(); });
+          };
           const j = P
-            ? await P.ask({ proxy: PROXY, q: ask, context: contextBlock(ask), history: hist, cfg })
+            ? await P.ask({ proxy: PROXY, q: ask, context: contextBlock(ask), history: hist, cfg, onChunk })
             : await fetch(PROXY + '/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: ask, context: contextBlock(ask), history: hist }) }).then(r => r.json());
-          CH.msgs.push(j.answer ? { role: 'assistant', content: j.answer, model: j.model } : { role: 'assistant', content: t('askErr', { e: j.error || 'empty' }), err: true });
-        } catch (err) { CH.msgs.push({ role: 'assistant', content: t('askErr', { e: err.message || err }), err: true }); }
+          const done = j.answer ? { role: 'assistant', content: j.answer, model: j.model } : { role: 'assistant', content: t('askErr', { e: j.error || 'empty' }), err: true };
+          if (CH.streaming) Object.assign(CH.streaming, done); else CH.msgs.push(done);
+        } catch (err) {
+          const e = t('askErr', { e: err.message || err });
+          // keep whatever already streamed and add the error under it
+          if (CH.streaming && CH.streaming.content) CH.streaming.content += '\n\n⚠️ ' + e;
+          else if (CH.streaming) Object.assign(CH.streaming, { content: e, err: true });
+          else CH.msgs.push({ role: 'assistant', content: e, err: true });
+        }
+        CH.streaming = null;
       }
     }
     CH.busy = false; CH.busyMsg = '';
@@ -302,6 +319,7 @@ else (() => {
   }
 
   // ---- events -----------------------------------------------------------------------------
+  window.openRadarChat = openChat;
   $('#chat-fab').onclick = () => openChat();
   $('#chat-close').onclick = closeChat;
   $('#chat-model-btn').onclick = () => { const p = $('#chat-settings'); if (p) { p.hidden = !p.hidden; if (!p.hidden) syncModelUI(); } };
@@ -318,6 +336,7 @@ else (() => {
       customUrl: $('#ai-custom-url').value.trim(),
       customModel: $('#ai-custom-model').value.trim(),
       customKey: $('#ai-custom-key').value.trim(),
+      sessionOnly: !!($('#ai-session-only') && $('#ai-session-only').checked),
     });
     $('#chat-settings').hidden = true;
     syncModelUI();
