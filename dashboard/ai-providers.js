@@ -10,6 +10,10 @@ const AI_PROVIDERS = (() => {
   const SKEY = 'fr-ai-keys-session';
 
   const CATALOG = [
+    { id: 'auto', provider: 'auto', model: '', label: 'Auto: Claude → Gemini → Free', badge: 'AUTO', providerLabel: 'Fallback chain', needsKey: false },
+    { id: 'claude-opus-5-6', provider: 'anthropic', model: 'claude-opus-5-6', label: 'Claude Opus 5.6', badge: 'PAID', providerLabel: 'Anthropic Claude', needsKey: true },
+    { id: 'claude-sonnet-5-6', provider: 'anthropic', model: 'claude-sonnet-5-6', label: 'Claude Sonnet 5.6', badge: 'PAID', providerLabel: 'Anthropic Claude', needsKey: true },
+    { id: 'claude-haiku-5-5', provider: 'anthropic', model: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', badge: 'PAID', providerLabel: 'Anthropic Claude', needsKey: true },
     { id: 'workers-llama-70b', provider: 'workers-ai', model: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', label: 'Llama 3.3 70B Fast', badge: 'FREE', providerLabel: 'Cloudflare Workers AI', needsKey: false },
     { id: 'workers-llama-4-scout', provider: 'workers-ai', model: '@cf/meta/llama-4-scout-17b-16e-instruct', label: 'Llama 4 Scout 17B', badge: 'FREE', providerLabel: 'Cloudflare Workers AI', needsKey: false },
     { id: 'workers-llama-8b', provider: 'workers-ai', model: '@cf/meta/llama-3.1-8b-instruct', label: 'Llama 3.1 8B', badge: 'FREE', providerLabel: 'Cloudflare Workers AI', needsKey: false },
@@ -32,9 +36,15 @@ plus the earlier messages of this chat. Rules:
 - Reply in the user's language and dialect: Egyptian Arabic (عامية مصرية) when asked in Arabic; keep player & club names in Latin letters. NEVER output Chinese, Cyrillic or any other script characters.
 - Answer EVERY part of a multi-part question clearly (e.g. if asked about both captaincy AND chips, cover both).`;
 
+  // Strongest first inside each family: Claude, then Gemini, then the free Workers AI models.
+  const DEFAULT_CHAIN = ['claude-sonnet-5-6', 'claude-haiku-5-5', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite',
+    'workers-llama-70b', 'workers-llama-4-scout', 'workers-llama-8b'];
+
   const DEFAULT_CFG = {
-    selectedId: 'workers-llama-70b',
+    selectedId: 'auto',
+    chain: DEFAULT_CHAIN.slice(),
     sessionOnly: false,
+    anthropicKey: '',
     geminiKey: '',
     customUrl: 'https://openrouter.ai/api/v1',
     customModel: 'anthropic/claude-sonnet-4',
@@ -45,11 +55,15 @@ plus the earlier messages of this chat. Rules:
     try {
       const raw = JSON.parse((typeof localStorage !== 'undefined' && localStorage.getItem(KEY)) || 'null');
       const cfg = raw ? { ...DEFAULT_CFG, ...raw } : { ...DEFAULT_CFG };
+      // v4.2 migration: people still on the old default (free Llama) move to the Auto chain once
+      if (raw && !raw.chain && raw.selectedId === 'workers-llama-70b') cfg.selectedId = 'auto';
+      if (!Array.isArray(cfg.chain) || !cfg.chain.length) cfg.chain = DEFAULT_CHAIN.slice();
       if (cfg.sessionOnly && typeof sessionStorage !== 'undefined') {
         const sk = JSON.parse(sessionStorage.getItem(SKEY) || 'null');
         if (sk) {
           cfg.geminiKey = sk.geminiKey || '';
           cfg.customKey = sk.customKey || '';
+          cfg.anthropicKey = sk.anthropicKey || '';
         }
       }
       return cfg;
@@ -63,10 +77,10 @@ plus the earlier messages of this chat. Rules:
     try {
       if (next.sessionOnly) {
         if (typeof sessionStorage !== 'undefined') {
-          sessionStorage.setItem(SKEY, JSON.stringify({ geminiKey: next.geminiKey || '', customKey: next.customKey || '' }));
+          sessionStorage.setItem(SKEY, JSON.stringify({ geminiKey: next.geminiKey || '', customKey: next.customKey || '', anthropicKey: next.anthropicKey || '' }));
         }
         if (typeof localStorage !== 'undefined') {
-          localStorage.setItem(KEY, JSON.stringify({ ...next, geminiKey: '', customKey: '' }));
+          localStorage.setItem(KEY, JSON.stringify({ ...next, geminiKey: '', customKey: '', anthropicKey: '' }));
         }
       } else {
         if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(SKEY);
@@ -120,9 +134,10 @@ plus the earlier messages of this chat. Rules:
         if (!payload || payload === '[DONE]') continue;
         try {
           const j = JSON.parse(payload);
-          const tok = j?.response ?? j?.choices?.[0]?.delta?.content ?? j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') ?? '';
+          if (j?.type === 'error') throw Object.assign(new Error(j.error?.message || 'stream error'), { status: j.error?.type === 'overloaded_error' ? 529 : 500, streamed: !!acc });
+          const tok = (j?.type === 'content_block_delta' ? (j.delta?.text || '') : null) ?? j?.response ?? j?.choices?.[0]?.delta?.content ?? j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') ?? '';
           if (tok) { acc += tok; if (onChunk) onChunk(acc, tok); }
-        } catch { }
+        } catch (e) { if (e && e.status) throw e; }
       }
     }
     return acc.trim();
@@ -143,7 +158,7 @@ plus the earlier messages of this chat. Rules:
       if (text) return { answer: text, model: usedModel, provider: 'workers-ai' };
     }
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.answer) throw new Error(j.error || `HTTP ${r.status}`);
+    if (!r.ok || !j.answer) throw Object.assign(new Error(j.error || `HTTP ${r.status}`), { status: r.status });
     if (onChunk) onChunk(j.answer, j.answer);
     return { answer: j.answer, model: j.model || model, provider: 'workers-ai' };
   }
@@ -176,7 +191,7 @@ plus the earlier messages of this chat. Rules:
     }
     const j = await r.json().catch(() => ({}));
     const text = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
-    if (!r.ok || !text) throw new Error(j?.error?.message || `Gemini HTTP ${r.status}`);
+    if (!r.ok || !text) throw Object.assign(new Error(j?.error?.message || `Gemini HTTP ${r.status}`), { status: r.status });
     if (onChunk) onChunk(text, text);
     return { answer: text, model, provider: 'gemini' };
   }
@@ -207,13 +222,79 @@ plus the earlier messages of this chat. Rules:
     }
     const j = await r.json().catch(() => ({}));
     const text = j?.choices?.[0]?.message?.content || j?.answer || '';
-    if (!r.ok || !text) throw new Error(j?.error?.message || j?.error || `HTTP ${r.status}`);
+    if (!r.ok || !text) throw Object.assign(new Error(j?.error?.message || j?.error || `HTTP ${r.status}`), { status: r.status });
     if (onChunk) onChunk(text, text);
     return { answer: text, model: j.model || cleanModel, provider: 'custom' };
   }
 
+  async function askAnthropic({ apiKey, model, q, context, history, fetchFn, onChunk }) {
+    if (!apiKey || !apiKey.trim()) throw new Error('Missing Anthropic API key (open AI settings in Ask Radar)');
+    const msgs = buildMessages(q, context, history);
+    // Claude wants alternating turns: merge consecutive messages from the same side
+    const turns = [];
+    for (const m of msgs.slice(1)) {
+      const last = turns[turns.length - 1];
+      if (last && last.role === m.role) last.content += '\n\n' + m.content; else turns.push({ role: m.role, content: m.content });
+    }
+    const wantStream = typeof onChunk === 'function';
+    const r = await fetchFn('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey.trim(), 'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model, system: msgs[0].content, messages: turns, max_tokens: 900, temperature: 0.3, stream: wantStream }),
+    });
+    const ct = (r.headers && r.headers.get && r.headers.get('Content-Type')) || '';
+    if (r.ok && wantStream && r.body && ct.includes('text/event-stream')) {
+      const text = await consumeSSE(r.body, onChunk);
+      if (text) return { answer: text, model, provider: 'anthropic' };
+    }
+    const j = await r.json().catch(() => ({}));
+    const text = (j?.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    if (!r.ok || !text) throw Object.assign(new Error(j?.error?.message || `HTTP ${r.status}`), { status: r.status });
+    if (onChunk) onChunk(text, text);
+    return { answer: text, model: j.model || model, provider: 'anthropic' };
+  }
+
+  function askOne(entry, { proxy, q, context, history, cfg, fetchFn, onChunk }) {
+    if (entry.provider === 'anthropic') return askAnthropic({ apiKey: cfg.anthropicKey, model: entry.model, q, context, history, fetchFn, onChunk });
+    if (entry.provider === 'gemini') return askGemini({ apiKey: cfg.geminiKey, model: entry.model, q, context, history, fetchFn, onChunk });
+    if (entry.provider === 'custom') return askCustom({ baseUrl: cfg.customUrl, apiKey: cfg.customKey, model: cfg.customModel, q, context, history, fetchFn, onChunk });
+    return askWorkersAI({ proxy, q, context, history, model: entry.model, fetchFn, onChunk });
+  }
+
+  // Which chain entries can run now: Claude needs an Anthropic key, Gemini a Google key, free models the proxy.
+  function usableChain(cfg = getConfig(), proxy = '') {
+    const ids = (Array.isArray(cfg.chain) && cfg.chain.length ? cfg.chain : DEFAULT_CHAIN);
+    return ids.map(id => CATALOG.find(x => x.id === id)).filter(Boolean).filter(e =>
+      e.provider === 'anthropic' ? !!(cfg.anthropicKey || '').trim() :
+      e.provider === 'gemini' ? !!(cfg.geminiKey || '').trim() :
+      e.provider === 'custom' ? !!(cfg.customUrl && cfg.customModel) :
+      e.provider === 'workers-ai' ? !!proxy : false);
+  }
+
+  // Try each model in order; move on when one fails before streaming anything (quota 429, overloaded 529,
+  // 5xx, bad key, network). Once tokens have been shown, the error is returned instead of restarting.
+  async function askChain({ proxy, q, context, history, cfg, fetchFn, onChunk }) {
+    const chain = usableChain(cfg, proxy), skipped = [];
+    if (!chain.length) throw new Error('No model available: add an Anthropic or Gemini key, or set the proxy');
+    for (const entry of chain) {
+      let streamed = false;
+      const oc = onChunk ? (acc, tok) => { streamed = true; onChunk(acc, tok); } : null;
+      try {
+        const r = await askOne(entry, { proxy, q, context, history, cfg, fetchFn, onChunk: oc });
+        return { ...r, model: r.model || entry.model, entry: entry.id, fallbackFrom: skipped };
+      } catch (e) {
+        if (streamed || (e && e.streamed)) throw e;
+        skipped.push({ id: entry.id, label: entry.label, error: String((e && e.message) || e).slice(0, 120), status: e && e.status });
+      }
+    }
+    throw Object.assign(new Error('All models failed: ' + skipped.map(x => `${x.label} (${x.error})`).join('; ')), { skipped });
+  }
+
   async function ask({ proxy, q, context, history, cfg = getConfig(), fetchFn = fetch, onChunk = null }) {
     const entry = activeEntry(cfg);
+    if (entry.provider === 'auto') return askChain({ proxy, q, context, history, cfg, fetchFn, onChunk });
+    if (entry.provider === 'anthropic') return askOne(entry, { proxy, q, context, history, cfg, fetchFn, onChunk });
     if (entry.provider === 'gemini') {
       return askGemini({ apiKey: cfg.geminiKey, model: entry.model, q, context, history, fetchFn, onChunk });
     }
@@ -223,7 +304,7 @@ plus the earlier messages of this chat. Rules:
     return askWorkersAI({ proxy, q, context, history, model: entry.model, fetchFn, onChunk });
   }
 
-  return { CATALOG, DEFAULT_CFG, getConfig, saveConfig, activeEntry, activeDisplay, buildMessages, consumeSSE, ask };
+  return { CATALOG, DEFAULT_CFG, DEFAULT_CHAIN, getConfig, saveConfig, activeEntry, activeDisplay, buildMessages, consumeSSE, usableChain, ask };
 })();
 
 if (typeof module !== 'undefined') module.exports = { AI_PROVIDERS };

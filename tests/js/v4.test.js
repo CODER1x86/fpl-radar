@@ -149,3 +149,95 @@ test('scheduleChips holds low-value chips when plenty of GWs remain, forces them
   const s = FREngine.scheduleChips(rows, [17, 18, 19], {}, 19);
   assert.equal(s.length, 2); assert.ok(s.every(x => x.forced));
 });
+
+// ---- v4.2 Auto fallback chain: Claude -> Gemini -> free --------------------------------------------
+const okJSON = (body) => ({ ok: true, status: 200, headers: { get: () => 'application/json' }, json: async () => body });
+const errJSON = (status, msg) => ({ ok: false, status, headers: { get: () => 'application/json' }, json: async () => ({ error: { message: msg } }) });
+
+test('default config is the Auto chain, strongest first: Claude, then Gemini, then free models', () => {
+  const ids = AI_PROVIDERS.DEFAULT_CHAIN, prov = id => AI_PROVIDERS.CATALOG.find(m => m.id === id).provider;
+  assert.equal(AI_PROVIDERS.DEFAULT_CFG.selectedId, 'auto');
+  const fam = ids.map(prov);
+  assert.deepEqual([...new Set(fam)], ['anthropic', 'gemini', 'workers-ai']);
+  assert.ok(ids.indexOf('claude-sonnet-5-6') < ids.indexOf('claude-haiku-5-5'));
+  assert.ok(ids.indexOf('gemini-2.5-pro') < ids.indexOf('gemini-2.5-flash') && ids.indexOf('gemini-2.5-flash') < ids.indexOf('gemini-2.5-flash-lite'));
+});
+
+test('Auto: Claude answers first and gets proper Messages API headers', async () => {
+  let seen;
+  const fetchFn = async (url, init) => { seen = { url, init }; return okJSON({ model: 'claude-sonnet-5-6', content: [{ type: 'text', text: 'Captain Haaland' }] }); };
+  const cfg = { ...AI_PROVIDERS.DEFAULT_CFG, anthropicKey: 'sk-ant-x', geminiKey: 'AIza' };
+  const r = await AI_PROVIDERS.ask({ proxy: 'https://p', q: 'cap?', context: 'c', history: [{ role: 'user', content: 'a' }, { role: 'user', content: 'b' }], cfg, fetchFn });
+  assert.equal(r.answer, 'Captain Haaland');
+  assert.equal(seen.url, 'https://api.anthropic.com/v1/messages');
+  assert.equal(seen.init.headers['x-api-key'], 'sk-ant-x');
+  assert.equal(seen.init.headers['anthropic-dangerous-direct-browser-access'], 'true');
+  const body = JSON.parse(seen.init.body);
+  assert.equal(body.model, 'claude-sonnet-5-6');
+  for (let i = 1; i < body.messages.length; i++) assert.notEqual(body.messages[i].role, body.messages[i - 1].role, 'turns alternate');
+  assert.deepEqual(r.fallbackFrom, []);
+});
+
+test('Auto: Claude quota (429) and overload (529) fall through to Gemini, then to free Workers AI', async () => {
+  const calls = [];
+  const fetchFn = async (url, init) => {
+    const who = url.includes('anthropic') ? JSON.parse(init.body).model : url.includes('generativelanguage') ? url.split('/models/')[1].split(':')[0] : 'workers';
+    calls.push(who);
+    if (who === 'claude-sonnet-5-6') return errJSON(429, 'rate_limit_error');
+    if (who === 'claude-haiku-5-5') return errJSON(529, 'overloaded');
+    if (who.startsWith('gemini')) return errJSON(429, 'RESOURCE_EXHAUSTED');
+    return okJSON({ answer: 'Hold Wirtz', model: '@cf/meta/llama-3.3-70b-instruct-fp8-fast' });
+  };
+  const cfg = { ...AI_PROVIDERS.DEFAULT_CFG, anthropicKey: 'k', geminiKey: 'g' };
+  const r = await AI_PROVIDERS.ask({ proxy: 'https://p', q: 'x', context: '', history: [], cfg, fetchFn });
+  assert.equal(r.answer, 'Hold Wirtz');
+  assert.deepEqual(calls, ['claude-sonnet-5-6', 'claude-haiku-5-5', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'workers']);
+  assert.equal(r.fallbackFrom.length, 5);
+  assert.equal(r.fallbackFrom[0].status, 429);
+});
+
+test('Auto: models without a key are skipped; custom order is respected', async () => {
+  const calls = [];
+  const fetchFn = async (url) => { calls.push(url.includes('generativelanguage') ? 'gemini' : 'workers'); return url.includes('generativelanguage')
+    ? okJSON({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }) : okJSON({ answer: 'free', model: 'llama' }); };
+  const noClaude = { ...AI_PROVIDERS.DEFAULT_CFG, geminiKey: 'g' };
+  assert.equal(AI_PROVIDERS.usableChain(noClaude, 'https://p')[0].id, 'gemini-2.5-pro');
+  await AI_PROVIDERS.ask({ proxy: 'https://p', q: 'x', context: '', history: [], cfg: noClaude, fetchFn });
+  assert.deepEqual(calls, ['gemini']);
+  const freeFirst = { ...noClaude, chain: ['workers-llama-70b', 'gemini-2.5-flash'] };
+  const r = await AI_PROVIDERS.ask({ proxy: 'https://p', q: 'x', context: '', history: [], cfg: freeFirst, fetchFn });
+  assert.equal(r.answer, 'free');
+});
+
+test('Auto: a stream that already showed text is not restarted on another model', async () => {
+  const enc = new TextEncoder(); let n = 0;
+  const body = { getReader: () => ({ read: async () => (n++ === 0
+    ? { value: enc.encode('data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"Capt"}}\n'), done: false }
+    : n === 2 ? { value: enc.encode('data: {"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}\n'), done: false } : { done: true }) }) };
+  const fetchFn = async () => ({ ok: true, status: 200, body, headers: { get: () => 'text/event-stream' } });
+  const cfg = { ...AI_PROVIDERS.DEFAULT_CFG, anthropicKey: 'k', geminiKey: 'g' };
+  const chunks = [];
+  await assert.rejects(AI_PROVIDERS.ask({ proxy: 'https://p', q: 'x', context: '', history: [], cfg, fetchFn, onChunk: a => chunks.push(a) }), /Overloaded/);
+  assert.deepEqual(chunks, ['Capt']);
+});
+
+test('Anthropic key is kept out of localStorage in session-only mode', () => {
+  const store = () => { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), m }; };
+  global.localStorage = store(); global.sessionStorage = store();
+  try {
+    AI_PROVIDERS.saveConfig({ sessionOnly: true, anthropicKey: 'sk-ant-secret' });
+    assert.ok(![...global.localStorage.m.values()].join('').includes('sk-ant-secret'));
+    assert.equal(AI_PROVIDERS.getConfig().anthropicKey, 'sk-ant-secret');
+  } finally { delete global.localStorage; delete global.sessionStorage; }
+});
+
+test('old saved configs on the free default move to Auto once; explicit choices are kept', () => {
+  const store = () => { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), m }; };
+  global.localStorage = store();
+  try {
+    global.localStorage.setItem('fr-ai-cfg', JSON.stringify({ selectedId: 'workers-llama-70b' }));
+    assert.equal(AI_PROVIDERS.getConfig().selectedId, 'auto');
+    global.localStorage.setItem('fr-ai-cfg', JSON.stringify({ selectedId: 'gemini-2.5-flash' }));
+    assert.equal(AI_PROVIDERS.getConfig().selectedId, 'gemini-2.5-flash');
+  } finally { delete global.localStorage; }
+});

@@ -107,6 +107,14 @@ else (() => {
         <label class="small mute" for="ai-sel" id="ai-sel-lbl">AI Model</label>
         <select id="ai-sel"></select>
       </div>
+      <div id="ai-chain-box" hidden>
+        <div class="small mute" id="ai-chain-lbl">Order: if a model fails or hits its limit, the next one answers</div>
+        <div id="ai-chain" class="ai-chain"></div>
+      </div>
+      <div class="ch-set-row" id="ai-anthropic-box" hidden>
+        <label class="small mute" for="ai-anthropic-key">Anthropic API Key (Claude)</label>
+        <input id="ai-anthropic-key" type="password" placeholder="sk-ant-…" autocomplete="off">
+      </div>
       <div class="ch-set-row" id="ai-gemini-box" hidden>
         <label class="small mute" for="ai-gemini-key">Google AI Studio API Key</label>
         <input id="ai-gemini-key" type="password" placeholder="AIza…" autocomplete="off">
@@ -172,7 +180,7 @@ else (() => {
     const who = m.role === 'user' ? 'me' : 'bot';
     const imgs = (m.imgs || []).map(u => `<img src="${u}" alt="">`).join('');
     const txt = m.role === 'user' ? esc(m.content).replace(/\n/g, '<br>') : CHAT.fmt(m.content);
-    return `<div class="msg ${who}${m.err ? ' err' : ''}">${imgs ? `<div class="mimgs">${imgs}</div>` : ''}${m.shots && !imgs ? `<div class="small mute">📷 ${t('chShots', { n: m.shots })}</div>` : ''}${txt}${m.model ? `<div class="mmeta">${esc(m.model.split('/').pop())}</div>` : ''}</div>`;
+    return `<div class="msg ${who}${m.err ? ' err' : ''}">${imgs ? `<div class="mimgs">${imgs}</div>` : ''}${m.shots && !imgs ? `<div class="small mute">📷 ${t('chShots', { n: m.shots })}</div>` : ''}${txt}${m.model ? `<div class="mmeta">${esc(m.model.split('/').pop())}${m.fb ? ` · ${esc(t('aiFellBack', { m: m.fb }))}` : ''}</div>` : ''}</div>`;
   }
   function suggestions() {
     const s = ['chQCap', 'chQTr', 'chQChip', 'chQRisk', 'chQRate'];
@@ -190,7 +198,13 @@ else (() => {
     }
     sel.value = cfg.selectedId;
     const entry = P.activeEntry(cfg);
-    $('#ai-gemini-box').hidden = entry.provider !== 'gemini';
+    const auto = entry.provider === 'auto';
+    $('#ai-chain-box').hidden = !auto;
+    $('#ai-anthropic-box').hidden = !(auto || entry.provider === 'anthropic');
+    $('#ai-anthropic-key').value = cfg.anthropicKey || '';
+    if (auto) drawChain(cfg.chain);
+    if ($('#ai-chain-lbl')) $('#ai-chain-lbl').textContent = t('aiChainLbl');
+    $('#ai-gemini-box').hidden = !(auto || entry.provider === 'gemini');
     $('#ai-custom-box').hidden = entry.provider !== 'custom';
     $('#ai-gemini-key').value = cfg.geminiKey || '';
     $('#ai-custom-url').value = cfg.customUrl || P.DEFAULT_CFG.customUrl;
@@ -201,6 +215,18 @@ else (() => {
     if ($('#ai-sel-lbl')) $('#ai-sel-lbl').textContent = t('aiModelLbl');
     if ($('#ai-key-note')) $('#ai-key-note').textContent = t('aiKeyNote');
     if ($('#ai-save-btn')) $('#ai-save-btn').textContent = t('aiSave');
+  }
+  // fallback chain editor: tick to use, arrows to reorder (strongest first by default)
+  let chainDraft = null;
+  function drawChain(chain) {
+    const P = window.AI_PROVIDERS; if (!P) return;
+    const ids = chainDraft || (chain && chain.length ? chain : P.DEFAULT_CHAIN).slice();
+    chainDraft = ids;
+    const all = P.CATALOG.filter(m => m.provider !== 'auto' && m.provider !== 'custom');
+    const off = all.filter(m => !ids.includes(m.id));
+    const row = (m, on, k) => `<div class="ai-ch-row${on ? '' : ' off'}"><label><input type="checkbox" data-ch-on="${esc(m.id)}" ${on ? 'checked' : ''}><span class="ai-ch-n num">${on ? k + 1 : ''}</span><span class="ai-ch-name">${esc(m.label)}</span><span class="ai-ch-b">${esc(m.badge)}</span></label>`
+      + (on ? `<span><button type="button" class="mini" data-ch-mv="${esc(m.id)}:-1" aria-label="Up">↑</button><button type="button" class="mini" data-ch-mv="${esc(m.id)}:1" aria-label="Down">↓</button></span>` : '') + `</div>`;
+    $('#ai-chain').innerHTML = ids.map(id => P.CATALOG.find(m => m.id === id)).filter(Boolean).map((m, k) => row(m, true, k)).join('') + off.map(m => row(m, false)).join('');
   }
   function draw() {
     $('#chat-h').textContent = t('askTitle');
@@ -301,7 +327,8 @@ else (() => {
           const j = P
             ? await P.ask({ proxy: PROXY, q: ask, context: contextBlock(ask), history: hist, cfg, onChunk })
             : await fetch(PROXY + '/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: ask, context: contextBlock(ask), history: hist }) }).then(r => r.json());
-          const done = j.answer ? { role: 'assistant', content: j.answer, model: j.model } : { role: 'assistant', content: t('askErr', { e: j.error || 'empty' }), err: true };
+          const fb = (j.fallbackFrom || []).map(x => x.label).join(', ');
+          const done = j.answer ? { role: 'assistant', content: j.answer, model: j.model, fb } : { role: 'assistant', content: t('askErr', { e: j.error || 'empty' }), err: true };
           if (CH.streaming) Object.assign(CH.streaming, done); else CH.msgs.push(done);
         } catch (err) {
           const e = t('askErr', { e: err.message || err });
@@ -336,11 +363,25 @@ else (() => {
       customUrl: $('#ai-custom-url').value.trim(),
       customModel: $('#ai-custom-model').value.trim(),
       customKey: $('#ai-custom-key').value.trim(),
+      anthropicKey: $('#ai-anthropic-key').value.trim(),
+      ...(chainDraft ? { chain: chainDraft.slice() } : {}),
       sessionOnly: !!($('#ai-session-only') && $('#ai-session-only').checked),
     });
     $('#chat-settings').hidden = true;
     syncModelUI();
   };
+  $('#ai-chain').addEventListener('click', e => {
+    const mv = e.target.closest('[data-ch-mv]'); if (!mv || !chainDraft) return;
+    const [id, d] = mv.dataset.chMv.split(':'); const i = chainDraft.indexOf(id), j = i + +d;
+    if (i < 0 || j < 0 || j >= chainDraft.length) return;
+    [chainDraft[i], chainDraft[j]] = [chainDraft[j], chainDraft[i]]; drawChain();
+  });
+  $('#ai-chain').addEventListener('change', e => {
+    const cb = e.target.closest('[data-ch-on]'); if (!cb || !chainDraft) return;
+    const id = cb.dataset.chOn;
+    chainDraft = cb.checked ? chainDraft.concat(id) : chainDraft.filter(x => x !== id);
+    drawChain();
+  });
   $('#chat-new').onclick = () => { if (!confirmClear()) return; CH.msgs = []; CH.scouts = []; CH.mineShot = null; save(); draw(); drawHome(); };
   function confirmClear() { const b = $('#chat-new'); if (b.dataset.arm) { delete b.dataset.arm; b.textContent = '⟲'; return true; } b.dataset.arm = 1; b.textContent = t('chSure'); setTimeout(() => { delete b.dataset.arm; b.textContent = '⟲'; }, 2500); return false; }
   $('#chat-form').onsubmit = e => { e.preventDefault(); send(q.value); };

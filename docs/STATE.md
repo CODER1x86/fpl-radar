@@ -23,6 +23,13 @@ Bugs found in the live GW17 output (`projections/2026-12-24T1845Z`):
 
 Result on the 24 Dec 18:45 data (Python and JS identical): **GW17 Wildcard (+3.4) → GW18 Bench Boost on the wildcard squad (+6.0) → GW19 Triple Captain Haaland (+5.5)** = 14.9 xP, vs 14.5 for the old BB17 / WC18 / TC19. Tests: `tests/test_chips_v4.py` + 3 JS tests (JS 34/34, Python 33/33).
 
+## Ask Radar v4.2: Claude + Auto fallback chain (25 Dec, same branch)
+- New **Auto** mode, now the default: **Claude Sonnet 5.6 → Claude Haiku 5.5 → Gemini 2.5 Pro → Gemini 2.5 Flash → Gemini 2.5 Flash-Lite → Llama 3.3 70B → Llama 4 Scout → Llama 3.1 8B** (Workers AI, free). Strongest first inside each family. Claude Opus 5.6 is in the list, unticked by default because of its cost.
+- **Direct Claude:** Anthropic Messages API from the browser (`x-api-key`, `anthropic-version`, `anthropic-dangerous-direct-browser-access`), with SSE streaming and consecutive turns merged. CSP `connect-src` allows `https://api.anthropic.com`. The key is stored like the other keys: session-only toggle, never sent to GitHub or the Worker.
+- **Fallback:** the next model takes over on any failure before text appears: 429 quota, 529 overloaded, 5xx, bad key or network. Models without a key are skipped. A reply that has already started streaming is not restarted. Each answer shows the model that replied and "fallback after …".
+- **Settings:** Anthropic key field, and a chain editor (tick to use, ↑↓ to reorder). The panel scrolls on phones. Old saved configs still on the free default move to Auto once.
+- **Tests:** 7 new JS tests. JS 41/41, Python 34/34.
+
 ## Next steps
 1. Merge `feat/v4-p1-p2` into `main` (deploys the app and pipeline).
 2. Optional: use `pen` / `cor` / `fk` as small xP inputs in `params()` (now only shown, not modelled).
