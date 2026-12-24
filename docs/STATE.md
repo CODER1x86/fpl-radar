@@ -31,6 +31,7 @@ Result on the 24 Dec 18:45 data (Python and JS identical): **GW17 Wildcard (+3.4
 - **Tests:** 7 new JS tests. JS 41/41, Python 34/34.
 
 ## Next steps
+0. **v5 architecture (any manager gets FINAL CALL, news, market, scorecard):** `docs/ARCHITECTURE-v5.md`. Build starts after the GW17 deadline (P0 = merge this branch).
 1. Merge `feat/v4-p1-p2` into `main` (deploys the app and pipeline).
 2. Optional: use `pen` / `cor` / `fk` as small xP inputs in `params()` (now only shown, not modelled).
 3. Optional: run the beam search server-side in `wc/model.py` so the owner's plan and the daily brief use it too.
