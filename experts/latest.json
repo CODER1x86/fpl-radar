@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-23T06:33:34Z",
+ "ts": "2026-12-24T06:33:06Z",
  "gw": 17,
  "xi": [
   {
@@ -10,7 +10,7 @@
   {
    "id": 115,
    "name": "De Cuyper",
-   "mentions": 4
+   "mentions": 5
   },
   {
    "id": 4,
@@ -25,12 +25,12 @@
   {
    "id": 124,
    "name": "Groß",
-   "mentions": 3
+   "mentions": 4
   },
   {
    "id": 366,
    "name": "Wirtz",
-   "mentions": 3
+   "mentions": 4
   },
   {
    "id": 480,
@@ -40,17 +40,17 @@
   {
    "id": 426,
    "name": "B.Fernandes",
-   "mentions": 3
+   "mentions": 4
   },
   {
    "id": 411,
    "name": "Haaland",
-   "mentions": 4
+   "mentions": 5
   },
   {
    "id": 106,
    "name": "Thiago",
-   "mentions": 7
+   "mentions": 8
   },
   {
    "id": 249,
@@ -59,8 +59,13 @@
   }
  ],
  "captain_id": 411,
- "notes": "Consensus 3-4-3 core: Haaland (C), Thiago (strongest new consensus buy), De Cuyper, Gabriel, Gross, B.Fernandes; disagreement: captaincy (BeatFPL B.Fernandes vs Haaland elsewhere) and Wirtz kept by experts while the model sells him for Mbeumo (Mbeumo in no expert pick).",
+ "notes": "8 sources incl. The Scout's GW17 Selection (23 Dec): core Haaland, Thiago (8/8), De Cuyper, Gabriel, Gross, Wirtz, B.Fernandes; captain split Haaland (most sources) vs B.Fernandes (The Scout, BeatFPL) - Maresca hinted Haaland may need rest; model captains De Cuyper and sells Wirtz for Mbeumo (no expert picks Mbeumo).",
  "sources": [
+  {
+   "name": "Premier League - Scout Selection: Best Fantasy team for GW17",
+   "url": "https://www.premierleague.com/en/news/4803735/scout-selection-best-fantasy-team-for-gameweek-17",
+   "published": "2026-12-23"
+  },
   {
    "name": "Fantasy Football Scout - GW17 early Scout Picks (FPL Marc)",
    "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
