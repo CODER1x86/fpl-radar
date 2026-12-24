@@ -1,18 +1,18 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-24T22:45:51Z",
+   "last_ok": "2026-12-24T23:00:38Z",
    "last_status": 200,
-   "ms": 162,
-   "bytes": 1845976,
+   "ms": 244,
+   "bytes": 1845952,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
   },
   "fixtures": {
-   "last_ok": "2026-12-24T19:45:55Z",
+   "last_ok": "2026-12-24T23:00:38Z",
    "last_status": 200,
-   "ms": 28,
+   "ms": 56,
    "bytes": 484272,
    "not_modified": false,
    "attempts": 1,
@@ -58,16 +58,16 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-24T22:45:51Z",
- "fixtures_last_ok": "2026-12-24T19:45:55Z",
+ "last_ingest_attempt": "2026-12-24T23:00:38Z",
+ "fixtures_last_ok": "2026-12-24T23:00:38Z",
  "picks_last_ok": "2026-12-24T22:45:51Z",
  "history_last_ok": "2026-12-24T22:45:51Z",
  "market_last": "2026-12-24T22:45:51Z",
  "raw_last": "2026-12-24T09:40:38Z",
- "last_ingest_ok": "2026-12-24T22:45:51Z",
- "data_observed_at": "2026-12-24T22:45:51Z",
+ "last_ingest_ok": "2026-12-24T23:00:38Z",
+ "data_observed_at": "2026-12-24T23:00:38Z",
  "last_archive": "2026-12-24T18:45:32Z",
- "last_model_ok": "2026-12-24T18:45:32Z",
+ "last_model_ok": "2026-12-24T23:00:38Z",
  "model_inputs_hash": "7f8d65a2dce053f9",
  "blanks_doubles": {
   "17": {
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-24T22:45:51Z",
+ "last_alert_check": "2026-12-24T23:00:38Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 808,
-  "est_billable_minutes": 808,
+  "runs": 809,
+  "est_billable_minutes": 809,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -250,14 +250,14 @@
  "elite_gw": 16,
  "push_devices": 0,
  "cadence": {
-  "phase": "quiet",
-  "interval_minutes": 60,
-  "hours_to_deadline": 36.24,
+  "phase": "focus",
+  "interval_minutes": 10,
+  "hours_to_deadline": 35.99,
   "deadline": "2026-12-26T11:00:00Z",
   "gw": 17,
   "focus_hours": 36,
   "focus_from": "2026-12-24T23:00:00Z",
-  "next_due": "2026-12-24T23:00:00Z",
-  "computed_at": "2026-12-24T22:45:51Z"
+  "next_due": "2026-12-24T23:10:38Z",
+  "computed_at": "2026-12-24T23:00:38Z"
  }
 }
