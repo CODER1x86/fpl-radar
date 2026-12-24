@@ -111,7 +111,22 @@ def ingest(ctx):
                 ctx.status["picks_last_ok"] = iso(ctx.now)
         else:
             pk = read_json(pk_file)
-        if pk:
+        if pk and pk.get("active_chip") == "freehit" and gw["current"] > 1:
+            # A Free Hit squad lasts one gameweek: FPL restores the squad (and bank) from the deadline before.
+            prev = gw["current"] - 1
+            pv_file = p("cache", f"picks_gw{prev}.json")
+            pv = read_json(pv_file)
+            if pv is None:
+                pv, ok_v = fetch(ctx, "picks", f"/entry/{mid}/event/{prev}/picks/", V.picks, pv_file)
+            if pv:
+                squad = [x["element"] for x in pv["picks"]]
+                bank = pv["entry_history"]["bank"] / 10
+                squad_src = (f"/entry/{mid}/event/{prev}/picks/ (GW{gw['current']} was a Free Hit; "
+                             f"squad restored to GW{prev})")
+            else:
+                ctx.status.setdefault("warnings", []).append(
+                    f"GW{gw['current']} was a Free Hit but GW{prev} picks are unavailable: squad may be the Free Hit team")
+        if pk and not squad:
             squad = [x["element"] for x in pk["picks"]]
             bank = pk["entry_history"]["bank"] / 10
             squad_src = f"/entry/{mid}/event/{gw['current']}/picks/ (team as of GW{gw['current']} deadline)"

@@ -60,9 +60,20 @@ def fixtures():
     return out
 
 
+FH_SQ = []   # set by a test to make GW7 a Free Hit; GW6 picks are then the real squad
+
+
 def picks():
-    return {"picks": [{"element": e, "position": k + 1} for k, e in enumerate(SQ)],
+    if FH_SQ:
+        return {"active_chip": "freehit", "picks": [{"element": e, "position": k + 1} for k, e in enumerate(FH_SQ)],
+                "entry_history": {"bank": 0, "value": 1003, "event": 7}}
+    return {"active_chip": None, "picks": [{"element": e, "position": k + 1} for k, e in enumerate(SQ)],
             "entry_history": {"bank": 1, "value": 1003, "event": 7}}
+
+
+def picks_prev():
+    return {"active_chip": None, "picks": [{"element": e, "position": k + 1} for k, e in enumerate(SQ)],
+            "entry_history": {"bank": 4, "value": 1001, "event": 6}}
 
 
 def elite_picks():
@@ -102,7 +113,8 @@ class Fake:
                     self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers()
                     self.wfile.write(b); return
                 body = {"/bootstrap-static/": lambda: fake.boot, "/fixtures/": lambda: fake.fx,
-                        "/entry/4969994/event/7/picks/": picks, "/entry/4969994/history/": history,
+                        "/entry/4969994/event/7/picks/": picks, "/entry/4969994/event/6/picks/": picks_prev,
+                        "/entry/4969994/history/": history,
                         "/event/7/live/": lambda: live(fake.boot),
                         "/leagues-classic/314/standings/?page_standings=1": lambda: {"standings": {"results": [
                             {"entry": 1000 + k, "rank": k + 1} for k in range(12)]}},

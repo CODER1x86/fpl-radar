@@ -745,7 +745,8 @@ def chips_plan(squad, players, proj, gws, history, bank, sell, weights):
                "expires_gw": half[1], "gws_left_in_half": gws_left, "threshold": thresholds[c]}
         if c == "wildcard":
             row["value_now"] = wc0["gain"]
-            row["series"] = [{"gw": w["gw"], "value": w["gain"]} for w in wc_rows]
+            # a wildcard can't lose points (you only make the changes you want): clamp at 0
+            row["series"] = [{"gw": w["gw"], "value": max(0.0, w["gain"])} for w in wc_rows]
             row["moves"] = len(wc0["changes"])
             row["squad"] = wc0["squad"]
         else:

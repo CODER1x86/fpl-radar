@@ -251,7 +251,7 @@
     const gwsLeft = half[1] - nxt + 1;
     const chips = ['wildcard', 'freehit', 'bboost', '3xc'].map(c => {
       const row = { chip: c, name: NAMES[c], available: !(c in used), used_gw: used[c], expires_gw: half[1], gws_left_in_half: gwsLeft, threshold: TH[c] };
-      if (c === 'wildcard') Object.assign(row, { value_now: wc0.gain, series: wcRows.map(w => ({ gw: w.gw, value: w.gain })), moves: wc0.moves });
+      if (c === 'wildcard') Object.assign(row, { value_now: Math.max(0, wc0.gain), series: wcRows.map(w => ({ gw: w.gw, value: Math.max(0, w.gain) })), moves: wc0.moves }); // can't lose points
       else Object.assign(row, { series: per[c], value_now: per[c][0] ? per[c][0].value : null });
       const cand = row.series.filter(x => inHalf.includes(x.gw)), b = cand.reduce((a, x) => !a || x.value > a.value ? x : a, null);
       row.best_gw = b ? b.gw : null; row.best_value = b ? b.value : null;

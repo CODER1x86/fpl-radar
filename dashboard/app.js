@@ -112,6 +112,9 @@ async function loadTeam(){
     const ev=entry.current_event||cur;
     const picks=(ev&&ev!==cur)?await prox(`/entry/${TEAM}/event/${ev}/picks/`).catch(()=>picks0):picks0;
     TEAMDATA={entry,history,transfers,picks}}}catch(e){TEAMDATA={error:String(e.message||e)}}}
+ // a Free Hit squad lasts one GW: FPL restores the squad and bank from the deadline before
+ try{const pk=TEAMDATA&&TEAMDATA.picks,ev=pk&&pk.entry_history&&pk.entry_history.event;
+  if(pk&&pk.active_chip==='freehit'&&ev>1){const prev=await prox(`/entry/${TEAM}/event/${ev-1}/picks/`);if(prev&&prev.picks)TEAMDATA={...TEAMDATA,picks:prev,fhReverted:ev}}}catch(e){}
  if(TEAMDATA&&TEAMDATA.error&&TEAM!==OWNER){showLogin(t('loginErr'));return}
  const DONE=getDone(),SY=getSync();
  if(SY&&TEAMDATA&&TEAMDATA.picks&&PJ&&BASE){ // squad read from the manager's screenshot overrides the public picks until the deadline

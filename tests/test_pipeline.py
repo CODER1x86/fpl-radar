@@ -371,3 +371,17 @@ def test_quiet_phase_refreshes_stale_or_rolled_model(env, monkeypatch):
     monkeypatch.setenv("WC_NOW", "2026-10-21T03:00:00Z")
     R.main(["auto", "--dry-notify"])
     assert status(d)["last_model_ok"] != ts2
+
+
+# Free Hit: the squad for the next GW is the one from before the Free Hit, not the Free Hit team
+def test_free_hit_squad_reverts_to_previous_gameweek(env, monkeypatch):
+    import tests.fakefpl as F
+    fake, d = env
+    fh = [1, 497, 4, 175, 204, 304, 423, 427, 124, 368, 426, 571, 411, 346, 165][:]
+    fh[0] = next(e["id"] for e in fake.boot["elements"] if e["element_type"] == 1 and e["id"] not in F.SQ)
+    monkeypatch.setattr(F, "FH_SQ", fh)
+    assert R.main(["auto", "--dry-notify"]) == 0
+    pj = json.loads((d / "public" / "dashboard.json").read_text())["projection"]
+    assert sorted(pj["squad"]) == sorted(F.SQ)
+    assert "Free Hit" in pj["squad_source"] and "GW6" in pj["squad_source"]
+    assert pj["bank"] == 0.4
