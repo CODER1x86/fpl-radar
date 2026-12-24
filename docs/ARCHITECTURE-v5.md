@@ -1,6 +1,6 @@
 # FPL Radar v5: one app for every manager
 
-**Status:** proposal, 25 Dec 2026. **Build starts after the GW17 deadline (Sat 26 Dec 11:00 UTC).**
+**Status:** approved, 25 Dec 2026 (decisions in §9). **Build starts after the GW17 deadline (Sat 26 Dec 11:00 UTC).**
 **Owner:** Ahmed Mahdy · **Repo:** `CODER1x86/fpl-radar` · **Supersedes:** the split described in ADR-001 (pipeline + private Command Center).
 
 ---
@@ -90,6 +90,7 @@ flowchart LR
 | `data/experts.json` | editorial | daily + T-24h | consensus XI, captain, sources (schema §5.3) |
 | `data/news.json` **(new)** | editorial | daily + T-24h + T-6h | labelled news items per player (schema §5.4) |
 | `data/thirdman.json` **(new)** | repo config | on change | rule thresholds (schema §5.5), shared by JS and Python |
+| `data/tiers.json` **(new)** | pipeline | per GW | points at ranks 1, 100, 1k, 10k, 100k, 1M (risk mode) |
 | `data/scorecard.json` **(new)** | pipeline | after each GW | per GW: model-only vs experts-only vs FINAL CALL rule results on reference squads |
 
 ### 3.2 Pipeline (`wc/`), changes only
@@ -115,7 +116,7 @@ One function, two runtimes: `dashboard/thirdman.js` (browser) and `wc/thirdman.p
 - **Captain:** consensus captain = experts' pick weighted with top-100 captaincy share. Deviate only if the model edge is ≥ 1.0 xP **and** ≥ 15%, the minutes are secure (start prob ≥ 0.85), and there's no negative news label. The other candidate becomes vice when a rest risk exists.
 - **Transfers:** accept moves from the plan (greedy or beam) only if the 3-GW gain is ≥ 1.5 per free transfer, ≥ 5.5 for a hit, or ≥ 2.5 when the experts unanimously keep the player being sold. In a Bench Boost GW, bench xP counts. When a selling price is estimated, show a money check and a cheaper alternative.
 - **Chips:** above threshold, or forced at the end of the half (the place-or-hold scheduler from 25 Dec). Never a Free Hit without a blank or double or ≥ 12 xP. A Wildcard can't be negative.
-- **Risk mode:** from the entry's overall rank and the gap to the user's target, choose one of protect / balanced / chase. This sets how many differential decisions are allowed (0, 1 or 2) and the captain deviation threshold.
+- **Risk mode:** protect, balanced or chase, decided by the points gap per remaining GW to the next rank tier (§3.7). The mode sets how many differential decisions are allowed and how big a model edge must be before leaving the consensus captain.
 
 **Output:** `FinalCall[]` (schema §5.6) with decision, confidence, model view, experts view, rationale, swing (points if wrong) and flips. Rendered on Home and fed to Ask Radar as context, so the AI explains the call and doesn't invent a new one.
 
@@ -137,10 +138,30 @@ Per-user state stays in the browser (localStorage, wrapped in try/catch): team I
 ### 3.6 Worker
 - Keep: `/entry/*` proxy, `/bundle/:id`, `/ai` (Workers AI), per-IP rate limit, security headers.
 - Add `/entry/:id/history` to `/bundle` for **rank mode** (overall rank, chips used, FTs).
-- Add **push** (phase P3): `POST /push/subscribe {team, sub}` into KV (free tier). A cron trigger in the Worker reads `status.json` deadlines and `news.json`, then sends deadline reminders and "your player X is now doubtful" to subscribers. Opt-in, and unsubscribe deletes the KV entry.
+- Add **push** (phase P3, approved 25 Dec): `POST /push/subscribe {team, sub}` into KV (free tier). A cron trigger in the Worker reads `status.json` deadlines and `news.json`, then sends deadline reminders and "your player X is now doubtful" to subscribers. Opt-in, and unsubscribe deletes the KV entry.
 - Never: store API keys, call Anthropic or Gemini on behalf of users (BYOK stays browser-side).
 
 ---
+
+### 3.7 Risk mode: how much risk to take (decided 25 Dec)
+**Basis: the points you need per remaining gameweek to reach the next rank tier.** The current rank alone and the GW number alone aren't enough. A rank of 1M is safe in GW35 if you only need 1M, but it is far behind in GW5 if you want the top 10k.
+
+1. **Ladder of tiers:** #1, top 100, top 1k, top 10k, top 100k, top 1M. The **target** is the first tier above the current overall rank. A user can pin a different target or league in settings (P3: Egypt, Arsenal fans, beIN, a mini-league).
+2. **Points of the tier:** read the target tier's cut-off from the public overall standings once per GW. This takes one request per tier (`/leagues-classic/314/standings/?page_standings=N`, rank r → page ⌈r/50⌉). It is cached in `data/tiers.json`.
+3. **Gap per GW:** `g = (tier_points − my_points) / GWs_remaining`.
+4. **Mode:**
+
+| Mode | When | Differentials per GW | Captain leaves consensus if model edge ≥ | Chips |
+|---|---|---|---|---|
+| **Protect** | g ≤ 0 (at or above target) | 0 | 1.5 xP and 20% | standard thresholds, prefer high-EO picks |
+| **Balanced** | 0 < g ≤ 3 | 1 | 1.0 xP and 15% | standard thresholds |
+| **Chase** | g > 3 | 2 | 0.6 xP and 10% | thresholds −20% when the chip targets a low-EO pick |
+
+**Why 3 points per GW:** a normal week's score spread versus the template is about ±8–10 points. A deficit of up to about 3 per GW tends to close through normal variance and better decisions, with no extra risk. Above that, the field's template can't be caught by copying it, so differentials become worth their downside.
+
+**Guards:** never chase in the last 3 GWs of a half without a chip reason; never more than one differential captain in a row; mode changes at most once per GW. Without rank data (cloud blocks, new team), use balanced and say so.
+
+**Calibration:** the scorecard tracks mode-by-mode results. Thresholds are reviewed after GW22 and logged in `thirdman.json` history.
 
 ## 4. Command Center migration map
 
@@ -164,7 +185,7 @@ Per-user state stays in the browser (localStorage, wrapped in try/catch): team I
 | Sources & health | Explore → System | done |
 | Decision log (db) | `history/decisions.jsonl` + Scorecard | P1 |
 
-When every row is done, the artifact becomes a read-only archive and the daily task stops republishing it (P3).
+**Decision (25 Dec): archive + backlog.** When every row is done, the artifact becomes a read-only archive and the daily task stops republishing it (P3). Every tab without an app home yet is tracked as a backlog item (`docs/BACKLOG.md`, created in P1), so nothing in the Command Center is lost.
 
 ---
 
@@ -197,7 +218,11 @@ UTC ISO timestamps; element ids from bootstrap; every editorial record carries `
 {"version":1,"captain":{"min_edge_xp":1.0,"min_edge_pct":0.15,"min_start_prob":0.85},
  "transfers":{"free_min_gain_3gw":1.5,"hit_min_gain_3gw":5.5,"unanimous_keep_min_gain":2.5},
  "chips":{"thresholds":{"3xc":9,"bboost":10,"freehit":12,"wildcard":15},"freehit_requires_blank_or_double":true},
- "risk":{"protect":{"differentials":0},"balanced":{"differentials":1},"chase":{"differentials":2,"captain_min_edge_xp":0.6}}}
+ "risk":{"basis":"points_gap_per_remaining_gw_to_next_tier","tiers":[1,100,1000,10000,100000,1000000],
+   "protect":{"max_gap":0,"differentials":0,"captain_min_edge_xp":1.5,"captain_min_edge_pct":0.20},
+   "balanced":{"max_gap":3,"differentials":1,"captain_min_edge_xp":1.0,"captain_min_edge_pct":0.15},
+   "chase":{"differentials":2,"captain_min_edge_xp":0.6,"captain_min_edge_pct":0.10,"chip_threshold_factor":0.8},
+   "guards":{"no_chase_last_gws_of_half":3,"max_consecutive_diff_captains":1}}}
 ```
 
 ### 5.6 `FinalCall`
@@ -231,13 +256,13 @@ UTC ISO timestamps; element ids from bootstrap; every editorial record carries `
 | **P0** | Sat 26 Dec, after deadline | Merge `feat/v4-p1-p2` → `main` (Inspector, streaming, Claude + Auto chain, chip fixes, Free Hit revert, beam search). Watch 2 pipeline runs. | Pipeline green; owner `squad_source` says "restored"; chips schedule sane |
 | **P1** | GW18 week (27 Dec – 2 Jan) | `thirdman.json` + `thirdman.js` + `wc/thirdman.py` with parity vectors; Home FINAL CALL card; captain roles; rule marks in Planner; deadline checklist; decisions log with `final_call`; Scorecard v1 | Any team ID shows a FINAL CALL; parity tests green; GW17 scorecard published |
 | **P2** | GW19 week (3 – 9 Jan) | `news.json` contract + editorial task writes it; schema validation in pipeline; news badges; Market tab; differentials/traps; Upside in Inspector | News for squad players visible for any team; invalid items dropped with warning |
-| **P3** | GW20 – 22 (10 – 24 Jan) | Rank mode via `/bundle` history; push for any manager (Worker cron + KV); Command Center parity → archive; daily task becomes editor only | Artifact read-only; daily brief generated from app data + editorial |
+| **P3** | GW20 – 22 (10 – 24 Jan) | Rank mode via `/bundle` history + `tiers.json` (§3.7); push for any manager (Worker cron + KV); Command Center parity → archive; daily task becomes editor only | Artifact read-only; daily brief generated from app data + editorial |
 | **P4** | Later | Set pieces into xP (`params()`); server-side beam search; threshold calibration from the scorecard; second-half chip planning (GW20–38) | Calibration report after GW22 |
 
 ---
 
-## 9. Decisions needed from Ahmed
-1. **Rank targets for rank mode:** overall #1 is the long-run aim. What should "balanced" vs "chase" switch on: a rank gap, or the GW number?
-2. **Push for everyone (P3):** OK to store opt-in push subscriptions in Cloudflare KV? It's the only per-user data we would keep.
-3. **Artifact retirement:** keep the Command Center as a read-only archive, or delete it after P3?
-4. **Public FINAL CALL wording:** same Egyptian Arabic/English toggle as the app (default by browser language)?
+## 9. Decisions (Ahmed, 25 Dec 2026)
+1. **Risk basis:** left to Claude. Decided: points gap per remaining GW to the next rank tier, with thresholds 0 and 3 (§3.7). It gets recalibrated from the scorecard after GW22.
+2. **Push for everyone:** approved. Opt-in subscriptions are stored in Cloudflare KV, deleted on unsubscribe, and are the only per-user data on our side.
+3. **Command Center:** archive (read-only) after P3. Every tab not yet in the app is tracked in `docs/BACKLOG.md`.
+4. **Language:** FINAL CALL and the whole app follow the browser language by default (Arabic → Egyptian Arabic, otherwise English). There is a visible switch that is remembered per browser; it builds on the existing `fr-lang` toggle.
