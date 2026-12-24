@@ -200,7 +200,7 @@ function renderPlan(P){const pl=P.plan||{moves:[]},L=(pl.lineups||[])[0]||P.line
  // 4 chip
  const C=(P.chips||{}).chips||[],now=activeChipNow(P),sched=(P.chips||{}).schedule||[];
  const schedLine=sched.length&&C.some(c=>c.verdict==='use_before_expiry')?`<div class="small" style="margin:6px 0;display:flex;flex-wrap:wrap;gap:5px">${sched.map(s=>`<span class="tag ${s.gw===P.gws[0]?'ok':''}">GW${s.gw}: ${esc(s.name)} (+${f1(s.value)})</span>`).join('')}</div>`:'';
- $('#s-chip').innerHTML=`<div class="big-line">${now?t('chipUse',{c:now.name}):t('chipNone')}</div>`+schedLine+C.filter(c=>c.available).map(c=>`<div class="row small"><span>${esc(c.name)}</span><span>${t('verdict_'+c.verdict)}${c.best_gw?` · GW${c.best_gw}`:''}</span></div>`).join('')+`<button class="btn sec" data-go="planner:chips">${t('chipDetail')}</button>`;
+ $('#s-chip').innerHTML=`<div class="big-line">${now?t('chipUse',{c:now.name}):t('chipNone')}</div>`+schedLine+C.filter(c=>c.available).map(c=>`<div class="row small"><span>${esc(c.name)}</span><span>${t('verdict_'+c.verdict,{g:c.planned_gw,e:c.expires_gw})}${!c.planned_gw&&c.best_gw?` · GW${c.best_gw}`:''}</span></div>`).join('')+`<button class="btn sec" data-go="planner:chips">${t('chipDetail')}</button>`;
  const fl=P.players.filter(p=>p.mine&&p.st!=='a');
  $('#flags').innerHTML=fl.length?fl.map(p=>`<div class="row"><span><b>${esc(p.n)}</b> <span class="mute small">${esc(p.t)}</span><br><span class="mute small">${esc(p.news)}</span></span><span class="pill warn num">${p.st}${p.ch!=null?' '+p.ch+'%':''}</span></div>`).join(''):`<div class="ok">${t('allFit')}</div>`}
 
@@ -230,11 +230,11 @@ function renderChips(P){const CP=P.chips;if(!CP){$('#chips-body').innerHTML=`<di
  const sched=CP.schedule||[];
  const schedCard=sched.length?`<div class="card"><div class="small mute" style="margin-bottom:6px">1-Chip / GW Optimal Half Schedule</div><div style="display:flex;flex-wrap:wrap;gap:6px">${sched.map(s=>`<span class="tag ${s.gw===P.gws[0]?'ok':'warn'}"><b>GW${s.gw}</b>: ${esc(s.name)} (+${f1(s.value)} xP)</span>`).join('')}</div></div>`:'';
  $('#chips-body').innerHTML=schedCard+CP.chips.map(c=>{const ser=c.series||[],mx=Math.max(c.threshold*1.3,...ser.map(x=>x.value||0),1);
-  const bars=ser.map(x=>`<div class="cb"><div class="cbv num">${f1(x.value)}</div><div class="cbb"><i style="height:${Math.max(2,x.value/mx*100)}%" class="${x.value>=c.threshold?'hot':''}"></i><em style="bottom:${c.threshold/mx*100}%"></em></div><div class="cbl num">GW${x.gw}</div></div>`).join('');
+  const bars=ser.map(x=>`<div class="cb${x.next_set?' ns':''}" title="${x.next_set?t('chipNextSet'):''}"><div class="cbv num">${f1(x.value)}</div><div class="cbb"><i style="height:${Math.max(2,x.value/mx*100)}%" class="${x.value>=c.threshold?'hot':''}"></i><em style="bottom:${c.threshold/mx*100}%"></em></div><div class="cbl num">GW${x.gw}</div></div>`).join('');
   const who=c.chip==='3xc'&&ser.length?' · '+ser.map(x=>D.byId[x.who]?D.byId[x.who].n:'').filter((v,i,a)=>a.indexOf(v)===i).join('/'):'';
-  return `<div class="card"><h2>${esc(c.name)}<span class="pill ${c.verdict==='use_now'||c.verdict==='use_before_expiry'?'ok':''}">${t('verdict_'+c.verdict)}</span></h2>
+  return `<div class="card"><h2>${esc(c.name)}<span class="pill ${c.verdict==='use_now'||c.verdict==='use_before_expiry'?'ok':c.verdict==='planned'?'warn':''}">${t('verdict_'+c.verdict,{g:c.planned_gw,e:c.expires_gw})}</span></h2>
   <div class="small mute">${c.available?t('chipAvail'):t('chipUsed',{g:c.used_gw})} · ${t('chipExp',{g:c.expires_gw,n:c.gws_left_in_half})}</div>
-  ${c.available?`<div class="chart">${bars}</div><div class="small">${t('chipBest',{g:c.best_gw,v:f1(c.chip==='wildcard'?c.value_now:Math.max(...ser.map(x=>x.value)))})}${who} · ${t('chipThr',{t:c.threshold})}</div><div class="small mute">${t('chipWhy_'+c.chip,{m:c.moves??''})}</div>`:''}</div>`}).join('')+`<p class="small mute">${t('chipNote')}</p>`}
+  ${c.available?`<div class="chart">${bars}</div><div class="small">${(()=>{const pl=sched.find(x=>x.chip===c.chip);return pl?t('chipPlanTxt',{g:pl.gw,v:f1(pl.value),w:pl.note==='on the wildcard squad'?t('chipOnWc'):''})+' · ':''})()}${t('chipBest',{g:c.best_gw,v:f1(c.best_value!=null?c.best_value:Math.max(...ser.map(x=>x.value)))})}${who} · ${t('chipThr',{t:c.threshold})}</div><div class="small mute">${t('chipWhy_'+c.chip,{m:c.moves??''})}</div>`:''}</div>`}).join('')+`<p class="small mute">${t('chipNote')}</p>`}
 
 function renderMore(P){const pl=P.plan||{},LS=(pl.lineups&&pl.lineups.length?pl.lineups:P.lineups);
  $('#gw-chips').innerHTML=P.gws.map((g,i)=>`<button class="${i===gwi?'on':''}" data-i="${i}">GW${g}</button>`).join('');

@@ -533,34 +533,60 @@ def plan_transfers(squad, players, proj, bank, sell, ft, weights, roll_value=1.5
 
 
 def budget_xi(players, proj, k, budget, max_club=3):
-    """Best XI under a money limit (greedy downgrade from the unconstrained best XI)."""
+    """Best XI under a money limit: greedy downgrade from the unconstrained best XI, then a greedy
+    upgrade pass that spends what is left. Swaps are scored on XI value including the captain
+    (best player counted twice), so a premium captain is not sold just to save money that then
+    goes unspent."""
     d = dream_team(players, proj, k)
     if not d:
         return None
     xi = list(d["xi"])
+    xp = lambda i: proj[i]["b"][k] if i in proj and len(proj[i]["b"]) > k else 0.0
     cost = lambda ids: sum(players[i]["cost"] for i in ids)
-    guard = 0
-    while cost(xi) > budget + 1e-9 and guard < 40:
-        guard += 1
+    val = lambda ids: sum(xp(i) for i in ids) + max(xp(i) for i in ids)
+    pool = {}
+    for pos in (1, 2, 3, 4):
+        c = [i for i, p in players.items() if p["pos"] == pos and i in proj and p["status"] not in ("u", "n")]
+        pool[pos] = sorted(c, key=lambda i: -xp(i))[:80]
+
+    def swaps(cond):
         tc = {}
         for x in xi:
             tc[players[x]["team"]] = tc.get(players[x]["team"], 0) + 1
-        best = None
+        base = val(xi)
         for o in xi:
-            for i, p in players.items():
-                if i in xi or i not in proj or p["pos"] != players[o]["pos"] or p["cost"] >= players[o]["cost"]:
+            po = players[o]
+            for i in pool[po["pos"]]:
+                p = players[i]
+                if i in xi or not cond(po, p):
                     continue
-                if p["status"] in ("u", "n") or (p["team"] != players[o]["team"] and tc.get(p["team"], 0) >= 3):
+                if p["team"] != po["team"] and tc.get(p["team"], 0) >= max_club:
                     continue
-                loss = proj[o]["b"][k] - proj[i]["b"][k]
-                save = players[o]["cost"] - p["cost"]
-                r = loss / save
-                if best is None or r < best[0]:
-                    best = (r, o, i)
+                nxi = [x for x in xi if x != o] + [i]
+                yield o, i, val(nxi) - base, po["cost"] - p["cost"]
+
+    guard = 0
+    while cost(xi) > budget + 1e-9 and guard < 40:
+        guard += 1
+        best = None
+        for o, i, dv, save in swaps(lambda po, p: p["cost"] < po["cost"]):
+            r = -dv / save
+            if best is None or r < best[0]:
+                best = (r, o, i)
         if not best:
             break
-        _, o, i = best
-        xi = [x for x in xi if x != o] + [i]
+        xi = [x for x in xi if x != best[1]] + [best[2]]
+    guard = 0
+    while cost(xi) <= budget + 1e-9 and guard < 40:
+        guard += 1
+        left = budget - cost(xi)
+        best = None
+        for o, i, dv, save in swaps(lambda po, p: p["cost"] - po["cost"] <= left + 1e-9):
+            if dv > 1e-6 and (best is None or dv > best[0]):
+                best = (dv, o, i)
+        if not best:
+            break
+        xi = [x for x in xi if x != best[1]] + [best[2]]
     cap = max(xi, key=lambda i: proj[i]["b"][k])
     return {"xi": xi, "captain": cap, "xp": round(sum(proj[i]["b"][k] for i in xi) + proj[cap]["b"][k], 2),
             "cost": round(cost(xi), 1)}
@@ -601,51 +627,63 @@ def wildcard_squad(squad, players, proj, funds, weights):
     return {"gain": round(gain, 2), "changes": sorted(set(new) - set(squad)), "squad": new, "cost": round(total_cost, 1)}
 
 
-def schedule_chips(chip_rows, gws_in_half):
-    """Assign each unused chip in the current half to a distinct GW (1 chip/GW max, use-it-or-lose-it).
+def schedule_chips(chip_rows, gws_in_half, after_wc=None, half_end=None, thresholds=None):
+    """Plan the unused chips of the current half: 1 chip per GW, only GWs inside the half.
 
-    Maximizes total projected chip gain across remaining GWs in the half and adds a slight
-    preference against placing Free Hit on GW19 (so the second-half FH is not locked out in GW20).
+    A chip is either placed on a projected GW (worth its projected gain) or held (worth its threshold,
+    the typical value of a good later use). Chips are forced into the projected window only when the
+    GWs left after it cannot hold them all (use-it-or-lose-it). `after_wc[(chip, wc_gw, gw)]` gives
+    Bench Boost / Triple Captain values on the wildcard squad when placed after the wildcard.
+    Free Hit on GW19 gets a small penalty (it locks FH2 in GW20).
     """
-    from itertools import permutations
+    from itertools import product
+    after_wc = after_wc or {}
+    thresholds = thresholds or {"3xc": 9.0, "bboost": 10.0, "freehit": 12.0, "wildcard": 15.0}
     avail = [r for r in chip_rows if r.get("available")]
     if not avail or not gws_in_half:
         return []
-    slots = list(gws_in_half[:max(len(avail), min(len(gws_in_half), 5))])
+    slots = list(gws_in_half[:5])
+    beyond = max(0, (half_end if half_end is not None else slots[-1]) - slots[-1])
+    must = max(0, len(avail) - beyond)
     gains = {}
     for r in avail:
         c = r["chip"]
         smap = {x["gw"]: float(x.get("value") or 0.0) for x in r.get("series", [])}
-        base = float(r.get("value_now") or 0.0)
         for g in slots:
-            val = smap.get(g, base if c == "wildcard" else 0.0)
-            # Slight tie-break penalty for FH on GW19 (blocks FH2 in GW20)
-            if c == "freehit" and g == 19:
-                val -= 0.25
-            gains[(c, g)] = val
-    n_assign = min(len(avail), len(slots))
-    # Limit brute-force permutations to <= 4 chips and <= 5 slots (at most 120 perms)
+            gains[(c, g)] = smap.get(g, 0.0) - (0.25 if c == "freehit" and g == 19 else 0.0)
+    chips = [r["chip"] for r in avail]
     best = None
-    for chip_perm in permutations([r["chip"] for r in avail], n_assign):
-        for gw_combo in permutations(slots, n_assign):
-            if len(set(gw_combo)) < n_assign:
-                continue
-            score = sum(gains[(c, g)] for c, g in zip(chip_perm, gw_combo))
-            if best is None or score > best[0]:
-                best = (score, sorted(zip(gw_combo, chip_perm)))
+    for combo in product([None] + slots, repeat=len(chips)):
+        placed = [(c, g) for c, g in zip(chips, combo) if g is not None]
+        gs = [g for _, g in placed]
+        if len(set(gs)) < len(gs) or len(placed) < must:
+            continue
+        w = dict(placed).get("wildcard")
+        score = 0.0
+        for c, g in zip(chips, combo):
+            if g is None:
+                score += thresholds.get(c, 0.0)
+            elif w is not None and g > w and (c, w, g) in after_wc:
+                score += after_wc[(c, w, g)]
+            else:
+                score += gains[(c, g)]
+        if best is None or score > best[0] + 1e-9:
+            best = (score, sorted((g, c) for c, g in placed), w)
     if not best:
         return []
     out = []
     by_chip = {r["chip"]: r for r in avail}
+    w = best[2]
     for g, c in best[1]:
         r = by_chip[c]
         smap = {x["gw"]: float(x.get("value") or 0.0) for x in r.get("series", [])}
+        on_wc = w is not None and g > w and (c, w, g) in after_wc
         out.append({
-            "gw": g,
-            "chip": c,
-            "name": CHIP_NAMES.get(c, c),
-            "value": round(smap.get(g, float(r.get("value_now") or 0.0)), 2),
-            "note": "FH1 on GW19 locks FH2 until GW21" if (c == "freehit" and g == 19) else None,
+            "gw": g, "chip": c, "name": CHIP_NAMES.get(c, c),
+            "value": round(after_wc[(c, w, g)] if on_wc else smap.get(g, 0.0), 2),
+            "forced": must > 0,
+            "note": ("on the wildcard squad" if on_wc else
+                     "FH1 on GW19 locks FH2 until GW21" if (c == "freehit" and g == 19) else None),
         })
     return out
 
@@ -653,54 +691,92 @@ def schedule_chips(chip_rows, gws_in_half):
 def chips_plan(squad, players, proj, gws, history, bank, sell, weights):
     nxt = gws[0]
     half = (1, 19) if nxt <= 19 else (20, 38)
+    in_half = [g for g in gws if half[0] <= g <= half[1]]
     used = {}
     for c in (history or {}).get("chips", []):
         if half[0] <= c.get("event", 0) <= half[1]:
             used[c["name"]] = c["event"]
     funds = (bank or 0) + sum(sell.get(i, players[i]["cost"]) for i in squad)
+    xpk = lambda k: (lambda i: proj[i]["b"][k] if i in proj else 0.0)
+
+    def bb_tc(ids, k):
+        r = best_xi(ids, players, xpk(k))
+        if not r:
+            return None, None, None
+        return (round(proj[r["captain"]]["b"][k], 2), r["captain"],
+                round(sum(proj[i]["b"][k] for i in r["bench"] if i in proj), 2))
+
     per = {"3xc": [], "bboost": [], "freehit": []}
     for k, g in enumerate(gws):
-        r = best_xi(squad, players, lambda i, k=k: proj[i]["b"][k] if i in proj else 0.0)
-        if not r:
+        tc, who, bb = bb_tc(squad, k)
+        if tc is None:
             continue
-        per["3xc"].append({"gw": g, "value": round(proj[r["captain"]]["b"][k], 2), "who": r["captain"]})
-        per["bboost"].append({"gw": g, "value": round(sum(proj[i]["b"][k] for i in r["bench"] if i in proj), 2)})
+        nxt_set = g > half[1]
+        per["3xc"].append({"gw": g, "value": tc, "who": who, **({"next_set": True} if nxt_set else {})})
+        per["bboost"].append({"gw": g, "value": bb, **({"next_set": True} if nxt_set else {})})
+        r = best_xi(squad, players, xpk(k))
         fh = budget_xi(players, proj, k, funds - 16.5)
-        per["freehit"].append({"gw": g, "value": round((fh["xp"] - r["xp"]) if fh else 0, 2), "xi": fh})
-    wc = wildcard_squad(squad, players, proj, funds, weights)
+        per["freehit"].append({"gw": g, "value": round((fh["xp"] - r["xp"]) if fh else 0, 2), "xi": fh,
+                               **({"next_set": True} if nxt_set else {})})
+
+    # Wildcard for every start GW left in the half: gain over the rest of the horizon vs keeping the squad.
+    wc_rows, after_wc = [], {}
+    for k, g in enumerate(gws):
+        if g not in in_half:
+            continue
+        pk = {i: {**r, "b": r["b"][k:]} for i, r in proj.items()}
+        wk = weights[:len(gws) - k]
+        wc = wildcard_squad(squad, players, pk, funds, wk)
+        wc_rows.append({"gw": g, **wc})
+        for j in range(k + 1, len(gws)):
+            if gws[j] not in in_half:
+                break
+            tc, _, bb = bb_tc(wc["squad"], j)
+            if tc is not None:
+                after_wc[("3xc", g, gws[j])] = tc
+                after_wc[("bboost", g, gws[j])] = bb
+    wc0 = wc_rows[0] if wc_rows else {"gain": 0.0, "changes": [], "squad": squad}
+
     thresholds = {"3xc": 9.0, "bboost": 10.0, "freehit": 12.0, "wildcard": 15.0}
     out = []
     gws_left = half[1] - nxt + 1
-    unused_count = sum(1 for c in ("wildcard", "freehit", "bboost", "3xc") if c not in used)
     for c in ("wildcard", "freehit", "bboost", "3xc"):
         row = {"chip": c, "name": CHIP_NAMES[c], "available": c not in used, "used_gw": used.get(c),
                "expires_gw": half[1], "gws_left_in_half": gws_left, "threshold": thresholds[c]}
         if c == "wildcard":
-            row["value_now"] = wc["gain"]
-            row["series"] = [{"gw": nxt, "value": wc["gain"]}]
-            row["best_gw"] = nxt
-            row["moves"] = len(wc["changes"])
-            row["squad"] = wc["squad"]
+            row["value_now"] = wc0["gain"]
+            row["series"] = [{"gw": w["gw"], "value": w["gain"]} for w in wc_rows]
+            row["moves"] = len(wc0["changes"])
+            row["squad"] = wc0["squad"]
         else:
             s = per[c]
-            b = max(s, key=lambda x: x["value"]) if s else None
-            row["series"] = [{"gw": x["gw"], "value": x["value"], **({"who": x["who"]} if "who" in x else {})} for x in s]
+            row["series"] = [{k2: v for k2, v in x.items() if k2 != "xi"} for x in s]
             row["value_now"] = s[0]["value"] if s else None
-            row["best_gw"] = b["gw"] if b else None
+        # best GW only among GWs before the chip expires (later GWs belong to the next set)
+        cand = [x for x in row["series"] if x["gw"] in in_half]
+        b = max(cand, key=lambda x: x["value"]) if cand else None
+        row["best_gw"] = b["gw"] if b else None
+        row["best_value"] = b["value"] if b else None
+        out.append(row)
+
+    sched = schedule_chips(out, in_half, after_wc, half_end=half[1], thresholds=thresholds)
+    planned = {x["chip"]: x for x in sched}
+    for row in out:
+        c = row["chip"]
+        p = planned.get(c)
+        row["planned_gw"] = p["gw"] if p else None
         if not row["available"]:
             row["verdict"] = "used"
-        elif row["best_gw"] == nxt and (row["value_now"] or 0) >= thresholds[c]:
-            row["verdict"] = "use_now"
-        elif row["available"] and (gws_left <= 2 or unused_count >= gws_left):
-            row["verdict"] = "use_before_expiry"
+        elif p and p["gw"] == nxt:
+            row["verdict"] = "use_now" if p["value"] >= thresholds[c] else "use_before_expiry"
+        elif p:
+            row["verdict"] = "planned"
         else:
             row["verdict"] = "hold"
-        out.append(row)
-    gws_in_half = [g for g in gws if half[0] <= g <= half[1]]
-    sched = schedule_chips(out, gws_in_half)
     return {"half": half, "horizon_last_gw": gws[-1], "chips": out, "schedule": sched,
             "rules": "2026/27: 2 sets of 4 chips (GW1-19 & GW20-38), 1 chip/GW max, unused chips expire, no consecutive Free Hits.",
-            "note": "Values are model xP gains within the projected horizon only; doubles/blanks beyond it are not known yet."}
+            "note": "Values are model xP gains within the projected horizon only; doubles/blanks beyond it are not known yet. "
+                    "GWs after the half are shown for reference (next set) and never chosen as best GW."}
 
 
 def scenario(name, xi, players, proj, sims, mine, captain=None, k=0):

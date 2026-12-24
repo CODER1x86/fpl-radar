@@ -256,3 +256,4 @@ body.pi-on{overflow:hidden}
 .pi-acts{display:flex;gap:8px;margin-top:16px}.pi-acts .mini{flex:1;padding:10px}
 [data-pid]{cursor:pointer}
 .pi-head .ch-x{color:var(--ink);background:var(--chip);border-radius:99px;width:32px;height:32px;flex:0 0 32px}
+.cb.ns{opacity:.4}.cb.ns .cbl:after{content:" ·2";font-size:9px}

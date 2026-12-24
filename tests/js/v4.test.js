@@ -113,3 +113,39 @@ test('INSPECTOR.model builds fixtures, xP bars, set pieces and signal labels', (
   assert.match(INSPECTOR.sigLabel('short_rest_60h', 'ar'), /60/);
   assert.equal(INSPECTOR.model(null), null);
 });
+
+// ---- chip planner regressions (best GW past expiry, wildcard carry, WC -> BB order) --------------
+test('chipsPlan never picks a best GW after the half and aligns verdicts with the schedule', () => {
+  const P = {}; let id = 1;
+  const add = (posn, team, c, b) => { P[id] = { id, posn, pos: ['', 'GKP', 'DEF', 'MID', 'FWD'][posn], team, t: 'T' + team, c, st: 'a', b }; return id++; };
+  const sq = [add(1, 1, 4.5, [3, 3, 3, 3, 3]), add(1, 2, 4, [1, 1, 1, 1, 1])];
+  for (let k = 0; k < 5; k++) sq.push(add(2, 3 + k, 4.5, [3, 3, 3, 3, 3]));
+  for (let k = 0; k < 5; k++) sq.push(add(3, 8 + k, 6, [4, 4, 4, 4, 4]));
+  for (let k = 0; k < 2; k++) sq.push(add(4, 13 + k, 7, [4, 4, 4, 4, 4]));
+  const star = add(4, 15, 15, [9, 9, 9, 20, 20]); sq.push(star);
+  for (let k = 0; k < 6; k++) { add(1, 16, 4, [2, 2, 2, 2, 2]); add(2, 17, 4, [2, 2, 2, 2, 2]); add(3, 18, 4.5, [2, 2, 2, 2, 2]); add(4, 19, 4.5, [2, 2, 2, 2, 2]); }
+  const sell = Object.fromEntries(sq.map(i => [i, P[i].c]));
+  const c = FREngine.chipsPlan(sq, P, [17, 18, 19, 20, 21], { chips: [] }, 0.5, sell, [1, 0.9, 0.8, 0.7, 0.6]);
+  for (const r of c.chips) { if (r.best_gw != null) assert.ok(r.best_gw <= 19, r.chip); }
+  const wc = c.chips.find(r => r.chip === 'wildcard');
+  assert.deepEqual(wc.series.map(x => x.gw), [17, 18, 19]);
+  const planned = Object.fromEntries(c.schedule.map(s => [s.chip, s.gw]));
+  for (const r of c.chips) {
+    if (planned[r.chip] === 17) assert.ok(['use_now', 'use_before_expiry'].includes(r.verdict));
+    else if (planned[r.chip]) assert.equal(r.verdict, 'planned');
+  }
+});
+test('scheduleChips uses wildcard-squad values for chips placed after the wildcard', () => {
+  const rows = [{ chip: 'wildcard', available: true, series: [{ gw: 17, value: 2 }, { gw: 18, value: 2 }] },
+    { chip: 'bboost', available: true, series: [{ gw: 17, value: 4 }, { gw: 18, value: 4 }] }];
+  const s = FREngine.scheduleChips(rows, [17, 18], { 'bboost|17|18': 9 });
+  assert.deepEqual(s.map(x => [x.gw, x.chip]), [[17, 'wildcard'], [18, 'bboost']]);
+  assert.equal(s[1].value, 9);
+});
+test('scheduleChips holds low-value chips when plenty of GWs remain, forces them at the end of the half', () => {
+  const rows = [{ chip: 'bboost', available: true, series: [8, 9, 10, 11, 12].map(g => ({ gw: g, value: 6 })) },
+    { chip: '3xc', available: true, series: [8, 9, 10, 11, 12].map(g => ({ gw: g, value: g === 10 ? 11 : 6 })) }];
+  assert.deepEqual(FREngine.scheduleChips(rows, [8, 9, 10, 11, 12], {}, 19).map(x => [x.gw, x.chip]), [[10, '3xc']]);
+  const s = FREngine.scheduleChips(rows, [17, 18, 19], {}, 19);
+  assert.equal(s.length, 2); assert.ok(s.every(x => x.forced));
+});

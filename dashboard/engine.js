@@ -133,20 +133,28 @@
     if (!best) return null; const cap = best[1].reduce((a, b) => xp(b) > xp(a) ? b : a);
     return { xi: best[1], formation: best[2], captain: cap, xp: +(best[0] + xp(cap)).toFixed(2) };
   }
+  // Best XI under a money limit: downgrade from the dream XI, then spend what is left with upgrades.
+  // Swaps are scored on XI value incl. the captain (best player counted twice) — mirrors wc/model.py.
   function budgetXI(P, k, budget) {
-    const d = dreamTeam(P, k); if (!d) return null; let xi = d.xi.slice(), guard = 0;
-    const cost = ids => ids.reduce((s, i) => s + P[i].c, 0);
-    while (cost(xi) > budget + 1e-9 && guard++ < 40) {
-      const tc = {}; xi.forEach(x => tc[P[x].team] = (tc[P[x].team] || 0) + 1); let best = null;
-      for (const o of xi) for (const p of Object.values(P)) {
-        if (xi.includes(p.id) || p.posn !== P[o].posn || p.c >= P[o].c || ['u', 'n'].includes(p.st)) continue;
-        if (p.team !== P[o].team && (tc[p.team] || 0) >= 3) continue;
-        const r = (P[o].b[k] - p.b[k]) / (P[o].c - p.c); if (!best || r < best[0]) best = [r, o, p.id];
-      }
-      if (!best) break; xi = xi.filter(x => x !== best[1]).concat(best[2]);
-    }
-    const cap = xi.reduce((a, b) => P[b].b[k] > P[a].b[k] ? b : a);
-    return { xi, captain: cap, xp: +(xi.reduce((s, i) => s + P[i].b[k], 0) + P[cap].b[k]).toFixed(2), cost: +cost(xi).toFixed(1) };
+    const d = dreamTeam(P, k); if (!d) return null; let xi = d.xi.slice();
+    const xp = i => (P[i] && P[i].b[k]) || 0, cost = ids => ids.reduce((s, i) => s + P[i].c, 0);
+    const val = ids => ids.reduce((s, i) => s + xp(i), 0) + Math.max(...ids.map(xp));
+    const pool = {}; for (const q of [1, 2, 3, 4]) pool[q] = Object.values(P).filter(p => p.posn === q && !['u', 'n'].includes(p.st)).sort((a, b) => xp(b.id) - xp(a.id)).slice(0, 80).map(p => p.id);
+    const swaps = cond => { const tc = {}; xi.forEach(x => tc[P[x].team] = (tc[P[x].team] || 0) + 1); const base = val(xi), out = [];
+      for (const o of xi) for (const i of pool[P[o].posn]) { if (xi.includes(i) || !cond(P[o], P[i])) continue;
+        if (P[i].team !== P[o].team && (tc[P[i].team] || 0) >= 3) continue;
+        out.push([o, i, val(xi.filter(x => x !== o).concat(i)) - base, P[o].c - P[i].c]); }
+      return out; };
+    let guard = 0;
+    while (cost(xi) > budget + 1e-9 && guard++ < 40) { let best = null;
+      for (const [o, i, dv, save] of swaps((po, p) => p.c < po.c)) { const r = -dv / save; if (!best || r < best[0]) best = [r, o, i]; }
+      if (!best) break; xi = xi.filter(x => x !== best[1]).concat(best[2]); }
+    guard = 0;
+    while (cost(xi) <= budget + 1e-9 && guard++ < 40) { const left = budget - cost(xi); let best = null;
+      for (const [o, i, dv] of swaps((po, p) => p.c - po.c <= left + 1e-9)) if (dv > 1e-6 && (!best || dv > best[0])) best = [dv, o, i];
+      if (!best) break; xi = xi.filter(x => x !== best[1]).concat(best[2]); }
+    const cap = xi.reduce((a, b) => xp(b) > xp(a) ? b : a);
+    return { xi, captain: cap, xp: +(xi.reduce((s, i) => s + xp(i), 0) + xp(cap)).toFixed(2), cost: +cost(xi).toFixed(1) };
   }
   // normal approximation of a lineup's GW points from per-player mean and spread
   function dist(xi, cap, P, k = 0) {
@@ -177,74 +185,82 @@
     }
     return { out, est };
   }
-  function scheduleChips(chipRows, gwsInHalf) {
+  // 1 chip per GW, use-it-or-lose-it, only GWs inside the half. afterWc['chip|wcGw|gw'] = BB/TC value on the
+  // wildcard squad, used when that chip comes after the wildcard (so Wildcard -> Bench Boost is preferred).
+  // Mirrors wc/model.py schedule_chips: place a chip (projected gain) or hold it (worth its threshold);
+  // chips are forced into the projected window only when the GWs after it cannot hold them all.
+  function scheduleChips(chipRows, gwsInHalf, afterWc = {}, halfEnd = null, TH = null) {
+    TH = TH || { '3xc': 9, bboost: 10, freehit: 12, wildcard: 15 };
     const avail = (chipRows || []).filter(r => r && r.available);
     if (!avail.length || !gwsInHalf.length) return [];
-    const slots = gwsInHalf.slice(0, Math.max(avail.length, Math.min(gwsInHalf.length, 5)));
+    const slots = gwsInHalf.slice(0, 5), last = slots[slots.length - 1];
+    const beyond = Math.max(0, (halfEnd ?? last) - last), must = Math.max(0, avail.length - beyond);
     const gains = {};
-    for (const r of avail) {
-      const smap = {}; (r.series || []).forEach(x => smap[x.gw] = +(x.value || 0));
-      const base = +(r.value_now || 0);
-      for (const g of slots) {
-        let val = smap[g] != null ? smap[g] : (r.chip === 'wildcard' ? base : 0);
-        if (r.chip === 'freehit' && g === 19) val -= 0.25; // keep FH2 unlocked at GW20
-        gains[`${r.chip}:${g}`] = val;
-      }
-    }
-    const nAssign = Math.min(avail.length, slots.length);
-    const perms = (arr, k) => {
-      if (k === 0) return [[]];
-      const out = [];
-      for (let i = 0; i < arr.length; i++) {
-        const rest = arr.slice(0, i).concat(arr.slice(i + 1));
-        for (const p of perms(rest, k - 1)) out.push([arr[i], ...p]);
-      }
-      return out;
-    };
-    const cPerms = perms(avail.map(r => r.chip), nAssign), gPerms = perms(slots, nAssign);
+    for (const r of avail) { const smap = {}; (r.series || []).forEach(x => smap[x.gw] = +(x.value || 0));
+      for (const g of slots) gains[`${r.chip}:${g}`] = (smap[g] ?? 0) - (r.chip === 'freehit' && g === 19 ? 0.25 : 0); }
+    const chips = avail.map(r => r.chip), opts = [null, ...slots];
     let best = null;
-    for (const cp of cPerms) {
-      for (const gp of gPerms) {
+    const rec = (k, combo) => {
+      if (k === chips.length) {
+        const placed = chips.map((c, i) => [c, combo[i]]).filter(x => x[1] != null), gs = placed.map(x => x[1]);
+        if (new Set(gs).size < gs.length || placed.length < must) return;
+        const w = (placed.find(x => x[0] === 'wildcard') || [])[1];
         let score = 0;
-        for (let idx = 0; idx < nAssign; idx++) score += gains[`${cp[idx]}:${gp[idx]}`] || 0;
-        if (!best || score > best.score) best = { score, pairs: gp.map((g, idx) => [g, cp[idx]]).sort((a, b) => a[0] - b[0]) };
+        chips.forEach((c, i) => { const g = combo[i];
+          score += g == null ? (TH[c] || 0) : (w != null && g > w && afterWc[`${c}|${w}|${g}`] != null) ? afterWc[`${c}|${w}|${g}`] : gains[`${c}:${g}`]; });
+        if (!best || score > best.score + 1e-9) best = { score, w, pairs: placed.map(([c, g]) => [g, c]).sort((a, b) => a[0] - b[0]) };
+        return;
       }
-    }
+      for (const o of opts) rec(k + 1, combo.concat([o]));
+    };
+    rec(0, []);
     if (!best) return [];
     const byChip = Object.fromEntries(avail.map(r => [r.chip, r]));
     return best.pairs.map(([g, c]) => {
       const r = byChip[c], smap = {}; (r.series || []).forEach(x => smap[x.gw] = +(x.value || 0));
-      return { gw: g, chip: c, name: r.name, value: +(smap[g] != null ? smap[g] : +(r.value_now || 0)).toFixed(2),
-        note: c === 'freehit' && g === 19 ? 'FH1 on GW19 locks FH2 until GW21' : null };
+      const onWc = best.w != null && g > best.w && afterWc[`${c}|${best.w}|${g}`] != null;
+      return { gw: g, chip: c, name: r.name, value: +(onWc ? afterWc[`${c}|${best.w}|${g}`] : (smap[g] ?? 0)).toFixed(2), forced: must > 0,
+        note: onWc ? 'on the wildcard squad' : c === 'freehit' && g === 19 ? 'FH1 on GW19 locks FH2 until GW21' : null };
     });
   }
+  function wildcardSquad(squad, P, funds, W, k0 = 0) { // same approximation as wc/model.py, horizon from GW index k0
+    const Wk = W.slice(0, W.length - k0), pseudo = {};
+    Object.values(P).forEach(p => pseudo[p.id] = { ...p, b: [Wk.reduce((s, w, j) => s + w * (p.b[k0 + j] || 0), 0)] });
+    const wxi = budgetXI(pseudo, 0, funds - 16.5); if (!wxi) return { gain: 0, squad, moves: 0 };
+    const have = { 1: 0, 2: 0, 3: 0, 4: 0 }; wxi.xi.forEach(i => have[P[i].posn]++); const need = { 1: 2 - have[1], 2: 5 - have[2], 3: 5 - have[3], 4: 3 - have[4] };
+    const tc = {}; wxi.xi.forEach(i => tc[P[i].team] = (tc[P[i].team] || 0) + 1); const bench = [];
+    for (const q of [1, 2, 3, 4]) { let n = need[q]; for (const p of Object.values(P).filter(p => p.posn === q && p.st === 'a' && !wxi.xi.includes(p.id) && (p.b || []).some(x => x > 0)).sort((a, b) => a.c - b.c || (pseudo[b.id].b[0] - pseudo[a.id].b[0]))) { if (n <= 0) break; if ((tc[p.team] || 0) < 3) { bench.push(p.id); tc[p.team] = (tc[p.team] || 0) + 1; n--; } } }
+    const nw = wxi.xi.concat(bench); if (nw.length !== 15 || nw.reduce((s, i) => s + P[i].c, 0) > funds + 1e-9) return { gain: 0, squad, moves: 0 };
+    const wv = (ids) => Wk.reduce((s, w, j) => { const r = bestXI(ids, P, k0 + j); return s + w * (r ? r.xp : 0); }, 0);
+    return { gain: +(wv(nw) - wv(squad)).toFixed(2), squad: nw, moves: nw.filter(i => !squad.includes(i)).length };
+  }
   function chipsPlan(squad, P, gws, history, bank, sell, W) {
-    const nxt = gws[0], half = nxt <= 19 ? [1, 19] : [20, 38], used = {};
+    const nxt = gws[0], half = nxt <= 19 ? [1, 19] : [20, 38], used = {}, inHalf = gws.filter(g => g >= half[0] && g <= half[1]);
     (history && history.chips || []).forEach(c => { if (c.event >= half[0] && c.event <= half[1]) used[c.name] = c.event; });
     const funds = (bank || 0) + squad.reduce((s, i) => s + (sell[i] ?? (P[i] ? P[i].c : 0)), 0);
-    const per = { '3xc': [], bboost: [], freehit: [] };
-    gws.forEach((g, k) => { const r = bestXI(squad, P, k); if (!r) return;
-      per['3xc'].push({ gw: g, value: +P[r.captain].b[k].toFixed(2), who: r.captain });
-      per.bboost.push({ gw: g, value: +r.bench.reduce((s, i) => s + (P[i] ? P[i].b[k] : 0), 0).toFixed(2) });
-      const fh = budgetXI(P, k, funds - 16.5); per.freehit.push({ gw: g, value: +((fh ? fh.xp : 0) - r.xp).toFixed(2) }); });
-    // wildcard: best weighted-horizon XI under budget + cheapest bench (same approximation as the server)
-    const pseudo = {}; Object.values(P).forEach(p => pseudo[p.id] = { ...p, b: [W.reduce((s, w, k) => s + w * (p.b[k] || 0), 0)] });
-    const wxi = budgetXI(pseudo, 0, funds - 16.5); let wcGain = 0, wcN = 0;
-    if (wxi) { const have = { 1: 0, 2: 0, 3: 0, 4: 0 }; wxi.xi.forEach(i => have[P[i].posn]++); const need = { 1: 2 - have[1], 2: 5 - have[2], 3: 5 - have[3], 4: 3 - have[4] };
-      const tc = {}; wxi.xi.forEach(i => tc[P[i].team] = (tc[P[i].team] || 0) + 1); const bench = [];
-      for (const q of [1, 2, 3, 4]) { let n = need[q]; for (const p of Object.values(P).filter(p => p.posn === q && p.st === 'a' && !wxi.xi.includes(p.id)).sort((a, b) => a.c - b.c)) { if (n <= 0) break; if ((tc[p.team] || 0) < 3) { bench.push(p.id); tc[p.team] = (tc[p.team] || 0) + 1; n--; } } }
-      const nw = wxi.xi.concat(bench); if (nw.length === 15 && nw.reduce((s, i) => s + P[i].c, 0) <= funds + 1e-9) { wcGain = +(wval(nw, P, W) - wval(squad, P, W)).toFixed(2); wcN = nw.filter(i => !squad.includes(i)).length; } }
+    const per = { '3xc': [], bboost: [], freehit: [] }, ns = g => g > half[1] ? { next_set: true } : {};
+    const bbtc = (ids, k) => { const r = bestXI(ids, P, k); return r ? { r, tc: +P[r.captain].b[k].toFixed(2), who: r.captain, bb: +r.bench.reduce((s, i) => s + (P[i] ? P[i].b[k] : 0), 0).toFixed(2) } : null; };
+    gws.forEach((g, k) => { const x = bbtc(squad, k); if (!x) return;
+      per['3xc'].push({ gw: g, value: x.tc, who: x.who, ...ns(g) }); per.bboost.push({ gw: g, value: x.bb, ...ns(g) });
+      const fh = budgetXI(P, k, funds - 16.5); per.freehit.push({ gw: g, value: +((fh ? fh.xp : 0) - x.r.xp).toFixed(2), ...ns(g) }); });
+    const wcRows = [], afterWc = {};
+    gws.forEach((g, k) => { if (!inHalf.includes(g)) return; const wc = wildcardSquad(squad, P, funds, W, k); wcRows.push({ gw: g, ...wc });
+      for (let j = k + 1; j < gws.length && inHalf.includes(gws[j]); j++) { const x = bbtc(wc.squad, j); if (x) { afterWc[`3xc|${g}|${gws[j]}`] = x.tc; afterWc[`bboost|${g}|${gws[j]}`] = x.bb; } } });
+    const wc0 = wcRows[0] || { gain: 0, moves: 0 };
     const TH = { '3xc': 9, bboost: 10, freehit: 12, wildcard: 15 }, NAMES = { wildcard: 'Wildcard', freehit: 'Free Hit', bboost: 'Bench Boost', '3xc': 'Triple Captain' };
-    const gwsLeft = half[1] - nxt + 1, unusedCount = ['wildcard', 'freehit', 'bboost', '3xc'].filter(c => !(c in used)).length;
+    const gwsLeft = half[1] - nxt + 1;
     const chips = ['wildcard', 'freehit', 'bboost', '3xc'].map(c => {
       const row = { chip: c, name: NAMES[c], available: !(c in used), used_gw: used[c], expires_gw: half[1], gws_left_in_half: gwsLeft, threshold: TH[c] };
-      if (c === 'wildcard') Object.assign(row, { value_now: wcGain, series: [{ gw: nxt, value: wcGain }], best_gw: nxt, moves: wcN });
-      else { const s = per[c], b = s.reduce((a, x) => !a || x.value > a.value ? x : a, null); Object.assign(row, { series: s, value_now: s[0] ? s[0].value : null, best_gw: b ? b.gw : null }); }
-      row.verdict = !row.available ? 'used' : (row.best_gw === nxt && (row.value_now || 0) >= TH[c]) ? 'use_now' : (gwsLeft <= 2 || unusedCount >= gwsLeft ? 'use_before_expiry' : 'hold');
+      if (c === 'wildcard') Object.assign(row, { value_now: wc0.gain, series: wcRows.map(w => ({ gw: w.gw, value: w.gain })), moves: wc0.moves });
+      else Object.assign(row, { series: per[c], value_now: per[c][0] ? per[c][0].value : null });
+      const cand = row.series.filter(x => inHalf.includes(x.gw)), b = cand.reduce((a, x) => !a || x.value > a.value ? x : a, null);
+      row.best_gw = b ? b.gw : null; row.best_value = b ? b.value : null;
       return row;
     });
-    const gwsInHalf = gws.filter(g => g >= half[0] && g <= half[1]);
-    return { half, chips, schedule: scheduleChips(chips, gwsInHalf) };
+    const schedule = scheduleChips(chips, inHalf, afterWc, half[1], TH), planned = Object.fromEntries(schedule.map(x => [x.chip, x]));
+    chips.forEach(row => { const p = planned[row.chip]; row.planned_gw = p ? p.gw : null;
+      row.verdict = !row.available ? 'used' : p && p.gw === nxt ? (p.value >= TH[row.chip] ? 'use_now' : 'use_before_expiry') : p ? 'planned' : 'hold'; });
+    return { half, chips, schedule };
   }
   // Build a projection object with the same shape the UI already renders for the owner's server-side plan.
   function buildForTeam(pj, base, team, done = [], opts = {}) {

@@ -349,7 +349,7 @@ else {
       ...M.own.slice(0, 15).map(p => p.id), ...M.tin.slice(0, 10).map(p => p.id), ...M.tout.slice(0, 10).map(p => p.id)]);
     squad.concat(hitIds).forEach(i => tbl.delete(i));
     const done = (typeof getDone === 'function' ? getDone() : []).map(([o, i]) => `${nm(o)} -> ${nm(i)}`);
-    const C = ((P.chips || {}).chips || []).map(c => `${c.name}: ${c.available ? c.verdict + (c.best_gw ? ' best GW' + c.best_gw : '') : 'used'}`).join('; ');
+    const C = ((P.chips || {}).chips || []).map(c => `${c.name}: ${c.available ? c.verdict + (c.planned_gw ? ' planned GW' + c.planned_gw : '') + (c.best_gw ? ' (best single GW' + c.best_gw + ', expires after GW' + c.expires_gw + ')' : '') : 'used'}`).join('; ');
     const G = D.gw || {}, ms = Date.parse(G.next_deadline) - Date.now();
     const mk = (lab, list, v) => `${lab}: ` + list.map(p => `${p.n}${squad.includes(p.id) ? '*' : ''} ${v(p)}`).join(', ');
     let ev = '';

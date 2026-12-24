@@ -13,6 +13,16 @@
 - **Multi-GW beam search (`dashboard/engine.js` `beamPlan`):** per GW chooses roll / 1 move / 2 moves, carries FTs (cap 5), −4 per extra move, width 5, dedupes identical squads; shown on demand in Planner → Transfers ("Multi-GW transfer path"). ~0.2 s on the real 2026/27 squad; on the 23 Dec data it agrees with the greedy plan (Wirtz → Mbeumo now, then roll).
 - **Tests:** `tests/js/v4.test.js` (scheduleChips, consumeSSE, streaming `ask`, sessionOnly storage, beamPlan, INSPECTOR.model) and `tests/test_model_v4.py` (Poisson/normal helpers, teammate and opponent correlation, set-piece extraction). JS 31/31, Python 28/28.
 
+## Chip planner fixes (25 Dec, same branch)
+Bugs found in the live GW17 output (`projections/2026-12-24T1845Z`):
+1. **Best GW after expiry:** Bench Boost / Triple Captain showed "best GW21" although the first set expires after GW19 (GW20–21 belong to the second set). Now `best_gw` only looks inside the half; later GWs are marked `next_set` and drawn faded.
+2. **Wildcard had one value for every GW:** the scheduler reused the GW17 value for GW18/19, so its placement was arbitrary and never considered Wildcard → Bench Boost. Now the wildcard is valued per start GW, and Bench Boost / Triple Captain placed after it use the wildcard squad (`after_wc`).
+3. **Wildcard / Free Hit squads left ~£10m unspent:** `budget_xi` only downgraded (and ignored captaincy), so the GW17 wildcard sold Haaland and spent £90.0m of £99.7m → WC gain looked like +1.0. Now swaps are scored with the captain counted twice and an upgrade pass spends what is left (£99.4m, Haaland kept, gain +3.4).
+4. **Chips forced too early:** with 12 GWs left the planner still crammed all chips into the next 5 GWs and said "use Bench Boost now". Now a chip is held (worth its threshold) unless it beats it, and only forced when the GWs after the projected window cannot hold the remaining chips.
+5. **Contradictory UI:** the card said "use before expiry · best GW21" while Home said "use BB now". Verdicts now follow the schedule: `use_now` / `use_before_expiry` (this GW), `planned` (GW shown), `hold`, `used`.
+
+Result on the 24 Dec 18:45 data (Python and JS identical): **GW17 Wildcard (+3.4) → GW18 Bench Boost on the wildcard squad (+6.0) → GW19 Triple Captain Haaland (+5.5)** = 14.9 xP, vs 14.5 for the old BB17 / WC18 / TC19. Tests: `tests/test_chips_v4.py` + 3 JS tests (JS 34/34, Python 33/33).
+
 ## Next steps
 1. Merge `feat/v4-p1-p2` into `main` (deploys the app and pipeline).
 2. Optional: use `pen` / `cor` / `fk` as small xP inputs in `params()` (now only shown, not modelled).
