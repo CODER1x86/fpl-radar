@@ -1,26 +1,26 @@
 {
- "ts": "2026-12-24T06:33:06Z",
+ "ts": "2026-12-25T06:35:49Z",
  "gw": 17,
  "xi": [
   {
-   "id": 109,
-   "name": "Verbruggen",
+   "id": 1,
+   "name": "Raya",
    "mentions": 2
   },
   {
    "id": 115,
    "name": "De Cuyper",
-   "mentions": 5
+   "mentions": 3
+  },
+  {
+   "id": 362,
+   "name": "Jacquet",
+   "mentions": 3
   },
   {
    "id": 4,
    "name": "Gabriel",
-   "mentions": 4
-  },
-  {
-   "id": 230,
-   "name": "Branthwaite",
-   "mentions": 3
+   "mentions": 2
   },
   {
    "id": 124,
@@ -30,76 +30,61 @@
   {
    "id": 366,
    "name": "Wirtz",
-   "mentions": 4
-  },
-  {
-   "id": 480,
-   "name": "Gibbs-White",
    "mentions": 3
   },
   {
    "id": 426,
    "name": "B.Fernandes",
-   "mentions": 4
+   "mentions": 3
+  },
+  {
+   "id": 40,
+   "name": "Rogers",
+   "mentions": 2
   },
   {
    "id": 411,
    "name": "Haaland",
-   "mentions": 5
+   "mentions": 4
   },
   {
    "id": 106,
    "name": "Thiago",
-   "mentions": 8
+   "mentions": 4
   },
   {
-   "id": 249,
-   "name": "Barry",
-   "mentions": 2
+   "id": 165,
+   "name": "João Pedro",
+   "mentions": 3
   }
  ],
  "captain_id": 411,
- "notes": "8 sources incl. The Scout's GW17 Selection (23 Dec): core Haaland, Thiago (8/8), De Cuyper, Gabriel, Gross, Wirtz, B.Fernandes; captain split Haaland (most sources) vs B.Fernandes (The Scout, BeatFPL) - Maresca hinted Haaland may need rest; model captains De Cuyper and sells Wirtz for Mbeumo (no expert picks Mbeumo).",
+ "notes": "Core across sources: Haaland, Thiago, Groß, De Cuyper, Jacquet, Wirtz; captain split - Haaland (AllAboutFPL, 10/12 elite reveals on FFFix) vs B.Fernandes (The Scout, Beat FPL); Maresca says Haaland needs rest at some point (no date); Thiago on 4 yellows.",
  "sources": [
   {
    "name": "Premier League - Scout Selection: Best Fantasy team for GW17",
-   "url": "https://www.premierleague.com/en/news/4803735/scout-selection-best-fantasy-team-for-gameweek-17",
-   "published": "2026-12-23"
+   "url": "https://www.premierleague.com/en/news/4803735",
+   "published": "2026-12-24"
   },
   {
-   "name": "Fantasy Football Scout - GW17 early Scout Picks (FPL Marc)",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/22/fpl-gameweek-17-early-scout-picks-three-double-ups",
-   "published": "2026-12-22"
+   "name": "Fantasy Football Scout - The Scout Squad GW17",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+   "published": "2026-12-24"
+  },
+  {
+   "name": "AllAboutFPL - GW17 Scout Picks",
+   "url": "https://allaboutfpl.com/2026/12/fpl-gw17-scout-picks-based-on-stats-analysis-and-matchups/",
+   "published": "2026-12-24"
   },
   {
    "name": "Beat FPL - GW17 guide 26/27",
    "url": "https://www.beatfpl.com/guides/fpl-gw17-guide-26-27",
-   "published": "2026-12-21"
+   "published": "2026-12-24"
   },
   {
-   "name": "FPL Copilot - GW17 tips",
-   "url": "https://fplcopilot.com/blog/fpl-tips-gw17",
-   "published": "2026-12-18"
-  },
-  {
-   "name": "FPL Dave - GW17",
-   "url": "https://www.fpldave.com/gameweek/17",
-   "published": "2026-12-21"
-  },
-  {
-   "name": "Premier League - The Scout's GW17 transfer radar",
-   "url": "https://www.premierleague.com/en/news/4803405/the-scouts-fpl-gameweek-17-transfer-radar",
-   "published": "2026-12-22"
-  },
-  {
-   "name": "Fantasy Football Hub - GW17 ultimate guide",
-   "url": "https://www.fantasyfootballhub.co.uk/articles/fantasy-premier-league-ultimate-guide-fpl-tips",
-   "published": "2026-12-22"
-  },
-  {
-   "name": "Fantasy Football Fix - GW17 transfer tips",
-   "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw17-transfer-tips-2026-27/",
-   "published": "2026-12-22"
+   "name": "Fantasy Football Fix - elite manager reveals (captains)",
+   "url": "https://www.fantasyfootballfix.com/reveal/",
+   "published": "2026-12-24"
   }
  ]
 }
