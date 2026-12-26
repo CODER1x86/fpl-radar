@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-25T06:35:49Z",
+ "ts": "2026-12-26T06:40:10Z",
  "gw": 17,
  "xi": [
   {
@@ -45,7 +45,7 @@
   {
    "id": 411,
    "name": "Haaland",
-   "mentions": 4
+   "mentions": 5
   },
   {
    "id": 106,
@@ -59,7 +59,7 @@
   }
  ],
  "captain_id": 411,
- "notes": "Core across sources: Haaland, Thiago, Groß, De Cuyper, Jacquet, Wirtz; captain split - Haaland (AllAboutFPL, 10/12 elite reveals on FFFix) vs B.Fernandes (The Scout, Beat FPL); Maresca says Haaland needs rest at some point (no date); Thiago on 4 yellows.",
+ "notes": "Core: Haaland, Thiago, Gross, De Cuyper, Jacquet, Wirtz (FFS Scout Squad 4/4 also Gabriel, Gomez). Captain split: Haaland (AllAboutFPL, FF Hub, 10/12 FFFix elite; 94% of top-100 in GW16) vs B.Fernandes (The Scout, Beat FPL 6.2 vs 5.8). Saka out to ~30 Dec; Kelleher suspended; Thiago/Gross/Tavernier/Silva on 4 yellows.",
  "sources": [
   {
    "name": "Premier League - Scout Selection: Best Fantasy team for GW17",
@@ -85,6 +85,11 @@
    "name": "Fantasy Football Fix - elite manager reveals (captains)",
    "url": "https://www.fantasyfootballfix.com/reveal/",
    "published": "2026-12-24"
+  },
+  {
+   "name": "Fantasy Football Hub - Best FPL captain GW17",
+   "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-17-article-26-27",
+   "published": "2026-12-23"
   }
  ]
 }
