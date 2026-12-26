@@ -747,3 +747,6 @@
 {"ts":"2026-12-26T20:00:31Z","id":579,"name":"Araujo","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-19T19:30:06.705410Z"}
 {"ts":"2026-12-26T20:00:31Z","id":448,"name":"Burn","from":["d",50],"to":["a",100],"news":"","news_added":"2026-12-19T14:00:06.777294Z"}
 {"ts":"2026-12-26T20:00:31Z","id":593,"name":"Dedić","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-19T21:30:07.421023Z"}
+{"ts":"2026-12-26T22:00:41Z","id":316,"name":"Emersonn","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-26T20:30:06.695036Z"}
+{"ts":"2026-12-26T22:00:41Z","id":464,"name":"Wissa","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-19T15:30:06.535492Z"}
+{"ts":"2026-12-26T22:00:41Z","id":541,"name":"Meunier","from":["a",100],"to":["d",25],"news":"Muscular injury - 25% chance of playing","news_added":"2026-12-26T20:30:06.863910Z"}
