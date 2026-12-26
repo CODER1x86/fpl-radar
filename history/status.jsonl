@@ -740,3 +740,10 @@
 {"ts":"2026-12-26T18:00:31Z","id":363,"name":"Leoni","from":["d",50],"to":["a",100],"news":"","news_added":"2026-07-23T12:01:23.596909Z"}
 {"ts":"2026-12-26T18:00:31Z","id":367,"name":"Gakpo","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-26T17:30:06.817852Z"}
 {"ts":"2026-12-26T18:00:31Z","id":627,"name":"Barcola","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-26T17:30:07.157574Z"}
+{"ts":"2026-12-26T20:00:31Z","id":586,"name":"Mendy","from":["a",100],"to":["d",75],"news":"Thigh injury - 75% chance of playing","news_added":"2026-12-26T19:00:06.575674Z"}
+{"ts":"2026-12-26T20:00:31Z","id":589,"name":"Gourna-Douath","from":["a",100],"to":["s",0],"news":"Suspended until 2 Jan","news_added":"2026-12-26T19:30:06.574478Z"}
+{"ts":"2026-12-26T20:00:31Z","id":638,"name":"Norton-Cuffy","from":["a",100],"to":["s",0],"news":"Suspended until 2 Jan","news_added":"2026-12-26T18:30:07.088281Z"}
+{"ts":"2026-12-26T20:00:31Z","id":358,"name":"Kerkez","from":["a",null],"to":["s",0],"news":"Suspended until 2 Jan","news_added":"2026-12-26T19:30:06.293423Z"}
+{"ts":"2026-12-26T20:00:31Z","id":579,"name":"Araujo","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-19T19:30:06.705410Z"}
+{"ts":"2026-12-26T20:00:31Z","id":448,"name":"Burn","from":["d",50],"to":["a",100],"news":"","news_added":"2026-12-19T14:00:06.777294Z"}
+{"ts":"2026-12-26T20:00:31Z","id":593,"name":"Dedić","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-19T21:30:07.421023Z"}
