@@ -725,3 +725,6 @@
 {"ts":"2026-12-24T14:45:34Z","id":635,"name":"Larsson","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-06T15:00:05.894880Z"}
 {"ts":"2026-12-24T14:45:34Z","id":305,"name":"Davis","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-20T15:00:06.505920Z"}
 {"ts":"2026-12-24T14:45:34Z","id":318,"name":"Philogene","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-21T10:30:07.302825Z"}
+{"ts":"2026-12-26T12:00:46Z","id":52,"name":"Alysson","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-26T12:00:06.193144Z"}
+{"ts":"2026-12-26T12:00:46Z","id":336,"name":"Okafor","from":["d",50],"to":["a",100],"news":"","news_added":"2026-12-05T19:00:05.944794Z"}
+{"ts":"2026-12-26T12:00:46Z","id":648,"name":"Bahoya","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-23T14:30:06.565602Z"}

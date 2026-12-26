@@ -1,10 +1,10 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-26T11:00:40Z",
+   "last_ok": "2026-12-26T12:00:46Z",
    "last_status": 200,
-   "ms": 300,
-   "bytes": 1847474,
+   "ms": 266,
+   "bytes": 1834522,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -19,25 +19,25 @@
    "last_error": null
   },
   "picks": {
-   "last_ok": "2026-12-26T05:05:35Z",
+   "last_ok": "2026-12-26T12:00:46Z",
    "last_status": 200,
-   "ms": 17,
-   "bytes": 1871,
+   "ms": 177,
+   "bytes": 1868,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
   },
   "history": {
-   "last_ok": "2026-12-26T05:05:35Z",
+   "last_ok": "2026-12-26T12:00:46Z",
    "last_status": 200,
-   "ms": 43,
-   "bytes": 4679,
+   "ms": 200,
+   "bytes": 4982,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
   },
   "elite": {
-   "last_ok": "2026-12-26T05:05:35Z",
+   "last_ok": "2026-12-26T12:00:46Z",
    "last_status": 200,
    "ms": null,
    "bytes": null,
@@ -58,22 +58,18 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-26T11:00:40Z",
+ "last_ingest_attempt": "2026-12-26T12:00:46Z",
  "fixtures_last_ok": "2026-12-26T10:20:50Z",
- "picks_last_ok": "2026-12-26T05:05:35Z",
- "history_last_ok": "2026-12-26T05:05:35Z",
- "market_last": "2026-12-26T10:20:50Z",
+ "picks_last_ok": "2026-12-26T12:00:46Z",
+ "history_last_ok": "2026-12-26T12:00:46Z",
+ "market_last": "2026-12-26T12:00:46Z",
  "raw_last": "2026-12-26T09:40:36Z",
- "last_ingest_ok": "2026-12-26T11:00:40Z",
- "data_observed_at": "2026-12-26T11:00:40Z",
+ "last_ingest_ok": "2026-12-26T12:00:46Z",
+ "data_observed_at": "2026-12-26T12:00:46Z",
  "last_archive": "2026-12-26T09:35:31Z",
- "last_model_ok": "2026-12-26T10:23:44Z",
- "model_inputs_hash": "1110a5b22d8db99a",
+ "last_model_ok": "2026-12-26T12:00:46Z",
+ "model_inputs_hash": "a1173f20e6b5ad7e",
  "blanks_doubles": {
-  "17": {
-   "doubles": [],
-   "blanks": []
-  },
   "18": {
    "doubles": [],
    "blanks": []
@@ -89,9 +85,13 @@
   "21": {
    "doubles": [],
    "blanks": []
+  },
+  "22": {
+   "doubles": [],
+   "blanks": []
   }
  },
- "last_alert_check": "2026-12-26T11:00:40Z",
+ "last_alert_check": "2026-12-26T12:00:46Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 936,
-  "est_billable_minutes": 936,
+  "runs": 937,
+  "est_billable_minutes": 937,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -195,69 +195,69 @@
  },
  "deadline_plan": [
   {
-   "gw": 17,
+   "gw": 18,
    "label": "T-36h",
-   "at": "2026-12-24T22:30:00Z",
-   "target": "2026-12-24T23:00:00Z",
-   "moved": true,
+   "at": "2026-12-28T06:00:00Z",
+   "target": "2026-12-28T06:00:00Z",
+   "moved": false,
    "severity": "medium",
    "action": "Focus window open: the full plan for this gameweek is ready in FPL Radar",
-   "local": "Fri 25 Dec 00:30 EET"
+   "local": "Mon 28 Dec 08:00 EET"
   },
   {
-   "gw": 17,
+   "gw": 18,
    "label": "T-24h",
-   "at": "2026-12-25T11:00:00Z",
-   "target": "2026-12-25T11:00:00Z",
+   "at": "2026-12-28T18:00:00Z",
+   "target": "2026-12-28T18:00:00Z",
    "moved": false,
    "severity": "medium",
    "action": "Plan transfers / chips; watch press conferences",
-   "local": "Fri 25 Dec 13:00 EET"
+   "local": "Mon 28 Dec 20:00 EET"
   },
   {
-   "gw": 17,
+   "gw": 18,
    "label": "T-6h",
-   "at": "2026-12-25T22:30:00Z",
-   "target": "2026-12-26T05:00:00Z",
-   "moved": true,
+   "at": "2026-12-29T12:00:00Z",
+   "target": "2026-12-29T12:00:00Z",
+   "moved": false,
    "severity": "high",
    "action": "Lock in transfers; check press-conference news",
-   "local": "Sat 26 Dec 00:30 EET"
+   "local": "Tue 29 Dec 14:00 EET"
   },
   {
-   "gw": 17,
+   "gw": 18,
    "label": "T-2h",
-   "at": "2026-12-26T09:00:00Z",
-   "target": "2026-12-26T09:00:00Z",
+   "at": "2026-12-29T16:00:00Z",
+   "target": "2026-12-29T16:00:00Z",
    "moved": false,
    "severity": "high",
    "action": "Final team check: transfers, captain, bench order",
-   "local": "Sat 26 Dec 11:00 EET"
+   "local": "Tue 29 Dec 18:00 EET"
   },
   {
-   "gw": 17,
+   "gw": 18,
    "label": "final",
-   "at": "2026-12-26T09:45:00Z",
-   "target": "2026-12-26T09:45:00Z",
+   "at": "2026-12-29T16:45:00Z",
+   "target": "2026-12-29T16:45:00Z",
    "moved": false,
    "severity": "high",
    "action": "Last chance: confirm XI, captain/vice, bench order and transfers",
-   "local": "Sat 26 Dec 11:45 EET"
+   "local": "Tue 29 Dec 18:45 EET"
   }
  ],
- "next_deadline_text": "Sat 26 Dec 13:00 EET (Africa/Cairo) · 11:00 GMT UK · 11:00 UTC",
- "elite_last": "2026-12-26T05:05:35Z",
- "elite_gw": 16,
+ "next_deadline_text": "Tue 29 Dec 20:00 EET (Africa/Cairo) · 18:00 GMT UK · 18:00 UTC",
+ "elite_last": "2026-12-26T12:00:46Z",
+ "elite_gw": 17,
  "push_devices": 0,
  "cadence": {
-  "phase": "quiet",
-  "interval_minutes": 60,
-  "hours_to_deadline": -0.01,
-  "deadline": "2026-12-26T11:00:00Z",
-  "gw": 17,
+  "phase": "live",
+  "interval_minutes": 120,
+  "hours_to_deadline": 77.99,
+  "deadline": "2026-12-29T18:00:00Z",
+  "gw": 18,
   "focus_hours": 36,
-  "focus_from": "2026-12-24T23:00:00Z",
-  "next_due": "2026-12-26T12:00:40Z",
-  "computed_at": "2026-12-26T11:00:40Z"
+  "focus_from": "2026-12-28T06:00:00Z",
+  "next_due": "2026-12-26T14:00:46Z",
+  "computed_at": "2026-12-26T12:00:46Z"
  }
 }
