@@ -732,3 +732,11 @@
 {"ts":"2026-12-26T14:00:34Z","id":553,"name":"Isidor","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-13T16:30:05.980255Z"}
 {"ts":"2026-12-26T16:00:38Z","id":338,"name":"Ampadu","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-19T17:00:06.985867Z"}
 {"ts":"2026-12-26T16:00:38Z","id":551,"name":"N.Angulo","from":["a",null],"to":["s",0],"news":"Suspended until 2 Jan","news_added":"2026-12-26T16:00:06.739632Z"}
+{"ts":"2026-12-26T18:00:31Z","id":61,"name":"Truffert","from":["a",null],"to":["s",0],"news":"Suspended until 2 Jan","news_added":"2026-12-26T16:30:06.788154Z"}
+{"ts":"2026-12-26T18:00:31Z","id":82,"name":"Kelleher","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-19T13:30:06.583768Z"}
+{"ts":"2026-12-26T18:00:31Z","id":239,"name":"Garner","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-20T15:00:06.435238Z"}
+{"ts":"2026-12-26T18:00:31Z","id":254,"name":"Robinson","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-19T16:00:06.510309Z"}
+{"ts":"2026-12-26T18:00:31Z","id":580,"name":"Charles","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-19T17:00:07.303262Z"}
+{"ts":"2026-12-26T18:00:31Z","id":363,"name":"Leoni","from":["d",50],"to":["a",100],"news":"","news_added":"2026-07-23T12:01:23.596909Z"}
+{"ts":"2026-12-26T18:00:31Z","id":367,"name":"Gakpo","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-26T17:30:06.817852Z"}
+{"ts":"2026-12-26T18:00:31Z","id":627,"name":"Barcola","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-26T17:30:07.157574Z"}
