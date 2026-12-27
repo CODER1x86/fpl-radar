@@ -760,3 +760,6 @@
 {"ts":"2026-12-27T16:35:38Z","id":575,"name":"Yirenkyi","from":["a",100],"to":["s",0],"news":"Suspended until 2 Jan","news_added":"2026-12-27T16:00:07.032676Z"}
 {"ts":"2026-12-27T16:35:38Z","id":428,"name":"Cunha","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-27T16:30:06.882567Z"}
 {"ts":"2026-12-27T16:35:38Z","id":486,"name":"McAtee","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-02T20:00:06.129898Z"}
+{"ts":"2026-12-27T18:35:49Z","id":165,"name":"João Pedro","from":["d",75],"to":["d",75],"news":"Knee injury - 75% chance of playing","news_added":"2026-12-27T15:30:06.955008Z"}
+{"ts":"2026-12-27T18:35:49Z","id":204,"name":"Mitchell","from":["d",50],"to":["a",100],"news":"","news_added":"2026-12-03T17:00:06.221627Z"}
+{"ts":"2026-12-27T18:35:49Z","id":222,"name":"Strand Larsen","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-23T17:30:06.803826Z"}
