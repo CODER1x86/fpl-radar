@@ -766,3 +766,7 @@
 {"ts":"2026-12-27T20:35:29Z","id":415,"name":"Dorgu","from":["a",100],"to":["d",75],"news":"Knock - 75% chance of playing","news_added":"2026-12-27T20:30:06.417195Z"}
 {"ts":"2026-12-28T11:00:52Z","id":474,"name":"Jair Cunha","from":["a",100],"to":["d",75],"news":"Knee injury - 75% chance of playing","news_added":"2026-12-28T11:00:07.441291Z"}
 {"ts":"2026-12-28T14:05:34Z","id":280,"name":"Coyle","from":["i",0],"to":["d",25],"news":"Concussion - 25% chance of playing","news_added":"2026-12-23T12:00:06.636171Z"}
+{"ts":"2026-12-28T16:00:58Z","id":12,"name":"Saka","from":["i",0],"to":["i",0],"news":"Thigh injury - Expected back 2 Jan","news_added":"2026-10-21T20:30:09.540957Z"}
+{"ts":"2026-12-28T16:00:58Z","id":201,"name":"Muñoz","from":["a",null],"to":["d",75],"news":"Knee injury - 75% chance of playing","news_added":"2026-12-28T16:00:06.571461Z"}
+{"ts":"2026-12-28T16:00:58Z","id":558,"name":"Schlager","from":["a",100],"to":["d",75],"news":"Knee injury - 75% chance of playing","news_added":"2026-12-28T16:00:06.987772Z"}
+{"ts":"2026-12-28T16:00:58Z","id":497,"name":"Dubravka","from":["a",null],"to":["i",0],"news":"Unspecified injury - Expected back 3 Jan","news_added":"2026-12-28T16:00:06.892853Z"}
