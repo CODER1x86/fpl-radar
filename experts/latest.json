@@ -1,95 +1,85 @@
 {
- "ts": "2026-12-26T06:40:10Z",
- "gw": 17,
+ "ts": "2026-12-29T06:34:26Z",
+ "gw": 18,
  "xi": [
   {
-   "id": 1,
-   "name": "Raya",
-   "mentions": 2
+   "id": 385,
+   "name": "Trafford",
+   "mentions": 3
   },
   {
    "id": 115,
    "name": "De Cuyper",
-   "mentions": 3
+   "mentions": 4
   },
   {
-   "id": 362,
-   "name": "Jacquet",
-   "mentions": 3
+   "id": 87,
+   "name": "Ajer",
+   "mentions": 4
   },
   {
    "id": 4,
    "name": "Gabriel",
-   "mentions": 2
+   "mentions": 3
   },
   {
-   "id": 124,
-   "name": "Groß",
-   "mentions": 4
-  },
-  {
-   "id": 366,
-   "name": "Wirtz",
+   "id": 334,
+   "name": "Muharemović",
    "mentions": 3
   },
   {
    "id": 426,
    "name": "B.Fernandes",
-   "mentions": 3
+   "mentions": 5
+  },
+  {
+   "id": 154,
+   "name": "Palmer",
+   "mentions": 4
   },
   {
    "id": 40,
    "name": "Rogers",
-   "mentions": 2
+   "mentions": 3
+  },
+  {
+   "id": 453,
+   "name": "Barnes",
+   "mentions": 4
   },
   {
    "id": 411,
    "name": "Haaland",
-   "mentions": 5
+   "mentions": 6
   },
   {
    "id": 106,
    "name": "Thiago",
    "mentions": 4
-  },
-  {
-   "id": 165,
-   "name": "João Pedro",
-   "mentions": 3
   }
  ],
- "captain_id": 411,
- "notes": "Core: Haaland, Thiago, Gross, De Cuyper, Jacquet, Wirtz (FFS Scout Squad 4/4 also Gabriel, Gomez). Captain split: Haaland (AllAboutFPL, FF Hub, 10/12 FFFix elite; 94% of top-100 in GW16) vs B.Fernandes (The Scout, Beat FPL 6.2 vs 5.8). Saka out to ~30 Dec; Kelleher suspended; Thiago/Gross/Tavernier/Silva on 4 yellows.",
+ "captain_id": 426,
+ "notes": "4-4-2 consensus: Haaland, Bruno, De Cuyper, Ajer, Thiago near-unanimous. Captain split: PL Scout picks Bruno (v SUN, home), The False 9 ranks Haaland (at EVE) first; FFS mini squad names no captain.",
  "sources": [
   {
-   "name": "Premier League - Scout Selection: Best Fantasy team for GW17",
-   "url": "https://www.premierleague.com/en/news/4803735",
-   "published": "2026-12-24"
+   "name": "Premier League – Scout Selection GW18",
+   "url": "https://www.premierleague.com/en/news/4809268/scout-selection-best-fantasy-team-for-gameweek-18",
+   "published": "2026-12-28"
   },
   {
-   "name": "Fantasy Football Scout - The Scout Squad GW17",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
-   "published": "2026-12-24"
+   "name": "Fantasy Football Scout – mini Scout Squad GW18 (Neale, Tom, Marc)",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/the-mini-scout-squad-early-fpl-gameweek-18-picks",
+   "published": "2026-12-28"
   },
   {
-   "name": "AllAboutFPL - GW17 Scout Picks",
-   "url": "https://allaboutfpl.com/2026/12/fpl-gw17-scout-picks-based-on-stats-analysis-and-matchups/",
-   "published": "2026-12-24"
+   "name": "Fantasy Football Hub – best players GW18-20",
+   "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-best-players-gameweek-18-19-20-article-26-27",
+   "published": "2026-12-28"
   },
   {
-   "name": "Beat FPL - GW17 guide 26/27",
-   "url": "https://www.beatfpl.com/guides/fpl-gw17-guide-26-27",
-   "published": "2026-12-24"
-  },
-  {
-   "name": "Fantasy Football Fix - elite manager reveals (captains)",
-   "url": "https://www.fantasyfootballfix.com/reveal/",
-   "published": "2026-12-24"
-  },
-  {
-   "name": "Fantasy Football Hub - Best FPL captain GW17",
-   "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-17-article-26-27",
-   "published": "2026-12-23"
+   "name": "The False 9 – GW18 captain picks",
+   "url": "https://thefalse9.com/2026/12/fpl-gw18-captain-picks.html",
+   "published": "2026-12-27"
   }
  ]
 }
