@@ -7,7 +7,7 @@
    "bytes": 1860462,
    "not_modified": false,
    "attempts": 1,
-   "last_error": null
+   "last_error": "2026-12-29T17:16:08Z fetch: HTTP 403"
   },
   "fixtures": {
    "last_ok": "2026-12-29T16:00:36Z",
@@ -16,7 +16,7 @@
    "bytes": 506768,
    "not_modified": false,
    "attempts": 1,
-   "last_error": null
+   "last_error": "2026-12-29T17:16:08Z fetch: HTTP 403"
   },
   "picks": {
    "last_ok": "2026-12-29T17:05:36Z",
@@ -58,7 +58,7 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-29T17:05:36Z",
+ "last_ingest_attempt": "2026-12-29T17:16:08Z",
  "fixtures_last_ok": "2026-12-29T16:00:36Z",
  "picks_last_ok": "2026-12-29T17:05:36Z",
  "history_last_ok": "2026-12-29T17:05:36Z",
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-29T17:05:36Z",
+ "last_alert_check": "2026-12-29T17:16:08Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -130,18 +130,18 @@
   }
  ],
  "last_validate_ok": "2026-12-29T11:23:19Z",
- "consecutive_failures": 0,
+ "consecutive_failures": 1,
  "warnings": [],
- "health": "ok",
+ "health": "failing",
  "quota": {
   "month": "2026-12",
-  "runs": 1085,
-  "est_billable_minutes": 1085,
+  "runs": 1086,
+  "est_billable_minutes": 1086,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
  "freshness": "current",
- "data_age_minutes": 0.0,
+ "data_age_minutes": 10.5,
  "last_delivery": {
   "ts": "2026-12-29T16:45:37Z",
   "n": 1,
@@ -252,12 +252,13 @@
  "cadence": {
   "phase": "focus",
   "interval_minutes": 5,
-  "hours_to_deadline": 0.91,
+  "hours_to_deadline": 0.73,
   "deadline": "2026-12-29T18:00:00Z",
   "gw": 18,
   "focus_hours": 36,
   "focus_from": "2026-12-28T06:00:00Z",
-  "next_due": "2026-12-29T17:10:36Z",
-  "computed_at": "2026-12-29T17:05:36Z"
- }
+  "next_due": "2026-12-29T17:21:08Z",
+  "computed_at": "2026-12-29T17:16:08Z"
+ },
+ "last_error": "2026-12-29T17:16:08Z bootstrap: fetch: HTTP 403; fixtures: fetch: HTTP 403"
 }
