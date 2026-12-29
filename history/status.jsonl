@@ -775,3 +775,6 @@
 {"ts":"2026-12-29T12:35:45Z","id":548,"name":"Rigg","from":["d",75],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-12-17T06:00:06.941588Z"}
 {"ts":"2026-12-29T14:06:01Z","id":152,"name":"Palestra","from":["a",100],"to":["i",0],"news":"Unspecified injury - Unknown return date","news_added":"2026-12-29T14:00:06.433547Z"}
 {"ts":"2026-12-29T14:06:01Z","id":356,"name":"Virgil","from":["d",25],"to":["d",50],"news":"Knee injury - 50% chance of playing","news_added":"2026-12-10T07:00:06.082425Z"}
+{"ts":"2026-12-29T14:30:33Z","id":37,"name":"Lindelöf","from":["i",0],"to":["d",50],"news":"Hamstring injury - 50% chance of playing","news_added":"2026-12-13T18:00:05.153898Z"}
+{"ts":"2026-12-29T14:30:33Z","id":97,"name":"Jensen","from":["a",100],"to":["i",0],"news":"Knock - Unknown return date","news_added":"2026-12-29T14:30:06.694813Z"}
+{"ts":"2026-12-29T14:30:33Z","id":316,"name":"Emersonn","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-26T20:30:06.695036Z"}
