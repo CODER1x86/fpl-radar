@@ -778,3 +778,9 @@
 {"ts":"2026-12-29T14:30:33Z","id":37,"name":"Lindelöf","from":["i",0],"to":["d",50],"news":"Hamstring injury - 50% chance of playing","news_added":"2026-12-13T18:00:05.153898Z"}
 {"ts":"2026-12-29T14:30:33Z","id":97,"name":"Jensen","from":["a",100],"to":["i",0],"news":"Knock - Unknown return date","news_added":"2026-12-29T14:30:06.694813Z"}
 {"ts":"2026-12-29T14:30:33Z","id":316,"name":"Emersonn","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-26T20:30:06.695036Z"}
+{"ts":"2026-12-29T16:30:38Z","id":280,"name":"Coyle","from":["d",25],"to":["i",0],"news":"Concussion - Expected back 2 Jan","news_added":"2026-12-23T12:00:06.636171Z"}
+{"ts":"2026-12-29T16:30:38Z","id":419,"name":"Martinez","from":["d",50],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-07T15:00:06.115927Z"}
+{"ts":"2026-12-29T16:30:38Z","id":428,"name":"Cunha","from":["d",75],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-12-27T16:30:06.882567Z"}
+{"ts":"2026-12-29T16:30:38Z","id":430,"name":"Mount","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-29T16:30:06.227838Z"}
+{"ts":"2026-12-29T16:30:38Z","id":440,"name":"Zirkzee","from":["a",null],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-29T16:30:06.259275Z"}
+{"ts":"2026-12-29T16:30:38Z","id":495,"name":"Austin","from":["a",null],"to":["i",0],"news":"Calf injury - Unknown return date","news_added":"2026-12-29T16:30:06.346531Z"}
