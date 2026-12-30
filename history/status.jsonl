@@ -822,3 +822,11 @@
 {"ts":"2026-12-30T21:40:37Z","id":483,"name":"Ndoye","from":["a",100],"to":["d",75],"news":"Thigh injury - 75% chance of playing","news_added":"2026-12-30T20:00:07.158787Z"}
 {"ts":"2026-12-30T21:40:37Z","id":581,"name":"Diomande","from":["a",null],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-30T21:00:07.162914Z"}
 {"ts":"2026-12-30T21:40:37Z","id":551,"name":"N.Angulo","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-26T16:00:06.739632Z"}
+{"ts":"2026-12-30T23:40:47Z","id":54,"name":"Gomes","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-21T21:30:05.731548Z"}
+{"ts":"2026-12-30T23:40:47Z","id":136,"name":"Welbeck","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-30T23:30:06.123149Z"}
+{"ts":"2026-12-30T23:40:47Z","id":586,"name":"Mendy","from":["d",75],"to":["i",0],"news":"Hamstring injury - Expected back 31 Jan","news_added":"2026-12-26T19:00:06.575674Z"}
+{"ts":"2026-12-30T23:40:47Z","id":267,"name":"Lukić","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-30T22:00:06.659890Z"}
+{"ts":"2026-12-30T23:40:47Z","id":358,"name":"Kerkez","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-26T19:30:06.293423Z"}
+{"ts":"2026-12-30T23:40:47Z","id":627,"name":"Barcola","from":["a",100],"to":["d",75],"news":"Leg injury - 75% chance of playing","news_added":"2026-12-30T22:00:07.108686Z"}
+{"ts":"2026-12-30T23:40:47Z","id":543,"name":"Diarra","from":["d",75],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-12-30T19:00:07.609742Z"}
+{"ts":"2026-12-30T23:40:47Z","id":612,"name":"Methalie","from":["a",100],"to":["d",50],"news":"Unspecified injury - 50% chance of playing","news_added":"2026-12-30T23:30:06.572698Z"}
