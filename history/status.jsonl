@@ -796,3 +796,17 @@
 {"ts":"2026-12-29T23:00:45Z","id":401,"name":"Marmoush","from":["a",100],"to":["n",0],"news":"Ineligible to face parent club - Expected back 6 Jan","news_added":"2026-12-29T22:00:07.320463Z"}
 {"ts":"2026-12-30T01:00:37Z","id":114,"name":"Boscagli","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-29T23:30:05.866665Z"}
 {"ts":"2026-12-30T17:40:34Z","id":114,"name":"Boscagli","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-29T23:30:05.866665Z"}
+{"ts":"2026-12-30T19:40:36Z","id":52,"name":"Alysson","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-26T12:00:06.193144Z"}
+{"ts":"2026-12-30T19:40:36Z","id":107,"name":"Furo","from":["d",75],"to":["a",100],"news":"","news_added":"2026-09-14T14:00:09.985723Z"}
+{"ts":"2026-12-30T19:40:36Z","id":165,"name":"João Pedro","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-27T15:30:06.955008Z"}
+{"ts":"2026-12-30T19:40:36Z","id":377,"name":"Munoz","from":["a",100],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-30T19:30:06.537013Z"}
+{"ts":"2026-12-30T19:40:36Z","id":627,"name":"Barcola","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-26T17:30:07.157574Z"}
+{"ts":"2026-12-30T19:40:36Z","id":415,"name":"Dorgu","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-27T20:30:06.417195Z"}
+{"ts":"2026-12-30T19:40:36Z","id":430,"name":"Mount","from":["d",75],"to":["i",0],"news":"Unspecified injury - Unknown return date","news_added":"2026-12-29T16:30:06.227838Z"}
+{"ts":"2026-12-30T19:40:36Z","id":440,"name":"Zirkzee","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-29T16:30:06.259275Z"}
+{"ts":"2026-12-30T19:40:36Z","id":445,"name":"Thiaw","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-27T08:30:06.152378Z"}
+{"ts":"2026-12-30T19:40:36Z","id":474,"name":"Jair Cunha","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-28T11:00:07.441291Z"}
+{"ts":"2026-12-30T19:40:36Z","id":490,"name":"Wood","from":["i",0],"to":["a",100],"news":"","news_added":"2026-12-18T15:00:06.781277Z"}
+{"ts":"2026-12-30T19:40:36Z","id":558,"name":"Schlager","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-28T16:00:06.987772Z"}
+{"ts":"2026-12-30T19:40:36Z","id":542,"name":"E.Le Fée","from":["d",50],"to":["a",100],"news":"","news_added":"2026-11-29T17:00:06.022267Z"}
+{"ts":"2026-12-30T19:40:36Z","id":543,"name":"Diarra","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-30T19:00:07.609742Z"}
