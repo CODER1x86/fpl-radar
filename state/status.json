@@ -1,10 +1,10 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-30T01:00:37Z",
+   "last_ok": "2026-12-30T03:00:35Z",
    "last_status": 200,
-   "ms": 136,
-   "bytes": 1860421,
+   "ms": 195,
+   "bytes": 1860695,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -58,14 +58,14 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-30T01:00:37Z",
+ "last_ingest_attempt": "2026-12-30T03:00:35Z",
  "fixtures_last_ok": "2026-12-30T01:00:37Z",
  "picks_last_ok": "2026-12-30T01:00:37Z",
  "history_last_ok": "2026-12-30T01:00:37Z",
- "market_last": "2026-12-30T01:00:37Z",
+ "market_last": "2026-12-30T03:00:35Z",
  "raw_last": "2026-12-29T10:05:34Z",
- "last_ingest_ok": "2026-12-30T01:00:37Z",
- "data_observed_at": "2026-12-30T01:00:37Z",
+ "last_ingest_ok": "2026-12-30T03:00:35Z",
+ "data_observed_at": "2026-12-30T03:00:35Z",
  "last_archive": "2026-12-29T16:30:38Z",
  "last_model_ok": "2026-12-29T19:00:34Z",
  "model_inputs_hash": "59d7782456dee57b",
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-30T01:00:37Z",
+ "last_alert_check": "2026-12-30T03:00:35Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 1093,
-  "est_billable_minutes": 1093,
+  "runs": 1094,
+  "est_billable_minutes": 1094,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -252,13 +252,13 @@
  "cadence": {
   "phase": "live",
   "interval_minutes": 120,
-  "hours_to_deadline": 65.49,
+  "hours_to_deadline": 63.49,
   "deadline": "2027-01-01T18:30:00Z",
   "gw": 19,
   "focus_hours": 36,
   "focus_from": "2026-12-31T06:30:00Z",
-  "next_due": "2026-12-30T03:00:37Z",
-  "computed_at": "2026-12-30T01:00:37Z"
+  "next_due": "2026-12-30T05:00:35Z",
+  "computed_at": "2026-12-30T03:00:35Z"
  },
  "last_error": "2026-12-29T17:16:08Z bootstrap: fetch: HTTP 403; fixtures: fetch: HTTP 403"
 }
