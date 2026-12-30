@@ -371,3 +371,11 @@ def test_quiet_phase_refreshes_stale_or_rolled_model(env, monkeypatch):
     monkeypatch.setenv("WC_NOW", "2026-10-21T03:00:00Z")
     R.main(["auto", "--dry-notify"])
     assert status(d)["last_model_ok"] != ts2
+
+
+def test_fmt_left():
+    assert AL._fmt_left(None) == "?"
+    assert AL._fmt_left(5.5) == "5h 30m"
+    assert AL._fmt_left(2.995) == "3h 00m"
+    assert AL._fmt_left(47.995) == "2.0 days"
+    assert AL._fmt_left(48) == "2.0 days"
