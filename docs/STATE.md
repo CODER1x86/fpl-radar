@@ -1,6 +1,7 @@
 # STATE — FPL Radar Handoff Log
 
-**Updated:** 2026-12-20 12:32 Africa/Cairo · **Branch:** `main` · **HEAD:** `48b9a55`
+**Updated:** 2026-12-31 Africa/Cairo · **Branch:** `main` · **HEAD:** `5567ba9`
+**Agent guide:** [`CLAUDE.md`](../CLAUDE.md) — read it first; update this file in every PR that changes something.
 **Live App:** https://coder1x86.github.io/fpl-radar/
 **Proxy Worker:** https://fpl-radar-proxy.ahmedmahdy.workers.dev
 
@@ -14,6 +15,13 @@
   - Cloudflare Workers AI (free, default) + Google Gemini (free/paid via `x-goog-api-key` header) + Antigravity / Custom OpenAI-Compatible / Claude (BYOK).
   - Optional `sessionStorage` key mode, per-IP Worker rate limit (`25 req / 10 min`), SSE streaming adapter (`consumeSSE`), Arabic multi-part prompt hardening, Festive/chip context injection.
 - **Performance & Security (`48b9a55`):** Instant SWR local snapshot boot, parallel `loadTeam()` + Worker `GET /bundle/:id`, strict CSP (no `'unsafe-inline'` in `script-src`), Worker security headers, SW offline app-shell cache + scope-checked push URLs, lazy rendering, smart `Get my Team ID` helper (`Paste ID / URL`, `?team=` deep-link), Theme Toggle, iPhone PWA + desktop sidebar.
+
+## Since v4.0-p0
+- `5567ba9` (#105): deadline alerts show a rounded-up hour correctly ("2h 60m" → "3h 00m").
+- Added `CLAUDE.md` agent guide (this PR).
+
+## Runs
+- Pipeline: GitHub Actions `radar-pipeline`, dispatched by the Worker cron (every 5 min check) when `schedule.json` is due; quiet between gameweeks (hourly), full updates in the last 36 h before a deadline; daily `validate` 03:23 UTC.
 
 ## Verification Status
 - JS tests: `node --test tests/js/*.test.js` → **23/23 pass**.
