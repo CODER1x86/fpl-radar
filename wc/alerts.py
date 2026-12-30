@@ -131,7 +131,7 @@ def detect(prev, cur, teams, squad, watch, gw, now, cfg, prev_dec=None, dec=None
 def _fmt_left(hrs):
     if hrs is None:
         return "?"
-    h, m = int(hrs), int(round((hrs - int(hrs)) * 60))
+    h, m = divmod(round(hrs * 60), 60)
     return f"{h}h {m:02d}m" if h < 48 else f"{hrs / 24:.1f} days"
 
 
