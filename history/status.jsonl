@@ -810,3 +810,15 @@
 {"ts":"2026-12-30T19:40:36Z","id":558,"name":"Schlager","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-28T16:00:06.987772Z"}
 {"ts":"2026-12-30T19:40:36Z","id":542,"name":"E.Le Fée","from":["d",50],"to":["a",100],"news":"","news_added":"2026-11-29T17:00:06.022267Z"}
 {"ts":"2026-12-30T19:40:36Z","id":543,"name":"Diarra","from":["a",100],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-30T19:00:07.609742Z"}
+{"ts":"2026-12-30T21:40:37Z","id":33,"name":"Mings","from":["a",100],"to":["s",0],"news":"Suspended until 16 Jan","news_added":"2026-12-30T21:00:06.391617Z"}
+{"ts":"2026-12-30T21:40:37Z","id":60,"name":"Hill","from":["a",null],"to":["d",75],"news":"Head injury - 75% chance of playing","news_added":"2026-12-30T20:30:06.130549Z"}
+{"ts":"2026-12-30T21:40:37Z","id":61,"name":"Truffert","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-26T16:30:06.788154Z"}
+{"ts":"2026-12-30T21:40:37Z","id":75,"name":"Christie","from":["a",100],"to":["s",0],"news":"Suspended until 5 Jan","news_added":"2026-12-30T20:30:06.148546Z"}
+{"ts":"2026-12-30T21:40:37Z","id":104,"name":"Onyeka","from":["a",100],"to":["s",0],"news":"Suspended until 6 Jan","news_added":"2026-12-30T21:30:05.957726Z"}
+{"ts":"2026-12-30T21:40:37Z","id":575,"name":"Yirenkyi","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-27T16:00:07.032676Z"}
+{"ts":"2026-12-30T21:40:37Z","id":214,"name":"Kamada","from":["a",null],"to":["s",0],"news":"Suspended until 6 Jan","news_added":"2026-12-30T20:00:06.928679Z"}
+{"ts":"2026-12-30T21:40:37Z","id":162,"name":"Andrey Santos","from":["a",null],"to":["s",0],"news":"Suspended until 7 Jan","news_added":"2026-12-30T21:00:06.591518Z"}
+{"ts":"2026-12-30T21:40:37Z","id":448,"name":"Burn","from":["a",100],"to":["s",0],"news":"Suspended until 16 Jan","news_added":"2026-12-30T21:30:06.388726Z"}
+{"ts":"2026-12-30T21:40:37Z","id":483,"name":"Ndoye","from":["a",100],"to":["d",75],"news":"Thigh injury - 75% chance of playing","news_added":"2026-12-30T20:00:07.158787Z"}
+{"ts":"2026-12-30T21:40:37Z","id":581,"name":"Diomande","from":["a",null],"to":["d",75],"news":"Illness - 75% chance of playing","news_added":"2026-12-30T21:00:07.162914Z"}
+{"ts":"2026-12-30T21:40:37Z","id":551,"name":"N.Angulo","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-26T16:00:06.739632Z"}
