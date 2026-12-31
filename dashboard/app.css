@@ -234,3 +234,7 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:
 .fx-h2h-row{display:grid;grid-template-columns:1fr 1.2fr 1fr;text-align:center;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .fx-h2h-row:last-child{border:0}
 .fx-win{font-weight:800}
+/* ---- Cup (v2.2) */
+.wbar{height:10px;border-radius:99px;background:#d9741c;overflow:hidden;margin:8px 0}.wbar i{display:block;height:100%;background:#1f5fbf}
+#cup input[type=range]{padding:0;border:0;background:none;accent-color:var(--brand);margin:8px 0 0}
+#cup .dlab{justify-content:space-between}#cup .dlab span{flex:0 0 auto}
