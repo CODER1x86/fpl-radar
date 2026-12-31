@@ -1,10 +1,10 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-31T08:30:35Z",
+   "last_ok": "2026-12-31T08:55:32Z",
    "last_status": 200,
-   "ms": 229,
-   "bytes": 1870161,
+   "ms": 223,
+   "bytes": 1870217,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -58,16 +58,16 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-31T08:30:35Z",
+ "last_ingest_attempt": "2026-12-31T08:55:32Z",
  "fixtures_last_ok": "2026-12-31T08:30:35Z",
  "picks_last_ok": "2026-12-31T03:40:49Z",
  "history_last_ok": "2026-12-31T03:40:49Z",
  "market_last": "2026-12-31T08:30:35Z",
  "raw_last": "2026-12-30T10:58:56Z",
- "last_ingest_ok": "2026-12-31T08:30:35Z",
- "data_observed_at": "2026-12-31T08:30:35Z",
+ "last_ingest_ok": "2026-12-31T08:55:32Z",
+ "data_observed_at": "2026-12-31T08:55:32Z",
  "last_archive": "2026-12-30T19:40:36Z",
- "last_model_ok": "2026-12-31T07:40:38Z",
+ "last_model_ok": "2026-12-31T08:55:32Z",
  "model_inputs_hash": "fe9f56d7e5cb4f82",
  "blanks_doubles": {
   "19": {
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-31T08:30:35Z",
+ "last_alert_check": "2026-12-31T08:55:32Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 1113,
-  "est_billable_minutes": 1113,
+  "runs": 1114,
+  "est_billable_minutes": 1114,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -252,13 +252,13 @@
  "cadence": {
   "phase": "focus",
   "interval_minutes": 10,
-  "hours_to_deadline": 33.99,
+  "hours_to_deadline": 33.57,
   "deadline": "2027-01-01T18:30:00Z",
   "gw": 19,
   "focus_hours": 36,
   "focus_from": "2026-12-31T06:30:00Z",
-  "next_due": "2026-12-31T08:40:35Z",
-  "computed_at": "2026-12-31T08:30:35Z"
+  "next_due": "2026-12-31T09:05:32Z",
+  "computed_at": "2026-12-31T08:55:32Z"
  },
  "last_error": "2026-12-29T17:16:08Z bootstrap: fetch: HTTP 403; fixtures: fetch: HTTP 403"
 }
