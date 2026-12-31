@@ -1,6 +1,6 @@
 # STATE — FPL Radar Handoff Log
 
-**Updated:** 2026-12-31 Africa/Cairo · **Branch:** `main` · **HEAD:** `5567ba9`
+**Updated:** 2026-12-31 Africa/Cairo · **Branch:** `main` · **HEAD:** after the Cup merge PR (base `bb97e29`)
 **Agent guide:** [`CLAUDE.md`](../CLAUDE.md) — read it first; update this file in every PR that changes something.
 **Live App:** https://coder1x86.github.io/fpl-radar/
 **Proxy Worker:** https://fpl-radar-proxy.ahmedmahdy.workers.dev
@@ -18,17 +18,20 @@
 
 ## Since v4.0-p0
 - `5567ba9` (#105): deadline alerts show a rounded-up hour correctly ("2h 60m" → "3h 00m").
-- Added `CLAUDE.md` agent guide (this PR).
+- `bb97e29` (#106): `CLAUDE.md` agent guide.
+- Cup (#44, merged Dec 31 with conflicts resolved against v4.0-p0): `dashboard/cup.js` adds Planner > Cup: cup ties from the public entry, head-to-head win %, cup captain, transfers balanced against 5-GW season xP, opponent intel, cup context in Ask Radar. `cup.js` added to the SW shell (`fpl-radar-shell-v4`). Not yet checked on a phone against a real tie.
+- Structure: `tests` workflow now also runs on PRs to `main`; `.ignore` skips fixtures, images and generated data for agent search; README points to STATE/CLAUDE.
 
 ## Runs
 - Pipeline: GitHub Actions `radar-pipeline`, dispatched by the Worker cron (every 5 min check) when `schedule.json` is due; quiet between gameweeks (hourly), full updates in the last 36 h before a deadline; daily `validate` 03:23 UTC.
 
 ## Verification Status
-- JS tests: `node --test tests/js/*.test.js` → **23/23 pass**.
+- Dec 31 (cloud, on the Cup merge): `node --test tests/js/*.test.js` → **29/29 pass**; `python -m pytest -q` → **23 passed**.
 - Python syntax & CI: `tests.yml`, `radar-pipeline`, `deploy-proxy` all green after `7c911f5` (`48b9a55` pushed).
 - Note: `config.toml` keeps one historical Oct 2026 override (`id=368`) strictly for the `WC_NOW=2026-10-22` regression test in `tests/test_pipeline.py`.
 
 ## Remaining Next Steps (for next agent / after quota reset)
+0. **Check Planner > Cup on the phone** with a live Cup tie (English + Arabic).
 1. **P1 — Player Inspector Bottom Sheet:** Wire click/Enter on `[data-pid]` elements (already added on pitch tiles in `app.js` and `#plist` rows) to an iOS-style bottom sheet showing 5-GW fixtures, xP breakdown, signal tags, price bar, "Compare in H2H", and "Ask Radar".
 2. **P1 — Live SSE Streaming in `dashboard/chat.js`:** Pass `onChunk` into `AI_PROVIDERS.ask(...)` so replies stream token-by-token (backend `worker/src/index.js` and `ai-providers.js` already support it).
 3. **P1 — `sessionStorage` toggle checkbox in Ask Radar settings UI** (`dashboard/chat.js`, adapter already supports `sessionOnly`).

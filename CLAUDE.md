@@ -22,6 +22,7 @@ Public FPL API only: never call or add owner-private endpoints (`/my-team/`); th
 | `dashboard/` | Static PWA served by Pages (no build step). `engine.js` mirrors model logic client-side |
 | `dashboard/ai-providers.js`, `chat.js` | Ask Radar multi-provider AI (Workers AI, Gemini, BYOK) |
 | `dashboard/competitions.js`, `fix-suite.js`, `features.js` | Competitions hub; ratings/H2H/EO; Squad Sync, What-If, live GW, price pressure |
+| `dashboard/cup.js` | Planner > Cup: cup ties, head-to-head win %, cup captain, transfers balanced against season xP |
 | `dashboard/i18n.js`, `sw.js`, `index.html` | Arabic/English strings; service worker; strict CSP lives in `index.html` |
 | `worker/src/index.js`, `worker/wrangler.toml` | Cloudflare Worker: API proxy, `/bundle/:id`, AI, rate limit, 5-min cron |
 | `tests/` | `test_pipeline.py` (fake FPL server in `fakefpl.py` + `fixtures/`), `js/*.test.js` |
@@ -40,7 +41,8 @@ WC_DATA_DIR=<clone of data branch> python -m wc.run export
 ## Deploy (merging to `main` updates the live app)
 - Push to `main` touching `dashboard/**`, `wc/**`, `config.toml` or `pipeline.yml` → `radar-pipeline` runs and redeploys Pages at once.
 - Push to `main` touching `worker/**` → `deploy-proxy` deploys the Worker (wrangler 3.114.0) and may commit `dashboard/proxy.json`.
-- Push to `main` → `tests` workflow runs pytest + node tests.
+- PR to `main` and push to `main` → `tests` workflow runs pytest + node tests. Pages deploys on merge without waiting for it, so check the PR run first.
+- New dashboard script: add it to `index.html` and to `SHELL_ASSETS` in `sw.js` (bump `SHELL_CACHE`).
 - Schedules: Worker cron every 5 min dispatches the pipeline only when `data/schedule.json` says it is due; GitHub cron `*/15` is a backup with the same gate; daily `validate` at 03:23 UTC.
 - Manual: Actions → radar-pipeline → Run workflow (`mode`, `force_model`). Details in `docs/OPERATIONS.md`.
 

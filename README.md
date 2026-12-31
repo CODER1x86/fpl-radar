@@ -7,6 +7,7 @@ confirmed absences in your squad), full updates in the last 36 h before each dea
 - **Dashboard:** GitHub Pages (URL in repo About / `vars.DASHBOARD_URL`).
 - **Architecture decision:** [docs/ADR-001-architecture.md](docs/ADR-001-architecture.md)
 - **Operations runbook:** [docs/OPERATIONS.md](docs/OPERATIONS.md)
+- **Status and agent guide:** [docs/STATE.md](docs/STATE.md), [CLAUDE.md](CLAUDE.md)
 
 ```
 wc/core.py        config, clock, atomic storage, HTTP (timeouts, retries, backoff+jitter, ETag)
@@ -19,7 +20,7 @@ wc/notify.py      GitHub Issues / ntfy / Telegram delivery
 wc/run.py         orchestrator: auto | validate | notify-test | export
 wc/export.py      SQLite + tarball backup
 dashboard/        static dashboard served by Pages
-tests/            12 tests (fake FPL server from a real 2026-10-22 snapshot)
+tests/            pytest (fake FPL server from a real 2026-10-22 snapshot) + node tests in tests/js
 ```
 
 Data only from the public FPL API. No credentials are used or stored; the owner's private endpoints (`/my-team/`) are
