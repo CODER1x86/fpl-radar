@@ -1,0 +1,8 @@
+# ripgrep / agent search skip list (git still tracks these)
+tests/fixtures/
+dashboard/*.png
+dashboard/logo.svg
+dashboard/proxy.json
+data/
+site/
+export/
