@@ -19,7 +19,7 @@
 ## Since v4.0-p0
 - `5567ba9` (#105): deadline alerts show a rounded-up hour correctly ("2h 60m" → "3h 00m").
 - `bb97e29` (#106): `CLAUDE.md` agent guide.
-- Cup (#44, merged Dec 31 with conflicts resolved against v4.0-p0): `dashboard/cup.js` adds Planner > Cup: cup ties from the public entry, head-to-head win %, cup captain, transfers balanced against 5-GW season xP, opponent intel, cup context in Ask Radar. `cup.js` added to the SW shell (`fpl-radar-shell-v4`). Not yet checked on a phone against a real tie (the Cup draw comes mid-season).
+- Cup (#44, merged Dec 31 with conflicts resolved against v4.0-p0): `dashboard/cup.js` adds Planner > Cup: cup ties from the public entry, head-to-head win %, cup captain, transfers balanced against 5-GW season xP, opponent intel, cup context in Ask Radar. `cup.js` added to the SW shell (`fpl-radar-shell-v4`). Not yet checked on a phone against a real tie.
 - Structure: `tests` workflow now also runs on PRs to `main`; `.ignore` skips fixtures, images and generated data for agent search; README points to STATE/CLAUDE.
 
 ## Runs
@@ -31,7 +31,7 @@
 - Note: `config.toml` keeps one historical Oct 2026 override (`id=368`) strictly for the `WC_NOW=2026-10-22` regression test in `tests/test_pipeline.py`.
 
 ## Remaining Next Steps (for next agent / after quota reset)
-0. **Check Planner > Cup on the phone** once the FPL Cup draw is out (English + Arabic).
+0. **Check Planner > Cup on the phone** with a live Cup tie (English + Arabic).
 1. **P1 — Player Inspector Bottom Sheet:** Wire click/Enter on `[data-pid]` elements (already added on pitch tiles in `app.js` and `#plist` rows) to an iOS-style bottom sheet showing 5-GW fixtures, xP breakdown, signal tags, price bar, "Compare in H2H", and "Ask Radar".
 2. **P1 — Live SSE Streaming in `dashboard/chat.js`:** Pass `onChunk` into `AI_PROVIDERS.ask(...)` so replies stream token-by-token (backend `worker/src/index.js` and `ai-providers.js` already support it).
 3. **P1 — `sessionStorage` toggle checkbox in Ask Radar settings UI** (`dashboard/chat.js`, adapter already supports `sessionOnly`).
