@@ -834,3 +834,5 @@
 {"ts":"2026-12-31T15:30:35Z","id":280,"name":"Coyle","from":["i",0],"to":["d",75],"news":"Concussion - 75% chance of playing","news_added":"2026-12-23T12:00:06.636171Z"}
 {"ts":"2026-12-31T15:30:35Z","id":471,"name":"Milenković","from":["a",100],"to":["d",75],"news":"Ankle injury - 75% chance of playing","news_added":"2026-12-31T15:30:07.132035Z"}
 {"ts":"2026-12-31T16:10:40Z","id":72,"name":"Gannon-Doak","from":["a",100],"to":["i",0],"news":"Concussion - Expected back 5 Jan","news_added":"2026-12-31T16:00:06.890055Z"}
+{"ts":"2026-12-31T17:00:37Z","id":643,"name":"Chilwell","from":["d",50],"to":["i",0],"news":"Calf injury - Expected back 24 Jan","news_added":"2026-12-20T16:00:07.509779Z"}
+{"ts":"2026-12-31T17:00:37Z","id":644,"name":"Timber","from":["i",0],"to":["d",50],"news":"Ankle injury - 50% chance of playing","news_added":"2026-12-18T15:00:07.016936Z"}

@@ -1,10 +1,10 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2026-12-31T16:40:44Z",
+   "last_ok": "2026-12-31T17:00:37Z",
    "last_status": 200,
-   "ms": 113,
-   "bytes": 1871302,
+   "ms": 170,
+   "bytes": 1871369,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -58,17 +58,17 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2026-12-31T16:40:44Z",
+ "last_ingest_attempt": "2026-12-31T17:00:37Z",
  "fixtures_last_ok": "2026-12-31T14:40:53Z",
  "picks_last_ok": "2026-12-31T15:50:30Z",
  "history_last_ok": "2026-12-31T15:50:30Z",
  "market_last": "2026-12-31T16:40:44Z",
  "raw_last": "2026-12-31T11:00:38Z",
- "last_ingest_ok": "2026-12-31T16:40:44Z",
- "data_observed_at": "2026-12-31T16:40:44Z",
+ "last_ingest_ok": "2026-12-31T17:00:37Z",
+ "data_observed_at": "2026-12-31T17:00:37Z",
  "last_archive": "2026-12-30T19:40:36Z",
- "last_model_ok": "2026-12-31T16:10:40Z",
- "model_inputs_hash": "1a8892370ba6b6a2",
+ "last_model_ok": "2026-12-31T17:00:37Z",
+ "model_inputs_hash": "a9a76de495d9b1b0",
  "blanks_doubles": {
   "19": {
    "doubles": [],
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2026-12-31T16:40:44Z",
+ "last_alert_check": "2026-12-31T17:00:37Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2026-12",
-  "runs": 1142,
-  "est_billable_minutes": 1142,
+  "runs": 1143,
+  "est_billable_minutes": 1143,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -252,13 +252,13 @@
  "cadence": {
   "phase": "focus",
   "interval_minutes": 10,
-  "hours_to_deadline": 25.82,
+  "hours_to_deadline": 25.49,
   "deadline": "2027-01-01T18:30:00Z",
   "gw": 19,
   "focus_hours": 36,
   "focus_from": "2026-12-31T06:30:00Z",
-  "next_due": "2026-12-31T16:50:44Z",
-  "computed_at": "2026-12-31T16:40:44Z"
+  "next_due": "2026-12-31T17:10:37Z",
+  "computed_at": "2026-12-31T17:00:37Z"
  },
  "last_error": "2026-12-29T17:16:08Z bootstrap: fetch: HTTP 403; fixtures: fetch: HTTP 403"
 }
