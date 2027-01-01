@@ -1,19 +1,19 @@
 {
  "sources": {
   "bootstrap": {
-   "last_ok": "2027-01-01T19:30:56Z",
+   "last_ok": "2027-01-01T21:30:26Z",
    "last_status": 200,
-   "ms": 40,
-   "bytes": 1861180,
+   "ms": 250,
+   "bytes": 1870905,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
   },
   "fixtures": {
-   "last_ok": "2027-01-01T18:00:52Z",
+   "last_ok": "2027-01-01T21:30:26Z",
    "last_status": 200,
    "ms": 53,
-   "bytes": 529811,
+   "bytes": 531786,
    "not_modified": false,
    "attempts": 1,
    "last_error": null
@@ -58,14 +58,14 @@
  "notify_channels": [
   "github_issue"
  ],
- "last_ingest_attempt": "2027-01-01T19:30:56Z",
- "fixtures_last_ok": "2027-01-01T18:00:52Z",
+ "last_ingest_attempt": "2027-01-01T21:30:26Z",
+ "fixtures_last_ok": "2027-01-01T21:30:26Z",
  "picks_last_ok": "2027-01-01T19:30:56Z",
  "history_last_ok": "2027-01-01T16:05:23Z",
- "market_last": "2027-01-01T19:30:56Z",
+ "market_last": "2027-01-01T21:30:26Z",
  "raw_last": "2027-01-01T11:00:34Z",
- "last_ingest_ok": "2027-01-01T19:30:56Z",
- "data_observed_at": "2027-01-01T19:30:56Z",
+ "last_ingest_ok": "2027-01-01T21:30:26Z",
+ "data_observed_at": "2027-01-01T21:30:26Z",
  "last_archive": "2027-01-01T17:35:23Z",
  "last_model_ok": "2027-01-01T19:30:56Z",
  "model_inputs_hash": "02609169a76e544b",
@@ -91,7 +91,7 @@
    "blanks": []
   }
  },
- "last_alert_check": "2027-01-01T19:30:56Z",
+ "last_alert_check": "2027-01-01T21:30:26Z",
  "consistency": [
   {
    "check": "squad has 15 known players",
@@ -135,8 +135,8 @@
  "health": "ok",
  "quota": {
   "month": "2027-01",
-  "runs": 76,
-  "est_billable_minutes": 76,
+  "runs": 77,
+  "est_billable_minutes": 77,
   "private_repo_allowance": 2000,
   "note": "Public repos: standard runners free. Private: 2,000 min/month on Free."
  },
@@ -252,13 +252,13 @@
  "cadence": {
   "phase": "live",
   "interval_minutes": 120,
-  "hours_to_deadline": 94.48,
+  "hours_to_deadline": 92.49,
   "deadline": "2027-01-05T18:00:00Z",
   "gw": 20,
   "focus_hours": 36,
   "focus_from": "2027-01-04T06:00:00Z",
-  "next_due": "2027-01-01T21:30:56Z",
-  "computed_at": "2027-01-01T19:30:56Z"
+  "next_due": "2027-01-01T23:30:26Z",
+  "computed_at": "2027-01-01T21:30:26Z"
  },
  "last_error": "2026-12-29T17:16:08Z bootstrap: fetch: HTTP 403; fixtures: fetch: HTTP 403"
 }
