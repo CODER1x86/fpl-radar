@@ -836,3 +836,10 @@
 {"ts":"2026-12-31T16:10:40Z","id":72,"name":"Gannon-Doak","from":["a",100],"to":["i",0],"news":"Concussion - Expected back 5 Jan","news_added":"2026-12-31T16:00:06.890055Z"}
 {"ts":"2026-12-31T17:00:37Z","id":643,"name":"Chilwell","from":["d",50],"to":["i",0],"news":"Calf injury - Expected back 24 Jan","news_added":"2026-12-20T16:00:07.509779Z"}
 {"ts":"2026-12-31T17:00:37Z","id":644,"name":"Timber","from":["i",0],"to":["d",50],"news":"Ankle injury - 50% chance of playing","news_added":"2026-12-18T15:00:07.016936Z"}
+{"ts":"2027-01-01T14:00:31Z","id":280,"name":"Coyle","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-23T12:00:06.636171Z"}
+{"ts":"2027-01-01T14:00:31Z","id":576,"name":"Stroud","from":["i",0],"to":["d",50],"news":"Calf injury - 50% chance of playing","news_added":"2026-12-03T16:30:05.584185Z"}
+{"ts":"2027-01-01T14:00:31Z","id":356,"name":"Virgil","from":["d",50],"to":["d",25],"news":"Knee injury - 25% chance of playing","news_added":"2026-12-10T07:00:06.082425Z"}
+{"ts":"2027-01-01T14:00:31Z","id":371,"name":"Gravenberch","from":["i",0],"to":["d",50],"news":"Foot injury - 50% chance of playing","news_added":"2026-11-03T17:00:09.626695Z"}
+{"ts":"2027-01-01T14:00:31Z","id":541,"name":"Meunier","from":["d",25],"to":["d",50],"news":"Muscular injury - 50% chance of playing","news_added":"2026-12-26T20:30:06.863910Z"}
+{"ts":"2027-01-01T14:00:31Z","id":547,"name":"Mundle","from":["i",0],"to":["d",50],"news":"Knee injury - 50% chance of playing","news_added":"2026-09-09T14:00:08.462705Z"}
+{"ts":"2027-01-01T14:00:31Z","id":548,"name":"Rigg","from":["d",50],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2026-12-17T06:00:06.941588Z"}
