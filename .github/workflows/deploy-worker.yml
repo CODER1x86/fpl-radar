@@ -25,6 +25,12 @@ jobs:
         if: steps.chk.outputs.ok == '1'
         with:
           node-version: "20"
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - name: Install wrangler (pinned in worker/package.json, updated by Dependabot)
+        if: steps.chk.outputs.ok == '1'
+        working-directory: worker
+        run: npm ci --no-audit --no-fund
       - name: Deploy worker
         if: steps.chk.outputs.ok == '1'
         id: dep
@@ -34,9 +40,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
         run: |
-          npx --yes wrangler@3.114.0 deploy 2>&1 | tee deploy.log
+          npx wrangler deploy 2>&1 | tee deploy.log
           if [ -n "$GH_DISPATCH_TOKEN" ]; then
-            printf '%s' "$GH_DISPATCH_TOKEN" | npx --yes wrangler@3.114.0 secret put GH_TOKEN >/dev/null && echo "::notice::5-minute trigger token installed in the worker"
+            printf '%s' "$GH_DISPATCH_TOKEN" | npx wrangler secret put GH_TOKEN >/dev/null && echo "::notice::5-minute trigger token installed in the worker"
           else
             echo "::warning::GH_DISPATCH_TOKEN not set — worker cron cannot start the pipeline yet"
           fi

@@ -267,7 +267,7 @@ else (() => {
       <div class="card">
         <h2>📰 Live FPL Intel</h2>
         ${Array.isArray(D.intel) && D.intel.length
-          ? D.intel.slice(0, 8).map(it => `<div class="row" style="align-items:flex-start"><div style="flex:1"><a href="${esc(it.url || '#')}" target="_blank" rel="noopener"><b>${esc(it.title)}</b></a><div class="small mute">${esc(it.source)} · ${(it.tags || []).map(tg => `<span class="tag">${esc(tg)}</span>`).join(' ')}</div></div></div>`).join('')
+          ? D.intel.slice(0, 8).map(it => `<div class="row" style="align-items:flex-start"><div style="flex:1"><a href="${esc(/^https?:\/\//i.test(it.url || '') ? it.url : '#')}" target="_blank" rel="noopener noreferrer"><b>${esc(it.title)}</b></a><div class="small mute">${esc(it.source)} · ${(it.tags || []).map(tg => `<span class="tag">${esc(tg)}</span>`).join(' ')}</div></div></div>`).join('')
           : `<div class="small mute">Feeds auto-refresh in the pipeline (BBC Sport, The Guardian, Fantasy Football Scout).</div>`}
       </div>
 

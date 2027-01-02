@@ -1,6 +1,6 @@
 # STATE — FPL Radar Handoff Log
 
-**Updated:** 2026-12-31 Africa/Cairo · **Branch:** `main` · **HEAD:** after the Cup merge PR (base `bb97e29`)
+**Updated:** 2027-01-02 Africa/Cairo · **Branch:** `main` · **HEAD:** after the Cup merge PR (base `bb97e29`)
 **Agent guide:** [`CLAUDE.md`](../CLAUDE.md) — read it first; update this file in every PR that changes something.
 **Live App:** https://coder1x86.github.io/fpl-radar/
 **Proxy Worker:** https://fpl-radar-proxy.ahmedmahdy.workers.dev
@@ -22,10 +22,17 @@
 - Cup (#44, merged Dec 31 with conflicts resolved against v4.0-p0): `dashboard/cup.js` adds Planner > Cup: cup ties from the public entry, head-to-head win %, cup captain, transfers balanced against 5-GW season xP, opponent intel, cup context in Ask Radar. `cup.js` added to the SW shell (`fpl-radar-shell-v4`). Not yet checked on a phone against a real tie.
 - Structure: `tests` workflow now also runs on PRs to `main`; `.ignore` skips fixtures, images and generated data for agent search; README points to STATE/CLAUDE.
 
+## Review 2 Jan 2027 (draft PR)
+- Screenshot reading (Tesseract OCR) was most likely blocked by the CSP: it needs `'wasm-unsafe-eval'` and to fetch language data from jsdelivr. CSP now allows both; Tesseract pinned to 5.1.1 with an integrity hash (was floating `@5`). Not yet tried on the phone.
+- RSS intel keeps only http(s) links (Python + dashboard). Push-subscribe issues get their keys removed from the public issue body after they are stored.
+- Wrangler pinned in `worker/package.json` + lock (3.114.17, was inline 3.114.0 in the workflow); `.github/dependabot.yml` opens weekly grouped PRs for Actions, pip and the Worker.
+- Repo is public, so Actions minutes are free; fork PRs can read the default-branch cache (VAPID key, push subscriptions) only after approval, so keep "require approval for outside contributors" on.
+
 ## Runs
 - Pipeline: GitHub Actions `radar-pipeline`, dispatched by the Worker cron (every 5 min check) when `schedule.json` is due; quiet between gameweeks (hourly), full updates in the last 36 h before a deadline; daily `validate` 03:23 UTC.
 
 ## Verification Status
+- Jan 2 (cloud, review PR): `python -m pytest -q` → **24 passed**; node tests **29/29**; `wrangler deploy --dry-run` builds.
 - Dec 31 (cloud, on the Cup merge): `node --test tests/js/*.test.js` → **29/29 pass**; `python -m pytest -q` → **23 passed**.
 - Python syntax & CI: `tests.yml`, `radar-pipeline`, `deploy-proxy` all green after `7c911f5` (`48b9a55` pushed).
 - Note: `config.toml` keeps one historical Oct 2026 override (`id=368`) strictly for the `WC_NOW=2026-10-22` regression test in `tests/test_pipeline.py`.

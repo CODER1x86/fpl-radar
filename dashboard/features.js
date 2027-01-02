@@ -152,7 +152,8 @@ else {
     }
   }
   function loadTess() { return window.Tesseract ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload = res; s.onerror = () => rej(new Error('download failed')); document.head.appendChild(s); }); }
+    // exact version + integrity hash: a changed or hijacked CDN file is refused instead of running with the user's keys
+    s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'; s.integrity = 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F'; s.crossOrigin = 'anonymous'; s.onload = res; s.onerror = () => rej(new Error('download failed')); document.head.appendChild(s); }); }
   async function prep(file) { // grayscale + 2x upscale helps the reader with small labels; also returns a labels-only copy
     const img = await createImageBitmap(file), k = img.width < 1400 ? 2 : 1, c = document.createElement('canvas');
     c.width = img.width * k; c.height = img.height * k; const x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height);

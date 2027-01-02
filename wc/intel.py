@@ -55,7 +55,7 @@ def parse_feed(xml_bytes: bytes, source: str, trust: str, limit: int = 12) -> li
             "source": source,
             "trust": trust,
             "title": title,
-            "url": link,
+            "url": link if re.match(r"https?://", link, re.I) else "",  # never a javascript:/data: link
             "published": pub,
             "summary": desc,
             "tags": _classify(f"{title} {desc}"),
