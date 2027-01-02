@@ -1,0 +1,18 @@
+# Weekly, grouped update PRs so pinned versions never go stale. Merging stays Ahmed's call.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Africa/Cairo }
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: pip
+    directory: /
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Africa/Cairo }
+    groups:
+      python: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directory: /worker
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Africa/Cairo }
+    groups:
+      wrangler: { patterns: ["*"] }

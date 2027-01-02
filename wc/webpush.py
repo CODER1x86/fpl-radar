@@ -157,6 +157,11 @@ def register_from_issues() -> int:
                 subs = [s for s in subs if s["endpoint"] != sub["endpoint"]] + [
                     {"endpoint": sub["endpoint"], "keys": sub["keys"], "added": iso(now_utc())}]
                 save_subscriptions(subs)
+                # the repo is public: take the subscription keys out of the issue once they are stored
+                try:
+                    _gh("PATCH", f"/issues/{it['number']}", {"body": "Subscription stored by the pipeline; keys removed from this public issue."})
+                except Exception:
+                    pass
                 st = send_one(priv, subs[-1], {"title": "FPL Radar", "body": "Notifications are on ✓",
                                                 "url": "./"}, contact())
                 msg = f"Subscribed ✓ (test notification status {st}). You can close the app; alerts will arrive as notifications."

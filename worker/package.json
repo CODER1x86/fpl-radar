@@ -1,0 +1,11 @@
+{
+  "name": "fpl-radar-proxy",
+  "private": true,
+  "description": "Cloudflare Worker for FPL Radar. Wrangler is pinned here so Dependabot can propose updates.",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "3.114.17"
+  }
+}
