@@ -64,7 +64,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check out data branch (versioned history)
         run: |
@@ -76,7 +76,7 @@ jobs:
           fi
 
       - name: Restore working cache (raw responses, last-known-good, public files)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             data/cache
@@ -85,7 +85,7 @@ jobs:
           key: wc-state-${{ github.run_id }}
           restore-keys: wc-state-
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -135,7 +135,7 @@ jobs:
 
       - name: Save working cache
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             data/cache
@@ -154,7 +154,7 @@ jobs:
           cp data/public/*.json site/data/ 2>/dev/null || echo '{"status":{"health":"failing","freshness":"none"}}' > site/data/dashboard.json
           touch site/.nojekyll
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: always()
         with:
           path: site
@@ -165,7 +165,7 @@ jobs:
       - id: deploy
         if: always()
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Wait before retrying Pages deploy
         if: always() && steps.deploy.outcome == 'failure'
@@ -175,7 +175,7 @@ jobs:
 
       - id: deploy2
         if: always() && steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Fail visibly if sources failed
         if: steps.pipe.outputs.rc != '0'
