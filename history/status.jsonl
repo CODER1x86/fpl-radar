@@ -868,3 +868,11 @@
 {"ts":"2027-01-02T14:30:03Z","id":541,"name":"Meunier","from":["d",50],"to":["a",100],"news":"","news_added":"2026-12-26T20:30:06.863910Z"}
 {"ts":"2027-01-02T14:30:03Z","id":547,"name":"Mundle","from":["d",50],"to":["a",100],"news":"","news_added":"2026-09-09T14:00:08.462705Z"}
 {"ts":"2027-01-02T14:30:03Z","id":548,"name":"Rigg","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-17T06:00:06.941588Z"}
+{"ts":"2027-01-02T16:30:53Z","id":7,"name":"Lewis-Skelly","from":["a",null],"to":["d",75],"news":"Unspecified injury - 75% chance of playing","news_added":"2027-01-02T15:00:07.184746Z"}
+{"ts":"2027-01-02T16:30:53Z","id":9,"name":"Hincapie","from":["a",100],"to":["d",75],"news":"Foot injury - 75% chance of playing","news_added":"2027-01-02T15:00:07.201875Z"}
+{"ts":"2027-01-02T16:30:53Z","id":37,"name":"Lindelöf","from":["d",50],"to":["a",100],"news":"","news_added":"2026-12-13T18:00:05.153898Z"}
+{"ts":"2027-01-02T16:30:53Z","id":60,"name":"Hill","from":["d",75],"to":["a",100],"news":"","news_added":"2026-12-30T20:30:06.130549Z"}
+{"ts":"2027-01-02T16:30:53Z","id":77,"name":"Adli","from":["d",75],"to":["a",100],"news":"","news_added":"2027-01-01T16:30:06.937651Z"}
+{"ts":"2027-01-02T16:30:53Z","id":297,"name":"Gyabi","from":["d",75],"to":["a",100],"news":"","news_added":"2026-08-04T18:30:11.027155Z"}
+{"ts":"2027-01-02T16:30:53Z","id":43,"name":"Tielemans","from":["a",100],"to":["d",75],"news":"Knee injury - 75% chance of playing","news_added":"2027-01-02T14:30:06.951504Z"}
+{"ts":"2027-01-02T16:30:53Z","id":162,"name":"Andrey Santos","from":["s",0],"to":["a",100],"news":"","news_added":"2026-12-30T21:00:06.591518Z"}
